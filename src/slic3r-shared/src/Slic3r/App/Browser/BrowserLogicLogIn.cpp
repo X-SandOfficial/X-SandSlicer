@@ -16,7 +16,7 @@ BrowserLogicLogIn::BrowserLogicLogIn(const std::string& url, Biz::UserAccount::U
 std::vector<BrowserLogicCommand> BrowserLogicLogIn::on_navigation_request_webview_event(const std::string& url, const std::string& current_url)
 {
    
-    if (url.find("prusaslicer") == 0) {
+    if (url.find("X-SandSlicer") == 0) {
         m_user_account.on_log_in_code_response(url);
 
         return {{BrowserLogicCommandType::DeleteCookiesWithCounter, Biz::Network::ServiceConfig::instance().account_url()},

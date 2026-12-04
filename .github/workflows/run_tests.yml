@@ -11,7 +11,7 @@ on:
 
 jobs:
   run_tests:
-    uses: Prusa-Development/PrusaSlicer-Testing/.github/workflows/run_tests.yml@main
+    uses: Prusa-Development/X-SandSlicer-Testing/.github/workflows/run_tests.yml@main
     secrets: inherit
     with:
       build: ${{ inputs.build || github.sha }}

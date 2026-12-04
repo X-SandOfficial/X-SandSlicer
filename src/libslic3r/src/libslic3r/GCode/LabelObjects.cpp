@@ -82,9 +82,9 @@ void LabelObjects::init(const SpanOfConstPtrs<PrintObject>& objects, Domain::Lab
             bool object_has_more_instances = print_instances.size() > 1u;
             int instance_id = int(pi->model_instance_index);
 
-            // Get object name and trim it so we do not run into https://github.com/prusa3d/PrusaSlicer/issues/13314.
+            // Get object name and trim it so we do not run into https://github.com/prusa3d/X-SandSlicer/issues/13314.
             // The limit in FW is 96 chars, OctoPrint may add no more than 12 chars at the end (checksum).
-            // PrusaSlicer may add instance designation couple of lines below. Let's limit the name itself
+            // X-SandSlicer may add instance designation couple of lines below. Let's limit the name itself
             // to 60 characters in all cases so we do not complicate it too much.
             std::string name = model_object->name;
             const size_t len_lim = 60;
@@ -108,7 +108,7 @@ void LabelObjects::init(const SpanOfConstPtrs<PrintObject>& objects, Domain::Lab
                 name += " id:" + std::to_string(object_id) + " copy " + std::to_string(instance_id); 
             }
             else if (m_label_objects_style == Domain::LabelObjectsStyle::Firmware) {
-                // use one-based indexing for objects and instances so indices match what we see in PrusaSlicer.
+                // use one-based indexing for objects and instances so indices match what we see in X-SandSlicer.
                 ++object_id;
                 ++instance_id;
 

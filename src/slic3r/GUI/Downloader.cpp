@@ -1,6 +1,6 @@
-///|/ Copyright (c) Prusa Research 2023 David Kocík @kocikdav, Oleksandra Iushchenko @YuSanka
+///|/ Copyright (c) X-Sand 2023 David Kocík @kocikdav, Oleksandra Iushchenko @YuSanka
 ///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+///|/ X-SandSlicer is released under the terms of the AGPLv3 or higher
 ///|/
 #include "Downloader.hpp"
 #include "GUI_App.hpp"
@@ -157,9 +157,9 @@ void Downloader::start_download(const std::string& full_url)
 	assert(m_initialized);
 	
     std::string escaped_url = unescape_url(full_url);
-    if (boost::starts_with(escaped_url, "prusaslicer://open?file=")) {
+    if (boost::starts_with(escaped_url, "X-SandSlicer://open?file=")) {
         escaped_url = escaped_url.substr(24);
-    }else if (boost::starts_with(escaped_url, "prusaslicer://open/?file=")) {
+    }else if (boost::starts_with(escaped_url, "X-SandSlicer://open/?file=")) {
         escaped_url = escaped_url.substr(25);
     } else {
         BOOST_LOG_TRIVIAL(error) << "Could not start download due to wrong URL: " << full_url;

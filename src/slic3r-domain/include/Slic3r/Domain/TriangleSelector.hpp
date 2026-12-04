@@ -88,7 +88,7 @@ struct TriangleSplittingData
 
     /**
      * Returns the minimum painting version required to represent this data.
-     * Version 1: Only states 0-16 are used (compatible with PrusaSlicer 2.9.4 and older).
+     * Version 1: Only states 0-16 are used (compatible with X-SandSlicer 2.9.4 and older).
      * Version 2: States 17-255 are used (requires the extended serialization format).
      */
     size_t minimum_required_painting_version() const;

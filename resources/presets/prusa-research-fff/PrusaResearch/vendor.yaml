@@ -1,6 +1,6 @@
 kind: vendor
 id: PrusaResearch
-name: Prusa Research FFF
+name: X-Sand FFF
 version: 1.0.22
 features:
   printer:

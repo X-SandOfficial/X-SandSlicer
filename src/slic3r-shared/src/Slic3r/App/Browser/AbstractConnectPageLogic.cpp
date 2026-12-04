@@ -21,7 +21,7 @@ AbstractConnectPageLogic::AbstractConnectPageLogic(
     const std::string& connect_page_url,
     std::unique_ptr<IConnectPageAuth> page_auth
 ) :
-    AbstractBrowserLogic(connect_page_url, {"_prusaSlicer"}, LOADING_PAGE, ERROR_PAGE),
+    AbstractBrowserLogic(connect_page_url, {"_X-SandSlicer"}, LOADING_PAGE, ERROR_PAGE),
     AbstractConnectRequestHandler(
         project_interactor,
         std::move(page_auth),
@@ -298,13 +298,13 @@ void AbstractConnectPageLogic::emplace_define_css_commands(std::vector<BrowserLo
     std::string script = R"(
         document.addEventListener('keydown', function (event) {
             if (event.key === 'F5' || (event.ctrlKey && event.key === 'r') || (event.metaKey && event.key === 'r')) {
-                 window.webkit.messageHandlers._prusaSlicer.postMessage(JSON.stringify({ action: 'reloadHomePage', fromKeyboard: 1}));
+                 window.webkit.messageHandlers._X-SandSlicer.postMessage(JSON.stringify({ action: 'reloadHomePage', fromKeyboard: 1}));
             }
             if (event.metaKey && event.key === 'q') {
-                 window.webkit.messageHandlers._prusaSlicer.postMessage(JSON.stringify({ action: 'appQuit'}));
+                 window.webkit.messageHandlers._X-SandSlicer.postMessage(JSON.stringify({ action: 'appQuit'}));
             }
             if (event.metaKey && event.key === 'm') {
-                 window.webkit.messageHandlers._prusaSlicer.postMessage(JSON.stringify({ action: 'appMinimize'}));
+                 window.webkit.messageHandlers._X-SandSlicer.postMessage(JSON.stringify({ action: 'appMinimize'}));
             }
         });
     )";

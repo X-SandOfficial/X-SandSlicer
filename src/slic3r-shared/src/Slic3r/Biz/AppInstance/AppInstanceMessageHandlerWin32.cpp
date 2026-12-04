@@ -97,7 +97,7 @@ BOOL AppInstanceMessageSenderWin32::enum_windows_process_multicast(_In_ HWND hwn
     std::wstring classNameString(className);
     std::wstring wndTextString(wndText);
 
-    // Multicast reaches all PrusaSlicer instances regardless of version, like on Linux/macOS.
+    // Multicast reaches all X-SandSlicer instances regardless of version, like on Linux/macOS.
     if (wndTextString.find(boost::nowide::widen(Slic3r::APP_NAME).c_str()) != std::wstring::npos && classNameString == L"wxWindowNR")
     {
         // Send the multicast message.

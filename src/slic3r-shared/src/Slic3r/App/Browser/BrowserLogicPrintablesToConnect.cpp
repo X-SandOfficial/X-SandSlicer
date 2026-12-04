@@ -15,7 +15,7 @@ BrowserLogicPrintablesToConnect::BrowserLogicPrintablesToConnect(
     const std::string& url,
     Biz::ProjectInteractor& project_interactor
 ) :
-    AbstractBrowserLogic(url, {"_prusaSlicer"}, "connect_loading", "connect_error"),
+    AbstractBrowserLogic(url, {"_X-SandSlicer"}, "connect_loading", "connect_error"),
     AbstractConnectRequestHandler(
         project_interactor,
         std::make_unique<ConnectTokenAuth>(),

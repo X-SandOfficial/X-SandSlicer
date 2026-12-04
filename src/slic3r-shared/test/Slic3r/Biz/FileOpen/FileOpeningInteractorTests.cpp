@@ -166,7 +166,7 @@ struct FileOpeningInteractorFixture
     {
         std::size_t count = 0;
         for (const fs::directory_entry& entry : fs::directory_iterator(temp.path())) {
-            if (entry.path().filename().string().starts_with("PrusaSlicer-archive-")) {
+            if (entry.path().filename().string().starts_with("X-SandSlicer-archive-")) {
                 ++count;
             }
         }

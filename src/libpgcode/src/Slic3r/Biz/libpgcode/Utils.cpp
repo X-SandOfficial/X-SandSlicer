@@ -17,7 +17,7 @@ std::string_view producer_name(GCodeProducer producer)
     case GCodeProducer::KISSlicer:       { return "KISSlicer"sv; }
     case GCodeProducer::ideaMaker:       { return "ideaMaker"sv; }
     case GCodeProducer::OrcaSlicer:      { return "OrcaSlicer"sv; }
-    case GCodeProducer::PrusaSlicer:     { return "PrusaSlicer"sv; }
+    case GCodeProducer::X-SandSlicer:     { return "X-SandSlicer"sv; }
     case GCodeProducer::Simplify3D:      { return "Simplify3D"sv; }
     case GCodeProducer::Slic3r:          { return "Slic3r"sv; }
     case GCodeProducer::Slic3rPE:        { return "Slic3r Prusa Edition"sv; }

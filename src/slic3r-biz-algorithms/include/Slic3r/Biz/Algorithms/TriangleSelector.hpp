@@ -1,6 +1,6 @@
 #pragma once
 
-// #define PRUSASLICER_TRIANGLE_SELECTOR_DEBUG
+// #define X-SandSlicer_TRIANGLE_SELECTOR_DEBUG
 
 
 #include <cfloat>

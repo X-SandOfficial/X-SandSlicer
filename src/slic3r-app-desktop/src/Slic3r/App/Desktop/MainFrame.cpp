@@ -81,7 +81,7 @@ static wxIconBundle main_frame_icon_bundle()
 // Load the icon from the ico file.
 static wxIcon main_frame_icon()
 {
-    return wxIcon(WX::from_u8(var("PrusaSlicer_128px.png")), wxBITMAP_TYPE_PNG);
+    return wxIcon(WX::from_u8(var("X-SandSlicer_128px.png")), wxBITMAP_TYPE_PNG);
 }
 #endif // _WIN32
 
@@ -100,9 +100,9 @@ MainFrame::MainFrame(
     m_project_saver(project_saver),
     m_projects_changed_listener_scope(m_project_interactor, *this)
 {
-    // AppInstanceCheck on Windows expects "PrusaSlicer" in the title
+    // AppInstanceCheck on Windows expects "X-SandSlicer" in the title
     // (in AppInstanceMessageHandlerWin32.cpp). Better check it.
-    ASSERT(into_u8(this->GetTitle()).find("PrusaSlicer") != std::string::npos);
+    ASSERT(into_u8(this->GetTitle()).find("X-SandSlicer") != std::string::npos);
 
     // Load the icon either from the exe, or from the ico file.
 #if _WIN32
@@ -389,14 +389,14 @@ void MainFrame::on_app_config_changed(const std::string& key)
                 localization().language_description(new_language)
             );
             // Show info dialog
-            dialog_manager.show_info_dialog(message, Biz::_u8L("PrusaSlicer - Switching language"));
+            dialog_manager.show_info_dialog(message, Biz::_u8L("X-SandSlicer - Switching language"));
         }
     } else if (key == "theme") {
         AppServices::instance().dialog_manager().show_info_dialog(
             Biz::_u8L(
                 "The selected theme has been saved and will be applied the next time the application starts."
             ),
-            Biz::_u8L("PrusaSlicer - Switching theme")
+            Biz::_u8L("X-SandSlicer - Switching theme")
         );
     } else if (key == "sentry") {
         if (app_config.get<bool>("initialized")) {
@@ -413,7 +413,7 @@ void MainFrame::on_app_config_changed(const std::string& key)
                     // TRN {} is message
                     fmt::format(fmt::runtime(Biz::_u8L("Crash reporting is now disabled. {}")),
                                 message),
-                Biz::_u8L("PrusaSlicer - Enable crash reporting"));
+                Biz::_u8L("X-SandSlicer - Enable crash reporting"));
         }
     }
 }
@@ -1004,12 +1004,12 @@ bool MainFrame::select_language()
         // If something was failed during the set new language:
 
         wxString message = WX::
-            format_wxstr(_L("Switching PrusaSlicer to language %1% failed."), language_infos[index].canonical_name);
+            format_wxstr(_L("Switching X-SandSlicer to language %1% failed."), language_infos[index].canonical_name);
 #if !defined(_WIN32) && !defined(__APPLE__)
         // likely some linux system
         message += "\n" + WX::format_wxstr(_L("You may need to reconfigure the missing locales, likely by running the %1% and %2% commands.\n"), "\"locale-gen\"", "\"dpkg-reconfigure locales\"");
 #endif
-        MessageDialog(this, message, _L("PrusaSlicer - Switching language failed"), wxOK | wxICON_ERROR);
+        MessageDialog(this, message, _L("X-SandSlicer - Switching language failed"), wxOK | wxICON_ERROR);
     }
     return false;
 }

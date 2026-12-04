@@ -19,7 +19,7 @@ namespace Slic3r::App {
 // Maps UI language to supported website locale codes.
 static std::string current_language_code_safe()
 {
-    // Translate the language code to a code, for which Prusa Research maintains translations.
+    // Translate the language code to a code, for which X-Sand maintains translations.
     const std::map<std::string, std::string> mapping{
         {
             "cs",

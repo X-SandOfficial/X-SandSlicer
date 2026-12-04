@@ -39,7 +39,7 @@ unsigned get_current_pid()
 
 std::string redact_app_urls(const std::string& text)
 {
-    static constexpr std::string_view scheme     = "prusaslicer://";
+    static constexpr std::string_view scheme     = "X-SandSlicer://";
     static constexpr std::string_view terminator = "\"\\ \t\r\n";
 
     std::string result;

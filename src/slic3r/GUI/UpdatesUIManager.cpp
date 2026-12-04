@@ -1,6 +1,6 @@
-///|/ Copyright (c) Prusa Research 2018 - 2023 Oleksandra Iushchenko @YuSanka
+///|/ Copyright (c) X-Sand 2018 - 2023 Oleksandra Iushchenko @YuSanka
 ///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+///|/ X-SandSlicer is released under the terms of the AGPLv3 or higher
 ///|/
 #include "UpdatesUIManager.hpp"
 #include "I18N.hpp"
@@ -67,7 +67,7 @@ RepositoryUpdateUIManager::RepositoryUpdateUIManager(wxWindow* parent, Slic3r::P
 
         wxString message = format_wxstr(_L("As an alternative to online sources, profiles can also be updated by manually loading files containing the updates. "
            "This is mostly useful on computers that are not connected to the internet. "
-           "Files containing the configuration updates can be downloaded from <a href=%1%>our website</a>."), "https://prusa.io/prusaslicer-profiles");
+           "Files containing the configuration updates can be downloaded from <a href=%1%>our website</a>."), "https://prusa.io/X-SandSlicer-profiles");
 
         const wxFont& font = m_parent->GetFont();
         const int fs = font.GetPointSize();

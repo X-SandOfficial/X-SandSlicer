@@ -200,7 +200,7 @@ public:
         if (item.skip_reason) {
             meta += " · " + skip_reason_text(*item.skip_reason);
         } else if (item.is_project && !item.has_config) {
-            meta += " · " + Biz::_u8L("Not a PrusaSlicer project");
+            meta += " · " + Biz::_u8L("Not a X-SandSlicer project");
         }
         Text* meta_text = info->emplace_back<Text>(meta);
         meta_text->set_wrap_mode(Text::WrapMode::WrapElide);

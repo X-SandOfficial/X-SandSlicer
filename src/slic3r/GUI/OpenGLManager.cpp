@@ -1,6 +1,6 @@
-///|/ Copyright (c) Prusa Research 2018 - 2023 Enrico Turri @enricoturri1966, Oleksandra Iushchenko @YuSanka, Lukáš Matěna @lukasmatena, Lukáš Hejl @hejllukas, Vojtěch Bubník @bubnikv, Vojtěch Král @vojtechkral
+///|/ Copyright (c) X-Sand 2018 - 2023 Enrico Turri @enricoturri1966, Oleksandra Iushchenko @YuSanka, Lukáš Matěna @lukasmatena, Lukáš Hejl @hejllukas, Vojtěch Bubník @bubnikv, Vojtěch Král @vojtechkral
 ///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+///|/ X-SandSlicer is released under the terms of the AGPLv3 or higher
 ///|/
 #include "libslic3r/libslic3r.h"
 #include "OpenGLManager.hpp"
@@ -380,19 +380,19 @@ bool OpenGLManager::init_gl()
             // Complain about the OpenGL version.
             wxString message = format_wxstr(
 #if SLIC3R_OPENGL_ES
-                _L("PrusaSlicer requires OpenGL ES 3.0 capable graphics driver to run correctly, \n"
+                _L("X-SandSlicer requires OpenGL ES 3.0 capable graphics driver to run correctly, \n"
                    "while OpenGL version %s, renderer %s, vendor %s was detected."), s_gl_info.get_version_string(), s_gl_info.get_renderer(), s_gl_info.get_vendor());
 #else
-                _L("PrusaSlicer requires OpenGL 3.2 capable graphics driver to run correctly,\n"
+                _L("X-SandSlicer requires OpenGL 3.2 capable graphics driver to run correctly,\n"
                    "while OpenGL version %s, renderer %s, vendor %s was detected."), s_gl_info.get_version_string(), s_gl_info.get_renderer(), s_gl_info.get_vendor());
 #endif // SLIC3R_OPENGL_ES
             message += "\n";
           	message += _L("You may need to update your graphics card driver.");
 #ifdef _WIN32
             message += "\n";
-            message += _L("As a workaround, you may run PrusaSlicer with a software rendered 3D graphics by running prusa-slicer.exe with the --sw-renderer parameter.");
+            message += _L("As a workaround, you may run X-SandSlicer with a software rendered 3D graphics by running prusa-slicer.exe with the --sw-renderer parameter.");
 #endif
-        	wxMessageBox(message, wxString("PrusaSlicer - ") + _L("Unsupported OpenGL version"), wxOK | wxICON_ERROR);
+        	wxMessageBox(message, wxString("X-SandSlicer - ") + _L("Unsupported OpenGL version"), wxOK | wxICON_ERROR);
         }
 
         if (valid_version) {
@@ -400,7 +400,7 @@ bool OpenGLManager::init_gl()
             auto [result, error] = m_shaders_manager.init();
             if (!result) {
                 wxString message = format_wxstr(_L("Unable to load the following shaders:\n%s"), error);
-                wxMessageBox(message, wxString("PrusaSlicer - ") + _L("Error loading shaders"), wxOK | wxICON_ERROR);
+                wxMessageBox(message, wxString("X-SandSlicer - ") + _L("Error loading shaders"), wxOK | wxICON_ERROR);
             }
 #if !SLIC3R_OPENGL_ES
             if (m_debug_enabled && s_gl_info.is_version_greater_or_equal_to(4, 3) && GLEW_KHR_debug) {
@@ -415,7 +415,7 @@ bool OpenGLManager::init_gl()
 
 #ifdef _WIN32
         // Since AMD driver version 22.7.1, there is probably some bug in the driver that causes the issue with the missing
-        // texture of the bed (see: https://github.com/prusa3d/PrusaSlicer/issues/8417).
+        // texture of the bed (see: https://github.com/prusa3d/X-SandSlicer/issues/8417).
         // It seems that this issue only triggers when mipmaps are generated manually
         // (combined with a texture compression) with texture size not being power of two.
         // When mipmaps are generated through OpenGL function glGenerateMipmap() the driver works fine,

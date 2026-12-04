@@ -1,10 +1,10 @@
-///|/ Copyright (c) Prusa Research 2018 - 2023 Oleksandra Iushchenko @YuSanka, David Kocík @kocikdav, Vojtěch Bubník @bubnikv, Pavel Mikuš @Godrak, Enrico Turri @enricoturri1966, Lukáš Matěna @lukasmatena, Vojtěch Král @vojtechkral
+///|/ Copyright (c) X-Sand 2018 - 2023 Oleksandra Iushchenko @YuSanka, David Kocík @kocikdav, Vojtěch Bubník @bubnikv, Pavel Mikuš @Godrak, Enrico Turri @enricoturri1966, Lukáš Matěna @lukasmatena, Vojtěch Král @vojtechkral
 ///|/
 ///|/ ported from lib/Slic3r/GUI/Preferences.pm:
-///|/ Copyright (c) Prusa Research 2016 - 2018 Vojtěch Bubník @bubnikv
+///|/ Copyright (c) X-Sand 2016 - 2018 Vojtěch Bubník @bubnikv
 ///|/ Copyright (c) Slic3r 2013 - 2014 Alessandro Ranellucci @alranel
 ///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+///|/ X-SandSlicer is released under the terms of the AGPLv3 or higher
 ///|/
 #include "Preferences.hpp"
 #include "OptionsGroup.hpp"
@@ -327,13 +327,13 @@ void PreferencesDialog::build()
 #ifdef _WIN32
 		// Please keep in sync with ConfigWizard
 		append_bool_option(m_optgroup_general, "associate_3mf",
-			L("Associate .3mf files to PrusaSlicer"),
-			L("If enabled, sets PrusaSlicer as default application to open .3mf files."),
+			L("Associate .3mf files to X-SandSlicer"),
+			L("If enabled, sets X-SandSlicer as default application to open .3mf files."),
 			app_config->get_bool("associate_3mf"));
 
 		append_bool_option(m_optgroup_general, "associate_stl",
-			L("Associate .stl files to PrusaSlicer"),
-			L("If enabled, sets PrusaSlicer as default application to open .stl files."),
+			L("Associate .stl files to X-SandSlicer"),
+			L("If enabled, sets X-SandSlicer as default application to open .stl files."),
 			app_config->get_bool("associate_stl"));
 #endif // _WIN32
 
@@ -372,12 +372,12 @@ void PreferencesDialog::build()
 
 		append_bool_option(m_optgroup_general, "single_instance",
 #if __APPLE__
-			L("Allow just a single PrusaSlicer instance"),
+			L("Allow just a single X-SandSlicer instance"),
 			L("On OSX there is always only one instance of app running by default. However it is allowed to run multiple instances "
 			  "of same app from the command line. In such case this settings will allow only one instance."),
 #else
-			L("Allow just a single PrusaSlicer instance"),
-			L("If this is enabled, when starting PrusaSlicer and another instance of the same PrusaSlicer is already running, that instance will be reactivated instead."),
+			L("Allow just a single X-SandSlicer instance"),
+			L("If this is enabled, when starting X-SandSlicer and another instance of the same X-SandSlicer is already running, that instance will be reactivated instead."),
 #endif
 		app_config->has("single_instance") ? app_config->get_bool("single_instance") : false );
 
@@ -386,7 +386,7 @@ void PreferencesDialog::build()
 		append_bool_option(m_optgroup_general, "default_action_on_dirty_project",
 			L("Ask for unsaved changes in project"),
 			L("Always ask for unsaved changes in project, when: \n"
-						"- Closing PrusaSlicer,\n"
+						"- Closing X-SandSlicer,\n"
 						"- Loading or creating a new project"),
 			app_config->get("default_action_on_dirty_project").empty());
 
@@ -395,7 +395,7 @@ void PreferencesDialog::build()
 		append_bool_option(m_optgroup_general, "default_action_on_close_application",
 			L("Ask to save unsaved changes in presets when closing the application or when loading a new project"),
 			L("Always ask for unsaved changes in presets, when: \n"
-						"- Closing PrusaSlicer while some presets are modified,\n"
+						"- Closing X-SandSlicer while some presets are modified,\n"
 						"- Loading a new project while some presets are modified"),
 			app_config->get("default_action_on_close_application") == "none");
 
@@ -412,12 +412,12 @@ void PreferencesDialog::build()
 #ifdef _WIN32
 	else {
 		append_bool_option(m_optgroup_general, "associate_gcode",
-			L("Associate .gcode files to PrusaSlicer G-code Viewer"),
-			L("If enabled, sets PrusaSlicer G-code Viewer as default application to open .gcode files."),
+			L("Associate .gcode files to X-SandSlicer G-code Viewer"),
+			L("If enabled, sets X-SandSlicer G-code Viewer as default application to open .gcode files."),
 			app_config->get_bool("associate_gcode"));
 		append_bool_option(m_optgroup_general, "associate_bgcode",
-			L("Associate .bgcode files to PrusaSlicer G-code Viewer"),
-			L("If enabled, sets PrusaSlicer G-code Viewer as default application to open .bgcode files."),
+			L("Associate .bgcode files to X-SandSlicer G-code Viewer"),
+			L("If enabled, sets X-SandSlicer G-code Viewer as default application to open .bgcode files."),
 			app_config->get_bool("associate_bgcode"));
 	}
 #endif // _WIN32
@@ -440,7 +440,7 @@ void PreferencesDialog::build()
 
 	append_bool_option(m_optgroup_general, "restore_win_position",
 		L("Restore window position on start"),
-		L("If enabled, PrusaSlicer will be open at the position it was closed"),
+		L("If enabled, X-SandSlicer will be open at the position it was closed"),
 		app_config->get_bool("restore_win_position"));
 
     // Clear Undo / Redo stack on new project
@@ -530,7 +530,7 @@ void PreferencesDialog::build()
 /*
 		append_bool_option(m_optgroup_gui, "suppress_hyperlinks",
 			L("Suppress to open hyperlink in browser"),
-			L("If enabled, PrusaSlicer will not open a hyperlinks in your browser."),
+			L("If enabled, X-SandSlicer will not open a hyperlinks in your browser."),
 			//L("If enabled, the descriptions of configuration parameters in settings tabs wouldn't work as hyperlinks. "
 			//  "If disabled, the descriptions of configuration parameters in settings tabs will work as hyperlinks."),
 			app_config->get_bool("suppress_hyperlinks"));
@@ -624,24 +624,24 @@ void PreferencesDialog::build()
 
 		append_bool_option(m_optgroup_other, "suppress_hyperlinks",
 			L("Suppress to open hyperlink in browser"),
-			L("If enabled, PrusaSlicer will not open a hyperlinks in your browser."),
+			L("If enabled, X-SandSlicer will not open a hyperlinks in your browser."),
 			//L("If enabled, the descriptions of configuration parameters in settings tabs wouldn't work as hyperlinks. "
 			//  "If disabled, the descriptions of configuration parameters in settings tabs will work as hyperlinks."),
 			app_config->get_bool("suppress_hyperlinks"));
 
 		append_bool_option(m_optgroup_other, "show_step_import_parameters",
 			L("Show STEP file import parameters"),
-			L("If enabled, PrusaSlicer will show a dialog with quality selection when importing a STEP file."),
+			L("If enabled, X-SandSlicer will show a dialog with quality selection when importing a STEP file."),
 			app_config->get_bool("show_step_import_parameters"));
 
 		append_bool_option(m_optgroup_other, "show_login_button",
 			L("Show \"Log in\" button in application top bar"),
-			L("If enabled, PrusaSlicer will show up \"Log in\" button in application top bar."),
+			L("If enabled, X-SandSlicer will show up \"Log in\" button in application top bar."),
 			app_config->get_bool("show_login_button"));
 
 		append_bool_option(m_optgroup_other, "downloader_url_registered",
 			L("Allow downloads from Printables.com"),
-			L("If enabled, PrusaSlicer will be allowed to download from Printables.com"),
+			L("If enabled, X-SandSlicer will be allowed to download from Printables.com"),
 			app_config->get_bool("downloader_url_registered"));
 
 		activate_options_tab(m_optgroup_other);

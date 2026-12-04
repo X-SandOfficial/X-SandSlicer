@@ -407,17 +407,17 @@ foreach(COMPONENT ${OpenVDB_FIND_COMPONENTS})
   else()
 
     if(WIN32)
-        set(PrusaSlicer_OpenVDB_prefix lib)
+        set(X-SandSlicer_OpenVDB_prefix lib)
     endif()
 
-    find_library(OpenVDB_${COMPONENT}_LIBRARY ${PrusaSlicer_OpenVDB_prefix}${LIB_NAME}
+    find_library(OpenVDB_${COMPONENT}_LIBRARY ${X-SandSlicer_OpenVDB_prefix}${LIB_NAME}
       ${_FIND_OPENVDB_ADDITIONAL_OPTIONS}
       PATHS ${_VDB_COMPONENT_SEARCH_DIRS}
       PATH_SUFFIXES ${OPENVDB_LIB_PATH_SUFFIXES}
     )
 
     if (_multi_config OR _single_config_debug)
-      find_library(OpenVDB_${COMPONENT}_LIBRARY_DEBUG ${PrusaSlicer_OpenVDB_prefix}${LIB_NAME}${OpenVDB_DEBUG_SUFFIX}
+      find_library(OpenVDB_${COMPONENT}_LIBRARY_DEBUG ${X-SandSlicer_OpenVDB_prefix}${LIB_NAME}${OpenVDB_DEBUG_SUFFIX}
               ${_FIND_OPENVDB_ADDITIONAL_OPTIONS}
               PATHS ${_VDB_COMPONENT_SEARCH_DIRS}
               PATH_SUFFIXES ${OPENVDB_LIB_PATH_SUFFIXES}

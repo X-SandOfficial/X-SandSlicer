@@ -101,9 +101,9 @@ void AbstractAppInstanceMessageHandler::handle_message_type_cli(const std::strin
     SPDLOG_INFO(__FUNCTION__);
     const bool is_primary =
         Biz::Platform::PlatformServices::instance().single_instance_checker().is_primary_instance();
-    // Note: login URLs (prusaslicer://login) are handled on EVERY instance, because the login code
+    // Note: login URLs (X-SandSlicer://login) are handled on EVERY instance, because the login code
     // must reach the instance that initiated the login (which may not be the primary). File paths
-    // and prusaslicer://open are single-instance actions and are handled only on the primary.
+    // and X-SandSlicer://open are single-instance actions and are handled only on the primary.
     std::vector<std::string> args;
     bool parsed = Algorithms::unescape_strings_cstyle(data, args);
     assert(parsed);
@@ -118,7 +118,7 @@ void AbstractAppInstanceMessageHandler::handle_message_type_cli(const std::strin
     std::vector<std::string> downloads;
     bool has_login_arg = false;
     for (auto it = args.begin(); it != args.end(); ++it) {
-        if (it->rfind("prusaslicer://login", 0) == 0) {
+        if (it->rfind("X-SandSlicer://login", 0) == 0) {
             has_login_arg = true;
             dispatch_login(*it);
             continue;
@@ -130,7 +130,7 @@ void AbstractAppInstanceMessageHandler::handle_message_type_cli(const std::strin
         boost::filesystem::path p = get_path(*it);
         if (!p.string().empty()) {
             paths.emplace_back(p);
-        } else if (it->rfind("prusaslicer://open", 0) == 0) {
+        } else if (it->rfind("X-SandSlicer://open", 0) == 0) {
             downloads.emplace_back(*it);
         }
     }
@@ -176,7 +176,7 @@ void AbstractAppInstanceMessageHandler::handle_message_type_login(const std::str
         return;
     }
     for (const std::string& arg : args) {
-        if (arg.rfind("prusaslicer://login", 0) == 0) {
+        if (arg.rfind("X-SandSlicer://login", 0) == 0) {
             dispatch_login(arg);
             break;
         }

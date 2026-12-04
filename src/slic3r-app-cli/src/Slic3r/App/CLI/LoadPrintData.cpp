@@ -266,7 +266,7 @@ static bool process_input_files(
 )
 {
     for (const std::string& input_file : init_params.input.input_files) {
-        if (boost::starts_with(input_file, "prusaslicer://")) {
+        if (boost::starts_with(input_file, "X-SandSlicer://")) {
             continue;
         }
 

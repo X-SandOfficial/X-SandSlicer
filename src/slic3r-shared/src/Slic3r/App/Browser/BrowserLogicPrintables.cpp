@@ -251,7 +251,7 @@ std::vector<BrowserLogicCommand> BrowserLogicPrintables::on_printables_event_pri
     if (Biz::Network::ServiceConfig::instance().connect_printables_print_url().empty()) {
         SPDLOG_WARN("Printing from Printables to Connect is not available with Prusa Connect (local).");
         AppServices::instance().dialog_manager().show_info_dialog(
-            // TRN Shown when printing a Printables model while PrusaSlicer uses the self-hosted
+            // TRN Shown when printing a Printables model while X-SandSlicer uses the self-hosted
             Biz::_u8L(
                 "Printing from Printables to Prusa Connect is not available with Prusa Connect (local). Download the model and slice it instead."
             ),
@@ -384,7 +384,7 @@ std::vector<BrowserLogicCommand> BrowserLogicPrintables::on_printables_event_req
 {
     if (!Biz::Network::ServiceConfig::instance().prusa_account_available()) {
         AppServices::instance().dialog_manager().show_info_dialog(
-            // TRN Shown when Printables asks to sign in while PrusaSlicer uses the self-hosted
+            // TRN Shown when Printables asks to sign in while X-SandSlicer uses the self-hosted
             Biz::_u8L(
                 "Signing in to Printables needs a Prusa Account. Choose Prusa Connect in the account menu to sign in."
             ),

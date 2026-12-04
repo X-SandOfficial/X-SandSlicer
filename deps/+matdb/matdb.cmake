@@ -1,5 +1,5 @@
 # Material database (JSON files). Not a library: the archive is only downloaded.
-# The PrusaSlicer build later copies it to resources/matdb.
+# The X-SandSlicer build later copies it to resources/matdb.
 set(_matdb_download_dir ${${PROJECT_NAME}_DEP_DOWNLOAD_DIR}/matdb)
 set(_matdb_install_dir ${${PROJECT_NAME}_DEP_INSTALL_PREFIX}/share/matdb)
 

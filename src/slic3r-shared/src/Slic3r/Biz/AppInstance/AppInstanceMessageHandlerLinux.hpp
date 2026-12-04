@@ -72,7 +72,7 @@ private:
     void broadcast_listener_respond_to_introspect(DBusConnection *connection, DBusMessage *request);
 
     /**
-     * Method AnotherInstance receives message from another PrusaSlicer instance.
+     * Method AnotherInstance receives message from another X-SandSlicer instance.
      */
     void broadcast_listener_handle_message(DBusConnection *connection, DBusMessage *request);
 
@@ -90,7 +90,7 @@ private:
     void multicast_listener_respond_to_introspect(DBusConnection *connection, DBusMessage *request);
 
     /**
-     * @brief method Message receives message from another PrusaSlicer instance 
+     * @brief method Message receives message from another X-SandSlicer instance 
      */
     void multicast_listener_handle_message(DBusConnection *connection, DBusMessage *request);
 };

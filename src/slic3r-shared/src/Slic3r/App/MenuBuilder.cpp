@@ -124,7 +124,7 @@ std::string MenuBuilder::item_name_translated(UniversalMenuItemName menu_item_na
                 case MenuItemName::Help:
                     return Biz::_u8L("Help");
                 case MenuItemName::PSWebsite:
-                    return Biz::_u8L("PrusaSlicer website");
+                    return Biz::_u8L("X-SandSlicer website");
                 case  MenuItemName::Samples:
                     return Biz::_u8L("Sample G-codes and models");
                 case  MenuItemName::Releases:
@@ -134,9 +134,9 @@ std::string MenuBuilder::item_name_translated(UniversalMenuItemName menu_item_na
                 case MenuItemName::ConfigFolder:
                     return Biz::_u8L("Show configuration folder");
                 case MenuItemName::ReportAnIssue:
-                    return Biz::_u8L("Report PrusaSlicer issue");
+                    return Biz::_u8L("Report X-SandSlicer issue");
                 case MenuItemName::About:
-                    return Biz::_u8L("About PrusaSlicer");
+                    return Biz::_u8L("About X-SandSlicer");
                 case MenuItemName::TipOfTheDay:
                     return Biz::_u8L("Show tip of the day");
                 case MenuItemName::KeyboardShortcutsDialog:
@@ -295,7 +295,7 @@ Render::Icon MenuBuilder::item_icon(UniversalMenuItemName menu_item_name)
 
     switch (std::get<MenuItemName>(menu_item_name)) {
     case MenuItemName::MainMenu:
-        return Render::Icon::PrusaSlicerIcon;
+        return Render::Icon::X-SandSlicerIcon;
     case MenuItemName::DeleteSelected:
     case MenuItemName::DeleteBed:
     case MenuItemName::DeleteSelectedObject:

@@ -19,7 +19,7 @@
  */
 namespace Slic3r::Biz::UserAccount::Pairing {
 
-constexpr std::string_view APP_NAME      = "PrusaSlicer";
+constexpr std::string_view APP_NAME      = "X-SandSlicer";
 constexpr std::string_view OPERATE_SCOPE = "operate";
 
 /** @brief Default poll interval when the server does not say, and the step of a slow_down. */

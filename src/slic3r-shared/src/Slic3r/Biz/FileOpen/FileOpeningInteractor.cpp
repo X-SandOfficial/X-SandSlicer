@@ -35,7 +35,7 @@ using Algorithms::ZipArchive;
 
 namespace {
 
-constexpr std::string_view DIRECTORY_PREFIX = "PrusaSlicer-archive-";
+constexpr std::string_view DIRECTORY_PREFIX = "X-SandSlicer-archive-";
 
 constexpr std::uint16_t HOST_UNIX   = 3;
 constexpr std::uint16_t HOST_DARWIN = 19;
@@ -168,7 +168,7 @@ bool is_junk_entry(const std::string& entry_name)
 }
 
 /**
- * @brief Checks for PrusaSlicer configuration, current or 2.x format.
+ * @brief Checks for X-SandSlicer configuration, current or 2.x format.
  */
 bool is_project_3mf(const fs::path& file_3mf)
 {

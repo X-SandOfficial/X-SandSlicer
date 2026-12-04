@@ -1,6 +1,6 @@
 // Original implementation of STEP format import created by Bambulab.
 // https://github.com/bambulab/BambuStudio
-// Forked off commit 1555904, modified by Prusa Research.
+// Forked off commit 1555904, modified by X-Sand.
 
 #pragma once
 

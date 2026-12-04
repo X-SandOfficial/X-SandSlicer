@@ -9,8 +9,8 @@
 #include "Slic3r/Utils.hpp"
 #include "Slic3r/Math.hpp"
 
-#define GCODEVIEWER_APP_NAME "PrusaSlicer G-code Viewer"
-#define GCODEVIEWER_APP_KEY  "PrusaSlicerGcodeViewer"
+#define GCODEVIEWER_APP_NAME "X-SandSlicer G-code Viewer"
+#define GCODEVIEWER_APP_KEY  "X-SandSlicerGcodeViewer"
 
 // this needs to be included early for MSVC (listing it in Build.PL is not enough)
 #include <memory>
@@ -42,7 +42,7 @@
 
 using coord_t = 
 #if 1
-// Saves around 32% RAM after slicing step, 6.7% after G-code export (tested on PrusaSlicer 2.2.0 final).
+// Saves around 32% RAM after slicing step, 6.7% after G-code export (tested on X-SandSlicer 2.2.0 final).
     Slic3r::Domain::coord_t;
 #else
     //FIXME At least FillRectilinear2 and std::boost Voronoi require coord_t to be 32bit.

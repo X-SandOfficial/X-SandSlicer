@@ -16,7 +16,7 @@ namespace {
 bool validate_repetier(const boost::optional<std::string>& name, const boost::optional<std::string>& soft)
 {
     if (soft) {
-        // See https://github.com/prusa3d/PrusaSlicer/issues/7807:
+        // See https://github.com/prusa3d/X-SandSlicer/issues/7807:
         // Repetier allows "rebranding", so the "name" value is not reliable when detecting
         // server type. Newer Repetier versions send "software", which should be invariant.
         return ((*soft) == "Repetier-Server");
@@ -77,7 +77,7 @@ bool PrintHostRepetier::perform(ProgressFn progress_fn, RetryFn retry_fn, ErrorF
         http->form_add(
             "autostart",
             "true"
-        ); // See https://github.com/prusa3d/PrusaSlicer/issues/7807#issuecomment-1235519371
+        ); // See https://github.com/prusa3d/X-SandSlicer/issues/7807#issuecomment-1235519371
     }
 
     http->form_add("a", "upload")

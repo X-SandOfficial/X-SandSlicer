@@ -6,7 +6,7 @@ namespace Slic3r::Biz::AppInstance {
 unsigned get_current_pid();
 
 /**
- * @brief Replaces the query string of every prusaslicer:// URL in the text with a placeholder.
+ * @brief Replaces the query string of every X-SandSlicer:// URL in the text with a placeholder.
  *
  * Login callbacks carry a single-use OAuth authorization code and download callbacks carry
  * user specific model URLs, so no query string may reach a log file. The scheme and path are

@@ -22,7 +22,7 @@ BrowserLogicConnectSelect::BrowserLogicConnectSelect(
         page_auth->pages_get_token() ?
             Biz::Network::ServiceConfig::instance().connect_select_printer_url() :
             std::string(),
-        {"_prusaSlicer"},
+        {"_X-SandSlicer"},
         "connect_loading",
         "connect_error",
         "Select printer"

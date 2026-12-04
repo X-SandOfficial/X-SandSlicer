@@ -10,8 +10,8 @@
     });
   }
   function send(event) {
-    if (window.PrusaSlicerWebviewMessage) {
-      window.PrusaSlicerWebviewMessage.postMessage(JSON.stringify({ event: event }));
+    if (window.X-SandSlicerWebviewMessage) {
+      window.X-SandSlicerWebviewMessage.postMessage(JSON.stringify({ event: event }));
     }
   }
   window.connectLocalLogin = {

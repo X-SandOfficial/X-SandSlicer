@@ -100,11 +100,11 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     def->gui_type     = GUIType::combobox;
     def->tooltip      = L("Controls how mouse buttons orbit, pan and select in the 3D scene");
     def->init_fn      = Domain::init_with(
-        MouseNavigationScheme::PrusaSlicer,
+        MouseNavigationScheme::X-SandSlicer,
         {
-            {int(MouseNavigationScheme::PrusaSlicer),
-             "prusaslicer",
-             def->L_CONTEXT("PrusaSlicer", "Mouse navigation scheme")},
+            {int(MouseNavigationScheme::X-SandSlicer),
+             "X-SandSlicer",
+             def->L_CONTEXT("X-SandSlicer", "Mouse navigation scheme")},
             {int(MouseNavigationScheme::Tinkercad),
              "tinkercad",
              def->L_CONTEXT("Tinkercad", "Mouse navigation scheme")},
@@ -625,7 +625,7 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     // TRN Label of a Preferences combobox choosing what happens when a hyperlink is clicked.
     def->label        = L("Open hyperlinks in web browser");
     // TRN Tooltip of the "Open hyperlinks in web browser" Preferences combobox.
-    def->tooltip      = L("Choose what happens when you click a link in PrusaSlicer: "
+    def->tooltip      = L("Choose what happens when you click a link in X-SandSlicer: "
                           "ask for confirmation, open it in your default web browser right away, or do nothing.");
     def->init_fn      = Domain::init_with(
         HyperlinkPolicy::Ask,
@@ -802,7 +802,7 @@ AppConfig::AppConfig() :
 std::unique_ptr<AppConfig> AppConfig::create_app_config()
 {
     std::unique_ptr<AppConfig> app_config;
-    const boost::filesystem::path appconfig_filename = boost::filesystem::path(Slic3r::data_dir()) / "shared_runtime" / "PrusaSlicer.json";
+    const boost::filesystem::path appconfig_filename = boost::filesystem::path(Slic3r::data_dir()) / "shared_runtime" / "X-SandSlicer.json";
     if (auto apc = AppConfig::load_appconfig(appconfig_filename.string()); apc)
          app_config = std::move(apc.value());
     else {

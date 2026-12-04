@@ -86,7 +86,7 @@ public:
         int object_idx{ -1 };
         int volume_idx{ -1 };
 
-        // PrusaSlicer 2.x used to center all loaded volume meshes around origin and kept this extra offset
+        // X-SandSlicer 2.x used to center all loaded volume meshes around origin and kept this extra offset
         // so reload from disk can use it. This centering is now removed and volume meshes retain their original
         // coordinate system. We keep this variable for now, it is read from & saved into a 3MF, but currently
         // not used. We will either need to use it to implement reload from disk for legacy projects,

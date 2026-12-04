@@ -58,7 +58,7 @@ std::string credential_body(
 {
     return nlohmann::json{
         {"id", id},
-        {"name", "PrusaSlicer"},
+        {"name", "X-SandSlicer"},
         {"subject", "user"},
         {"created_at", "2026-11-13T10:00:00Z"},
         {"expires_at", "2027-02-11T10:00:00Z"},
@@ -81,7 +81,7 @@ Pairing::Started started(int expires_in = 600, int interval = 5)
 TEST_CASE("Pairing request bodies follow the server contract", "[user_account][pairing]")
 {
     const nlohmann::json start = nlohmann::json::parse(Pairing::start_request_body());
-    CHECK(start["app_name"] == "PrusaSlicer");
+    CHECK(start["app_name"] == "X-SandSlicer");
     CHECK(start["scopes"] == nlohmann::json::array({"operate"}));
 
     const nlohmann::json poll = nlohmann::json::parse(Pairing::poll_request_body("abc"));
@@ -513,7 +513,7 @@ struct PairingFixture
 };
 
 const std::string ME_URL =
-    SERVER + "/api/v1/modules/com.github.aux.prusa3d.prusaslicer3-connector/account/api/v1/me/";
+    SERVER + "/api/v1/modules/com.github.aux.prusa3d.X-SandSlicer3-connector/account/api/v1/me/";
 const std::string PAIRING_URL       = SERVER + "/api/v1/auth/app-pairings";
 const std::string PAIRING_TOKEN_URL = PAIRING_URL + "/token";
 const std::string PAGE_SESSION_URL  = PAIRING_URL + "/session";

@@ -61,7 +61,7 @@ endif ()
 set(_patch_command "")
 if (UNIX AND NOT APPLE)
   # On non-apple UNIX platforms, finding the location of OpenSSL certificates is necessary at runtime, as there is no standard location usable across platforms.
-  # The OPENSSL_CERT_OVERRIDE flag is understood by PrusaSlicer and will trigger the search of certificates at initial application launch.
+  # The OPENSSL_CERT_OVERRIDE flag is understood by X-SandSlicer and will trigger the search of certificates at initial application launch.
   # Then ask the user for consent about the correctness of the found location.
   # CURL::libcurl is an ALIAS target since curl's CMake export started shipping both static and
   # shared imported targets (set_target_properties is not allowed on ALIAS targets), so the

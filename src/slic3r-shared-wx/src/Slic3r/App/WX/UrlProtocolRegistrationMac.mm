@@ -8,12 +8,12 @@
 
 namespace Slic3r::App::WX {
 
-void register_prusaslicer_url()
+void register_X-SandSlicer_url()
 {
     NSBundle* bundle = [NSBundle mainBundle];
     NSString* bundle_id = [bundle bundleIdentifier];
     if (bundle_id == nil) {
-        SPDLOG_INFO("prusaslicer:// URL registration skipped: not running from an application bundle.");
+        SPDLOG_INFO("X-SandSlicer:// URL registration skipped: not running from an application bundle.");
         return;
     }
     NSURL* bundle_url = [bundle bundleURL];
@@ -25,11 +25,11 @@ void register_prusaslicer_url()
 
     if (@available(macOS 12.0, *)) {
         [[NSWorkspace sharedWorkspace] setDefaultApplicationAtURL:bundle_url
-                                            toOpenURLsWithScheme:@"prusaslicer"
+                                            toOpenURLsWithScheme:@"X-SandSlicer"
                                                completionHandler:^(NSError* error) {
             if (error != nil) {
                 SPDLOG_ERROR(
-                    "Setting the default handler of prusaslicer:// failed: {}",
+                    "Setting the default handler of X-SandSlicer:// failed: {}",
                     [[error localizedDescription] UTF8String]
                 );
             }
@@ -37,7 +37,7 @@ void register_prusaslicer_url()
     } else {
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
-        status = LSSetDefaultHandlerForURLScheme(CFSTR("prusaslicer"), (CFStringRef) bundle_id);
+        status = LSSetDefaultHandlerForURLScheme(CFSTR("X-SandSlicer"), (CFStringRef) bundle_id);
 #pragma clang diagnostic pop
         if (status != noErr) {
             SPDLOG_ERROR("LSSetDefaultHandlerForURLScheme failed with status {}.", status);

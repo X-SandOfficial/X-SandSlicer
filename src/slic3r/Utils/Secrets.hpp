@@ -1,5 +1,5 @@
-#ifndef PRUSASLICER_SECRETS_HPP
-#define PRUSASLICER_SECRETS_HPP
+#ifndef X-SandSlicer_SECRETS_HPP
+#define X-SandSlicer_SECRETS_HPP
 
 namespace Slic3r {
 
@@ -7,4 +7,4 @@ bool check_secrets();
 
 }
 
-#endif // PRUSASLICER_SECRETS_HPP
+#endif // X-SandSlicer_SECRETS_HPP

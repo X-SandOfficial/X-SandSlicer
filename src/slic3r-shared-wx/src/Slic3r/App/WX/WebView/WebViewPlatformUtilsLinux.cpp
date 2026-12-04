@@ -286,7 +286,7 @@ void setup_webview_devtools(wxWebView* web_view)
 }
 
 namespace {
-constexpr const char* SERVER_TRUST_DATA_KEY = "prusaslicer-server-trust";
+constexpr const char* SERVER_TRUST_DATA_KEY = "X-SandSlicer-server-trust";
 
 /** @brief Hosts with a certificate accepted for the web context, main thread only. */
 std::unordered_set<std::string> g_allowed_hosts;

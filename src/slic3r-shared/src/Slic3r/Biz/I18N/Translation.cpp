@@ -57,9 +57,9 @@ void Translations::init_translations(const boost::filesystem::path& local_dir)
             lang_tags.find(lang.CanonicalName) != lang_tags.end())
         {
             if (lang.LayoutDirection == psLayout_RightToLeft) {
-                // PrusaSlicer does not support the Right to Left languages yet.
+                // X-SandSlicer does not support the Right to Left languages yet.
                 // Don't add this dictionary into m_translations.
-                SPDLOG_TRACE("The following language code requires right to left layout, which is not supported by PrusaSlicer: {}", lang.CanonicalName);
+                SPDLOG_TRACE("The following language code requires right to left layout, which is not supported by X-SandSlicer: {}", lang.CanonicalName);
             }
             else
                 m_translations.emplace_back( LanguageShortInfo{ lang.CanonicalName, 

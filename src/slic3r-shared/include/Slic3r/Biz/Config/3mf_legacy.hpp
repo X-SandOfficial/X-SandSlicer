@@ -59,7 +59,7 @@ namespace Slic3rLegacy {
     };
 
 
-    // Returns true if the 3mf file with the given filename is a PrusaSlicer project file (i.e. if it contains a config).
+    // Returns true if the 3mf file with the given filename is a X-SandSlicer project file (i.e. if it contains a config).
     extern std::pair<bool, std::optional<Slic3r::Semver>> is_project_3mf(const std::string&);
 
     // Load the content of a 3mf file into the given model and preset bundle.
@@ -70,7 +70,7 @@ namespace Slic3rLegacy {
         Slic3r::Biz::LegacyPresetMetadata& preset_metadata,
         Slic3r::Domain::Model* model,
         bool check_version,
-        boost::optional<Slic3r::Semver> &prusaslicer_generator_version,
+        boost::optional<Slic3r::Semver> &X-SandSlicer_generator_version,
         Slic3r::Domain::WipeTowersOnBeds& wipe_towers,
         Slic3r::Domain::CustomGCodesOnBeds& custom_gcodes,
         Slic3r::Biz::VirtualExtrudersConfig& out_virtual_extruders_config,

@@ -43,7 +43,7 @@ static wxBitmap make_bitmap(bool is_editor, double scale)
 
     if (!bmp_1x.IsOk()) {
         // Fallback to a bundled bitmap if the JPEG fails to load.
-        wxBitmapBundle* bmp_bndl = WX::get_bmp_bundle("PrusaSlicer", 400);
+        wxBitmapBundle* bmp_bndl = WX::get_bmp_bundle("X-SandSlicer", 400);
         bmp_1x = bmp_bndl->GetBitmap(bmp_bndl->GetPreferredBitmapSizeAtScale(1.0));
         // It's critical to have a valid bitmap here.
         if (!bmp_1x.IsOk()) return wxBitmap();
@@ -188,7 +188,7 @@ void SplashScreen::Decorate(wxBitmap& bmp)
     // load bitmap for logo
     WX::BitmapCache bmp_cache;
     int logo_size = lround(width * 0.25);
-    wxBitmap* logo_bmp_ptr = bmp_cache.load_svg(m_is_editor ? "PrusaSlicer" : "PrusaSlicer-gcodeviewer", logo_size, logo_size);
+    wxBitmap* logo_bmp_ptr = bmp_cache.load_svg(m_is_editor ? "X-SandSlicer" : "X-SandSlicer-gcodeviewer", logo_size, logo_size);
     if (logo_bmp_ptr == nullptr)
         return;
 
@@ -284,7 +284,7 @@ void SplashScreen::ConstantText::init(const wxFont& init_font, bool is_editor, i
         fmt::format(
             fmt::runtime(
                 Biz::_u8L(
-                    // TRN: {} is a placeholder for the application name (e.g., "PrusaSlicer").
+                    // TRN: {} is a placeholder for the application name (e.g., "X-SandSlicer").
                     // Please preserve the "\n" newline characters to maintain the 3-line format
                     // of this phrase.
                     "{} is based on Slic3r\n"
@@ -294,7 +294,7 @@ void SplashScreen::ConstantText::init(const wxFont& init_font, bool is_editor, i
             ),
             SLIC3R_APP_NAME
         ),
-        Biz::_u8L("Developed by Prusa Research."),
+        Biz::_u8L("Developed by X-Sand."),
         Biz::_u8L("Licensed under GNU AGPLv3.")
     );
     credits = from_u8(credits_str);

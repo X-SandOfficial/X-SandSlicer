@@ -13,7 +13,7 @@
 namespace Slic3r::App::Browser {
 
 BrowserLogicLogInRedirect::BrowserLogicLogInRedirect(Biz::UserAccount::UserAccountInteractor& user_account) :
-    AbstractBrowserLogic({}, {"PrusaSlicerWebviewMessage"}, "login_before_redirect"),
+    AbstractBrowserLogic({}, {"X-SandSlicerWebviewMessage"}, "login_before_redirect"),
     m_user_account(user_account)
 {
     set_title("Sign in");
@@ -30,7 +30,7 @@ std::vector<BrowserLogicCommand> BrowserLogicLogInRedirect::on_loaded_webview_ev
         m_load_default_url = false;
         m_redirect_url     = m_user_account.on_log_in_request("en", true);
         return {
-            {BrowserLogicCommandType::RegisterPrusaSlicerURL, std::string()},
+            {BrowserLogicCommandType::RegisterX-SandSlicerURL, std::string()},
             {BrowserLogicCommandType::LoadResourcesPage, "login_redirected"},
             {BrowserLogicCommandType::OpenExternalBrowserForced, m_redirect_url}
         };
@@ -65,7 +65,7 @@ std::vector<BrowserLogicCommand> BrowserLogicLogInRedirect::on_user_account_id_s
 std::vector<BrowserLogicCommand>
 BrowserLogicLogInRedirect::on_navigation_request_webview_event(const std::string& url, const std::string& current_url)
 {
-    if (url.find("prusaslicer") == 0) {
+    if (url.find("X-SandSlicer") == 0) {
         m_user_account.on_log_in_code_response(url);
 
         return {
@@ -80,7 +80,7 @@ BrowserLogicLogInRedirect::on_navigation_request_webview_event(const std::string
     if (url.find("accounts.google.com") != std::string::npos || url.find("appleid.apple.com") != std::string::npos || url.find("facebook.com") != std::string::npos)
     {
         return {
-            {BrowserLogicCommandType::RegisterPrusaSlicerURL, std::string()}, 
+            {BrowserLogicCommandType::RegisterX-SandSlicerURL, std::string()}, 
             {BrowserLogicCommandType::OpenExternalBrowserForced, url}
         };
     }

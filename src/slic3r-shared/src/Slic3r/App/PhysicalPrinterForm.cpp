@@ -359,7 +359,7 @@ void PhysicalPrinterForm::build_form()
         m_host_type = row->emplace_back<ComboBox>(std::move(labels));
         m_host_type->set_flex_grow(1);
         m_host_type->tooltip().set_text(_u8L(
-            "PrusaSlicer can upload G-code files to a printer host.\n"
+            "X-SandSlicer can upload G-code files to a printer host.\n"
             "This field must contain the kind of the host."
         ));
         m_host_type->callbacks().selection_changed = [this, test](int)
@@ -376,7 +376,7 @@ void PhysicalPrinterForm::build_form()
         m_host_group,
         _u8L("Hostname, IP or URL"),
         _u8L(
-            "PrusaSlicer can upload G-code files to a printer host.\n"
+            "X-SandSlicer can upload G-code files to a printer host.\n"
             "This field should contain the hostname, IP address or URL\n"
             "of the printer host instance.\n"
             "Print host behind HAProxy with basic auth enabled can be accessed\n"
@@ -403,7 +403,7 @@ void PhysicalPrinterForm::build_form()
         m_api_key_group,
         _u8L("API key / password"),
         _u8L(
-            "PrusaSlicer can upload G-code files to a printer host.\n"
+            "X-SandSlicer can upload G-code files to a printer host.\n"
             "This field should contain the API key or the password\n"
             "required for authentication."
         )

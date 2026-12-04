@@ -60,10 +60,10 @@ void web_view_show_unavailable_message(wxWindow* parent, wxSizer* sizer, wxWebVi
         webView->Hide();
     }
 
-    // TRN %1% is the application name, e.g. PrusaSlicer.
+    // TRN %1% is the application name, e.g. X-SandSlicer.
     wxString message = format_wxstr(_L("%1% could not start the embedded web browser."), SLIC3R_APP_NAME);
     message += L"\n\n";
-    // TRN Both %1% are the application name, e.g. PrusaSlicer.
+    // TRN Both %1% are the application name, e.g. X-SandSlicer.
     message += format_wxstr(_L("This usually happens when another version of %1% is running. Close it and restart %1%."), SLIC3R_APP_NAME);
 
     const int em_unit = w_config()->em_unit();

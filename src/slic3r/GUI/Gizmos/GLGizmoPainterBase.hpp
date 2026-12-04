@@ -1,6 +1,6 @@
-///|/ Copyright (c) Prusa Research 2019 - 2023 Pavel Mikuš @Godrak, Lukáš Matěna @lukasmatena, Enrico Turri @enricoturri1966, Vojtěch Bubník @bubnikv, Lukáš Hejl @hejllukas, Filip Sykala @Jony01
+///|/ Copyright (c) X-Sand 2019 - 2023 Pavel Mikuš @Godrak, Lukáš Matěna @lukasmatena, Enrico Turri @enricoturri1966, Vojtěch Bubník @bubnikv, Lukáš Hejl @hejllukas, Filip Sykala @Jony01
 ///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+///|/ X-SandSlicer is released under the terms of the AGPLv3 or higher
 ///|/
 #ifndef slic3r_GLGizmoPainterBase_hpp_
 #define slic3r_GLGizmoPainterBase_hpp_
@@ -46,11 +46,11 @@ public:
 
     void request_update_render_data() { m_update_render_data = true; }
 
-#ifdef PRUSASLICER_TRIANGLE_SELECTOR_DEBUG
+#ifdef X-SandSlicer_TRIANGLE_SELECTOR_DEBUG
     void render_debug(ImGuiWrapper* imgui);
     bool m_show_triangles{false};
     bool m_show_invalid{false};
-#endif // PRUSASLICER_TRIANGLE_SELECTOR_DEBUG
+#endif // X-SandSlicer_TRIANGLE_SELECTOR_DEBUG
 
 protected:
     bool m_update_render_data = false;
@@ -63,9 +63,9 @@ private:
     GLModel                m_iva_enforcers;
     GLModel                m_iva_blockers;
     std::array<GLModel, 3> m_iva_seed_fills;
-#ifdef PRUSASLICER_TRIANGLE_SELECTOR_DEBUG
+#ifdef X-SandSlicer_TRIANGLE_SELECTOR_DEBUG
     std::array<GLModel, 3> m_varrays;
-#endif // PRUSASLICER_TRIANGLE_SELECTOR_DEBUG
+#endif // X-SandSlicer_TRIANGLE_SELECTOR_DEBUG
 
 protected:
     GLModel m_paint_contour;

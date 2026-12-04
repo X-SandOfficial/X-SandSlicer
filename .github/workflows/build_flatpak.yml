@@ -23,7 +23,7 @@ on:
 
 jobs:
   build_flatpak:
-    uses: Prusa-Development/PrusaSlicer-Actions/.github/workflows/build_flatpak.yml@master
+    uses: Prusa-Development/X-SandSlicer-Actions/.github/workflows/build_flatpak.yml@master
     secrets: inherit
     with:
       actions_branch: master
@@ -33,7 +33,7 @@ jobs:
 
   ui_tests:
     needs: build_flatpak
-    uses: Prusa-Development/PrusaSlicer-Testing/.github/workflows/run_fast_tests.yml@main
+    uses: Prusa-Development/X-SandSlicer-Testing/.github/workflows/run_fast_tests.yml@main
     secrets: inherit
     with:
       build: ${{ github.sha }}

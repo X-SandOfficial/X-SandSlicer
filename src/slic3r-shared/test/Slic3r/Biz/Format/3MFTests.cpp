@@ -348,10 +348,10 @@ void append_box(std::ostream& vertices, std::ostream& triangles, int first_verte
 }
 
 // Writes a 3mf with a single object made of a part and a modifier, laid out the way
-// PrusaSlicer < 2.3 stored it: only "slic3rpe:Version3mf" (no "Application") metadata
+// X-SandSlicer < 2.3 stored it: only "slic3rpe:Version3mf" (no "Application") metadata
 // in the model file, volume types in Metadata/Slic3r_PE_model.config.
-// With prusaslicer_data == false, only a plain 3mf with the same geometry is written.
-void write_pre_2_3_3mf(const fs::path& file_path, bool prusaslicer_data)
+// With X-SandSlicer_data == false, only a plain 3mf with the same geometry is written.
+void write_pre_2_3_3mf(const fs::path& file_path, bool X-SandSlicer_data)
 {
     std::ostringstream vertices, triangles;
     append_box(vertices, triangles, 0, Vec3d{0., 0., 0.}, Vec3d{20., 20., 20.});
@@ -374,7 +374,7 @@ void write_pre_2_3_3mf(const fs::path& file_path, bool prusaslicer_data)
         "<model unit=\"millimeter\" xml:lang=\"en-US\" "
         "xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" "
         "xmlns:slic3rpe=\"http://schemas.slic3r.org/3mf/2017/06\">\n" +
-        std::string(prusaslicer_data ? "<metadata name=\"slic3rpe:Version3mf\">1</metadata>\n" : "") +
+        std::string(X-SandSlicer_data ? "<metadata name=\"slic3rpe:Version3mf\">1</metadata>\n" : "") +
         "<resources>\n<object id=\"1\" type=\"model\">\n<mesh>\n"
         "<vertices>\n" + vertices.str() + "</vertices>\n"
         "<triangles>\n" + triangles.str() + "</triangles>\n"
@@ -401,7 +401,7 @@ void write_pre_2_3_3mf(const fs::path& file_path, bool prusaslicer_data)
     REQUIRE(archive.add_entry("[Content_Types].xml", content_types.data(), content_types.size()));
     REQUIRE(archive.add_entry("_rels/.rels", relationships.data(), relationships.size()));
     REQUIRE(archive.add_entry("3D/3dmodel.model", model.data(), model.size()));
-    if (prusaslicer_data)
+    if (X-SandSlicer_data)
         REQUIRE(archive.add_entry("Metadata/Slic3r_PE_model.config", model_config.data(), model_config.size()));
     REQUIRE(archive.close());
 }
@@ -419,10 +419,10 @@ std::optional<Read3mfIssueType> load_3mf_fatal_issue(const fs::path& file_path)
 
 } // namespace
 
-TEST_CASE("3MF saved by PrusaSlicer < 2.3 is loaded by the legacy loader with modifiers kept", "[3mf]")
+TEST_CASE("3MF saved by X-SandSlicer < 2.3 is loaded by the legacy loader with modifiers kept", "[3mf]")
 {
-    // PrusaSlicer < 2.3 did not store the "Application" metadata, which the new loader used
-    // to detect old PrusaSlicer 3mfs. These were then loaded as generic 3mfs, ignoring
+    // X-SandSlicer < 2.3 did not store the "Application" metadata, which the new loader used
+    // to detect old X-SandSlicer 3mfs. These were then loaded as generic 3mfs, ignoring
     // the volume types stored in Metadata/Slic3r_PE_model.config (PD-603).
     const fs::path temp_dir = fs::temp_directory_path() / fs::unique_path("slic3r-3mf-pre-2-3-%%%%-%%%%");
     fs::create_directories(temp_dir);
@@ -445,7 +445,7 @@ TEST_CASE("3MF saved by PrusaSlicer < 2.3 is loaded by the legacy loader with mo
     CHECK(legacy_model.objects[0]->volumes[1]->is_modifier());
 }
 
-TEST_CASE("3MF without PrusaSlicer metadata is not handed over to the legacy loader", "[3mf]")
+TEST_CASE("3MF without X-SandSlicer metadata is not handed over to the legacy loader", "[3mf]")
 {
     const fs::path temp_dir = fs::temp_directory_path() / fs::unique_path("slic3r-3mf-generic-%%%%-%%%%");
     fs::create_directories(temp_dir);
@@ -463,7 +463,7 @@ TEST_CASE("3MF without PrusaSlicer metadata is not handed over to the legacy loa
 namespace {
 
 // Writes a 3mf whose root model file is not well-formed XML: an unescaped '&' in the "Title"
-// metadata, as PrusaSlicer 2.3.0-rc1 wrote object names (#5577). The "Application" metadata
+// metadata, as X-SandSlicer 2.3.0-rc1 wrote object names (#5577). The "Application" metadata
 // is written either before or after the broken line.
 void write_3mf_with_invalid_xml(const fs::path& file_path, bool application_first)
 {
@@ -479,7 +479,7 @@ void write_3mf_with_invalid_xml(const fs::path& file_path, bool application_firs
         "<Relationship Target=\"/3D/3dmodel.model\" Id=\"rel-1\" "
         "Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n"
         "</Relationships>\n";
-    const std::string application = "<metadata name=\"Application\">PrusaSlicer-2.3.0-rc1+win64</metadata>\n";
+    const std::string application = "<metadata name=\"Application\">X-SandSlicer-2.3.0-rc1+win64</metadata>\n";
     const std::string title = "<metadata name=\"Title\">Michael & Leah</metadata>\n";
     const std::string model =
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"

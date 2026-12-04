@@ -159,7 +159,7 @@ void fill_iniconf(ConfMap &m, const Domain::ConfigView &cfg, const Domain::SLA::
     //m["printerProfile"] = cfg.get<std::string>("printer_settings_id");
     //m["printProfile"]   = cfg.get<std::string>("sla_print_settings_id");
     m["fileCreationTimestamp"] = Utils::utc_timestamp();
-    m["prusaSlicerVersion"]    = SLIC3R_BUILD_ID;
+    m["X-SandSlicerVersion"]    = SLIC3R_BUILD_ID;
 
     // Set statistics values to the printer
     double used_material = (stats.objects_used_material +
@@ -226,9 +226,9 @@ void store_sl1(
         zipper.add_entry("config.json");
         zipper << tilt_options_to_json(print_config, iniconf);
 
-        zipper.add_entry("prusaslicer.ini");
+        zipper.add_entry("X-SandSlicer.ini");
         zipper << serialized_config.ini;
-        zipper.add_entry("prusaslicer.json");
+        zipper.add_entry("X-SandSlicer.json");
         zipper << serialized_config.json;
 
 

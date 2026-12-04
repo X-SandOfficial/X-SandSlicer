@@ -96,7 +96,7 @@ static const std::unordered_map<Icon, const char*> ICON_FILENAMES = {
     {Icon::KeyBackspace, "key_backspace"},
 
     {Icon::ClippyMarker, "notification_clippy"},
-    {Icon::PrusaSlicerIcon, "PrusaSlicer"},
+    {Icon::X-SandSlicerIcon, "X-SandSlicer"},
     {Icon::Printables, "printables"},
     {Icon::Connect, "connect"},
     {Icon::Cloud, "cloud"},

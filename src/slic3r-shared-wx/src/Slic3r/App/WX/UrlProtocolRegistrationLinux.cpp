@@ -2,7 +2,7 @@
 
 namespace Slic3r::App::WX {
 
-void register_prusaslicer_url()
+void register_X-SandSlicer_url()
 {
     // unused on Linux
     // Should stay empty.

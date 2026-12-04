@@ -4,7 +4,7 @@
 
 namespace Slic3r::Biz::Format::ProjectFileConstants {
 
-inline constexpr std::string_view PRUSA_PROJECT_FILEPATH = "Metadata/PrusaSlicer3_project.json";
+inline constexpr std::string_view PRUSA_PROJECT_FILEPATH = "Metadata/X-SandSlicer3_project.json";
 inline constexpr std::string_view PROJECT_METADATA       = "project";
 inline constexpr std::string_view PRESET_METADATA        = "preset";
 inline constexpr std::string_view CONFIGURATION          = "configuration";

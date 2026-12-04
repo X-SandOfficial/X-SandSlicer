@@ -18,12 +18,12 @@ endif ()
 set(_openssl_depends "")
 
 if (WIN32)
-    # OpenSSL is not needed by PrusaSlicer itself on Windows, but Paho MQTT links it on every
+    # OpenSSL is not needed by X-SandSlicer itself on Windows, but Paho MQTT links it on every
     # platform, so the Windows build (Perl Configure + nmake) has to be available here.
     #
     # OpenSSL's Configure needs a native Windows Perl. It is fetched as a pinned portable
     # Strawberry Perl by StrawberryPerl.cmake. It lives in a separate file on purpose: the
-    # flatpak manifest generator in PrusaSlicer-Actions takes the first URL it finds in
+    # flatpak manifest generator in X-SandSlicer-Actions takes the first URL it finds in
     # OpenSSL.cmake as the OpenSSL source archive, so this file must contain only that one.
     include(${CMAKE_CURRENT_LIST_DIR}/StrawberryPerl.cmake)
     set(_openssl_depends dep_Perl)

@@ -42,7 +42,7 @@ std::string failure_reason(Biz::UserAccount::PairingFailure failure)
         );
     case PairingFailure::NoOperateScope:
         return Biz::_u8L(
-            "The approval does not allow printing. PrusaSlicer needs the permission to operate printers to send prints, approve it with that permission."
+            "The approval does not allow printing. X-SandSlicer needs the permission to operate printers to send prints, approve it with that permission."
         );
     case PairingFailure::Unreachable:
         return Biz::_u8L("Cannot connect to the server.");
@@ -54,7 +54,7 @@ std::string failure_reason(Biz::UserAccount::PairingFailure failure)
         return Biz::_u8L("The sign-in was approved, but the server has no account to show for it.");
     case PairingFailure::AccountUnavailable:
         return Biz::_u8L(
-            "The sign-in was approved, but your account cannot be loaded from the server yet. PrusaSlicer keeps trying and finishes signing in by itself."
+            "The sign-in was approved, but your account cannot be loaded from the server yet. X-SandSlicer keeps trying and finishes signing in by itself."
         );
     }
     return {};
@@ -64,7 +64,7 @@ std::string failure_reason(Biz::UserAccount::PairingFailure failure)
 BrowserLogicConnectLocalLogIn::BrowserLogicConnectLocalLogIn(
     Biz::UserAccount::UserAccountInteractor& user_account
 ) :
-    AbstractBrowserLogic({}, {"PrusaSlicerWebviewMessage"}, LOGIN_PAGE),
+    AbstractBrowserLogic({}, {"X-SandSlicerWebviewMessage"}, LOGIN_PAGE),
     m_user_account(user_account)
 {
     set_title("Sign in");
@@ -101,7 +101,7 @@ std::vector<BrowserLogicCommand> BrowserLogicConnectLocalLogIn::page_init_comman
 {
     const nlohmann::json texts = {
         {"opening", Biz::_u8L("Connecting to your local Prusa Connect server…")},
-        {"waitingTitle", Biz::_u8L("Approve PrusaSlicer on your local Prusa Connect server")},
+        {"waitingTitle", Biz::_u8L("Approve X-SandSlicer on your local Prusa Connect server")},
         {"waitingHint", Biz::_u8L("Sign in on the server and approve this code:")},
         {"waitingStatus", Biz::_u8L("Waiting for approval…")},
         {"openInBrowser", Biz::_u8L("Open in browser")},

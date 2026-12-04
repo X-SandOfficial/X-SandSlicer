@@ -422,7 +422,7 @@ VirtualExtruders deserialize_virtual_extruders_from_project_json(
 )
 {
     if (!virtual_extruders_json.is_array()) {
-        SPDLOG_ERROR("PrusaSlicer3_project.json: virtual_extruders is not an array, ignoring");
+        SPDLOG_ERROR("X-SandSlicer3_project.json: virtual_extruders is not an array, ignoring");
         return {};
     }
 

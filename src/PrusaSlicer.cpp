@@ -29,7 +29,7 @@
 
 #include "libslic3r/libslic3r.h"
 
-#include "PrusaSlicer.hpp"
+#include "X-SandSlicer.hpp"
 
 // __has_feature() is used later for Clang, this is for compatibility with other compilers (such as GCC and MSVC)
 #ifndef __has_feature
@@ -57,7 +57,7 @@ extern "C" {
 
 #if defined(SLIC3R_UBSAN)
 extern "C" {
-    // Enable printing stacktrace by default. It can be disabled by running PrusaSlicer with "UBSAN_OPTIONS=print_stacktrace=0".
+    // Enable printing stacktrace by default. It can be disabled by running X-SandSlicer with "UBSAN_OPTIONS=print_stacktrace=0".
     const char *__ubsan_default_options() {
         return "print_stacktrace=1";
     }

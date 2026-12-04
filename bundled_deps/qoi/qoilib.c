@@ -1,4 +1,4 @@
-// PrusaSlicer specific: 
+// X-SandSlicer specific: 
 // Include and compile QOI library.
 
 #define QOI_IMPLEMENTATION

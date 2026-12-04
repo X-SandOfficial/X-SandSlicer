@@ -1,6 +1,6 @@
 kind: vendor
 id: PrusaResearchSLA
-name: Prusa Research SLA
+name: X-Sand SLA
 version: 1.0.0
 features:
   printer: {}

@@ -75,7 +75,7 @@ private:
     void handle_message_type_login(const std::string& data);
 
     /**
-     * @brief Dispatches a single prusaslicer://login url to the listeners on the main thread.
+     * @brief Dispatches a single X-SandSlicer://login url to the listeners on the main thread.
      */
     void dispatch_login(const std::string& url);
 

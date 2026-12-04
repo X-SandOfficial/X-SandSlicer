@@ -1257,7 +1257,7 @@ void ProjectInteractor::on_download_models(const std::vector<std::string>& messa
     if (m_raise_app_fn) {
         m_raise_app_fn();
     }
-    m_file_downloader_interactor.download_files_prusaslicer_url(
+    m_file_downloader_interactor.download_files_X-SandSlicer_url(
         message,
         std::make_shared<FileDownloader::PrintablesFileDownloaderTag>()
     );

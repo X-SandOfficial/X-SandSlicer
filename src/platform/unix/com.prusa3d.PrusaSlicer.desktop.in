@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=PrusaSlicer (@SLIC3R_BUILD_ID@)
+Name=X-SandSlicer (@SLIC3R_BUILD_ID@)
 GenericName=3D Printing Software
-Icon=com.prusa3d.PrusaSlicer
+Icon=com.prusa3d.X-SandSlicer
 Exec=/app/bin/slic3r-app-launcher --single-instance-on-url %u
 Terminal=false
 Type=Application
-MimeType=model/stl;application/vnd.ms-3mfdocument;application/prs.wavefront-obj;application/x-amf;x-scheme-handler/prusaslicer;
+MimeType=model/stl;application/vnd.ms-3mfdocument;application/prs.wavefront-obj;application/x-amf;x-scheme-handler/X-SandSlicer;
 Categories=Graphics;3DGraphics;Engineering;
 Keywords=3D;Printing;Slicer;slice;3D;printer;convert;gcode;stl;obj;amf;SLA
 StartupNotify=false

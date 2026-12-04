@@ -207,13 +207,13 @@ msgstr "Yapılandırma anlık görüntüsü alınamadı."
 
 #: src/slic3r/Config/Snapshot.cpp:602
 msgid ""
-"PrusaSlicer has encountered an error while taking a configuration snapshot."
+"X-SandSlicer has encountered an error while taking a configuration snapshot."
 msgstr ""
-"PrusaSlicer yapılandırma anlık görüntüsü alırken bir hatayla karşılaştı."
+"X-SandSlicer yapılandırma anlık görüntüsü alırken bir hatayla karşılaştı."
 
 #: src/slic3r/Config/Snapshot.cpp:603
-msgid "PrusaSlicer error"
-msgstr "PrusaSlicer hatası"
+msgid "X-SandSlicer error"
+msgstr "X-SandSlicer hatası"
 
 #: src/slic3r/Config/Snapshot.cpp:605
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1102
@@ -281,7 +281,7 @@ msgstr ""
 
 #. TRN Error dialog shown at startup. The path of the folder follows on the next line.
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/DesktopApp.cpp:558
-msgid "PrusaSlicer could not copy the system presets into its data folder:"
+msgid "X-SandSlicer could not copy the system presets into its data folder:"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/DesktopApp.cpp:563
@@ -295,11 +295,11 @@ msgid "Details:"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/DesktopApp.cpp:570
-msgid "PrusaSlicer will close."
+msgid "X-SandSlicer will close."
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/DesktopApp.cpp:573
-msgid "PrusaSlicer - Loading presets failed"
+msgid "X-SandSlicer - Loading presets failed"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/DesktopApp.cpp:582
@@ -313,7 +313,7 @@ msgstr ""
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/DesktopApp.cpp:805
 #, c++-format
 msgid ""
-"PrusaSlicer crashed last time when attempting to set window position or "
+"X-SandSlicer crashed last time when attempting to set window position or "
 "size.\n"
 "We are sorry for the inconvenience, it unfortunately happens with certain "
 "multiple-monitor setups.\n"
@@ -325,8 +325,8 @@ msgid ""
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/DesktopApp.cpp:821
-msgid "PrusaSlicer started after a crash"
-msgstr "PrusaSlicer bir çökmeden sonra başladı"
+msgid "X-SandSlicer started after a crash"
+msgstr "X-SandSlicer bir çökmeden sonra başladı"
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/GUI_Descriptions.cpp:41
 msgid "Revert color to default"
@@ -386,7 +386,7 @@ msgid ""
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:391
-msgid "PrusaSlicer - Switching language"
+msgid "X-SandSlicer - Switching language"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:396
@@ -396,7 +396,7 @@ msgid ""
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:398
-msgid "PrusaSlicer - Switching theme"
+msgid "X-SandSlicer - Switching theme"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:405
@@ -416,7 +416,7 @@ msgid "Crash reporting is now disabled. {}"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:415
-msgid "PrusaSlicer - Enable crash reporting"
+msgid "X-SandSlicer - Enable crash reporting"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:432
@@ -496,7 +496,7 @@ msgstr "Dil"
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:885
 #, boost-format
-msgid "Switching PrusaSlicer to language %1% failed."
+msgid "Switching X-SandSlicer to language %1% failed."
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:888
@@ -507,7 +507,7 @@ msgid ""
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:890
-msgid "PrusaSlicer - Switching language failed"
+msgid "X-SandSlicer - Switching language failed"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/ModePaletteComboBox.cpp:12
@@ -548,7 +548,7 @@ msgstr "Palet 8"
 msgid "Version {}"
 msgstr ""
 
-#. TRN: {} is a placeholder for the application name (e.g., "PrusaSlicer").
+#. TRN: {} is a placeholder for the application name (e.g., "X-SandSlicer").
 #. Please preserve the "\n" newline characters to maintain the 3-line format
 #. of this phrase.
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/SplashScreen.cpp:290
@@ -563,8 +563,8 @@ msgstr ""
 "Slic3r alt yapısına sahiptir."
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/SplashScreen.cpp:297
-msgid "Developed by Prusa Research."
-msgstr "Prusa Research tarafından geliştirilmiştir."
+msgid "Developed by X-Sand."
+msgstr "X-Sand tarafından geliştirilmiştir."
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/SplashScreen.cpp:298
 msgid "Licensed under GNU AGPLv3."
@@ -1704,11 +1704,11 @@ msgstr ""
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:241
 msgid ""
 "This custom code is inserted at every layer change, right before the Z move. "
-"Note that you can use placeholder variables for all PrusaSlicer settings as "
+"Note that you can use placeholder variables for all X-SandSlicer settings as "
 "well as [layer_num] and [layer_z]."
 msgstr ""
 "Bu özel kod, Z hareketinden hemen önce her katman değişikliğinde eklenir. "
-"Yer tutucu değişkenlerini tüm PrusaSlicer ayarlarının yanı sıra [layer_num] "
+"Yer tutucu değişkenlerini tüm X-SandSlicer ayarlarının yanı sıra [layer_num] "
 "ve [layer_z] için kullanabileceğinizi unutmayın."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:251
@@ -1720,14 +1720,14 @@ msgid ""
 "This code is inserted between objects when using sequential printing. By "
 "default extruder and bed temperature are reset using non-wait command; "
 "however if M104, M109, M140 or M190 are detected in this custom code, "
-"PrusaSlicer will not add temperature commands. Note that you can use "
-"placeholder variables for all PrusaSlicer settings, so you can put a \"M109 "
+"X-SandSlicer will not add temperature commands. Note that you can use "
+"placeholder variables for all X-SandSlicer settings, so you can put a \"M109 "
 "S[first_layer_temperature]\" command wherever you want."
 msgstr ""
 "Sıralı baskı kullanılırken bu kod nesneler arasına eklenir. Varsayılan "
 "olarak ekstrüder ve tabla sıcaklığı, non-wait komutunu kullanarak "
 "sıfırlanır; ancak bu özel kodda M104, M109, M140 veya M190 algılanırsa, "
-"PrusaSlicer sıcaklık komutları eklemeyecektir. Tüm PrusaSlicer ayarları için "
+"X-SandSlicer sıcaklık komutları eklemeyecektir. Tüm X-SandSlicer ayarları için "
 "yer tutucu değişkenleri kullanabileceğinizi unutmayın, böylece istediğiniz "
 "yere \\ \"M109 S [first_layer_temperature] \" komutunu koyabilirsiniz."
 
@@ -2066,12 +2066,12 @@ msgstr "Tek tek nesneleri tamamla"
 msgid ""
 "When printing multiple objects or copies, this feature will complete each "
 "object before moving onto next one (and starting it from its bottom layer). "
-"This feature is useful to avoid the risk of ruined prints. PrusaSlicer "
+"This feature is useful to avoid the risk of ruined prints. X-SandSlicer "
 "should warn and prevent you from extruder collisions, but beware."
 msgstr ""
 "Birden çok nesne veya kopya yazdırırken, bu özellik her nesneyi bir "
 "sonrakine geçmeden önce tamamlar (ve onu alt katmanından başlatır). Bu "
-"özellik, hatalı baskı riskini önlemek için kullanışlıdır. PrusaSlicer sizi "
+"özellik, hatalı baskı riskini önlemek için kullanışlıdır. X-SandSlicer sizi "
 "ekstrüder çarpmalarına karşı uyarır ve önlem alır fakat yine de dikkatli "
 "olun."
 
@@ -2194,9 +2194,9 @@ msgstr ""
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:806
 msgid ""
 "This end procedure is inserted at the end of the output file. Note that you "
-"can use placeholder variables for all PrusaSlicer settings."
+"can use placeholder variables for all X-SandSlicer settings."
 msgstr ""
-"Bu bitiş prosedürü, çıktı dosyasının sonuna eklenir. Tüm PrusaSlicer "
+"Bu bitiş prosedürü, çıktı dosyasının sonuna eklenir. Tüm X-SandSlicer "
 "ayarları için yer tutucu değişkenleri kullanabileceğinizi unutmayın."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:827
@@ -2204,12 +2204,12 @@ msgid ""
 "This end procedure is inserted at the end of the output file, before the "
 "printer end gcode (and before any toolchange from this filament in case of "
 "multimaterial printers). Note that you can use placeholder variables for all "
-"PrusaSlicer settings. If you have multiple extruders, the gcode is processed "
+"X-SandSlicer settings. If you have multiple extruders, the gcode is processed "
 "in extruder order."
 msgstr ""
 "Bu son prosedür, çıktı dosyasının sonuna, yazıcı bitiş g kod'undan önce (ve "
 "çok malzemeli yazıcılar için bu filamentten herhangi bir takım "
-"değişikliğinden önce) eklenir. Tüm PrusaSlicer ayarları için yer tutucu "
+"değişikliğinden önce) eklenir. Tüm X-SandSlicer ayarları için yer tutucu "
 "değişkenleri kullanabileceğinizi unutmayın. Birden fazla ekstrüderiniz "
 "varsa, g kod ekstrüder sırasına göre işlenir."
 
@@ -2348,11 +2348,11 @@ msgstr "Gerekirse fazladan duvar ekle"
 #, fuzzy
 msgid ""
 "Add more perimeters when needed for avoiding gaps in sloping walls. "
-"PrusaSlicer keeps adding perimeters, until more than 70% of the loop "
+"X-SandSlicer keeps adding perimeters, until more than 70% of the loop "
 "immediately above is supported."
 msgstr ""
 "Eğimli duvarlardaki boşlukları önlemek için gerektiğinde daha fazla duvar "
-"ekler. PrusaSlicer, hemen üstteki döngünün %70'inden fazlası desteklenene "
+"ekler. X-SandSlicer, hemen üstteki döngünün %70'inden fazlası desteklenene "
 "kadar duvar eklemeye devam eder."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:961
@@ -2472,7 +2472,7 @@ msgstr "Varsayılan ekstrüzyon genişliği"
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:1062
 msgid ""
 "Set this to a non-zero value to allow a manual extrusion width. If left to "
-"zero, PrusaSlicer derives extrusion widths from the nozzle diameter (see the "
+"zero, X-SandSlicer derives extrusion widths from the nozzle diameter (see the "
 "tooltips for perimeter extrusion width, infill extrusion width etc). If "
 "expressed as percentage (for example: 230%), it will be computed over nozzle "
 "diameter."
@@ -2708,12 +2708,12 @@ msgid ""
 "After a tool change, the exact position of the newly loaded filament inside "
 "the nozzle may not be known, and the filament pressure is likely not yet "
 "stable. Before purging the print head into an infill or a sacrificial "
-"object, PrusaSlicer will always prime this amount of material into the wipe "
+"object, X-SandSlicer will always prime this amount of material into the wipe "
 "tower to produce successive infill or sacrificial object extrusions reliably."
 msgstr ""
 "Bir takım değişiminden sonra, yeni yüklenen filamentin tam konumu "
 "bilinmeyebilir ve filament basıncı henüz sabit değildir. Nozülü bir dolgu "
-"alanı veya gözden çıkarılmış bir nesne ile temizlemeden önce, PrusaSlicer, "
+"alanı veya gözden çıkarılmış bir nesne ile temizlemeden önce, X-SandSlicer, "
 "arka arkaya dolgulu veya gözden çıkarılmış nesne ekstrüzyonlarını güvenilir "
 "bir şekilde üretmek için her zaman bu miktardaki malzemeyi temizleme "
 "kulesine doldurur."
@@ -2964,11 +2964,11 @@ msgstr "Doldurma açısı"
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:1620
 msgid ""
 "Default base angle for infill orientation. Cross-hatching will be applied to "
-"this. Bridges will be infilled using the best direction PrusaSlicer can "
+"this. Bridges will be infilled using the best direction X-SandSlicer can "
 "detect, so this setting does not affect them."
 msgstr ""
 "Dolgu oryantasyonu için varsayılan taban açısı. Buna çapraz tarama "
-"uygulanacaktır. Köprüler, PrusaSlicer uygulamasının algılayabileceği en iyi "
+"uygulanacaktır. Köprüler, X-SandSlicer uygulamasının algılayabileceği en iyi "
 "yön kullanılarak doldurulur, bu nedenle bu ayar onları etkilemez."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:1631
@@ -3340,12 +3340,12 @@ msgstr "G-code derleyici"
 msgid ""
 "Some G/M-code commands, including temperature control and others, are not "
 "universal. Set this option to your printer's firmware to get a compatible "
-"output. The \"No extrusion\" flavor prevents PrusaSlicer from exporting any "
+"output. The \"No extrusion\" flavor prevents X-SandSlicer from exporting any "
 "extrusion value at all."
 msgstr ""
 "Sıcaklık kontrolü ve diğerleri de dahil olmak üzere bazı G / M kodu "
 "komutları evrensel değildir. Uyumlu bir çıktı almak için bu seçeneği "
-"yazıcınızın ürün yazılımına ayarlayın. \"Ekstrüzyon yok\", PrusaSlicer'ın "
+"yazıcınızın ürün yazılımına ayarlayın. \"Ekstrüzyon yok\", X-SandSlicer'ın "
 "herhangi bir ekstrüzyon değerini oluşturmasını önler."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:2045
@@ -3550,7 +3550,7 @@ msgstr "Dolgu ankrajının uzunluğu"
 msgid ""
 "Connect an infill line to an internal perimeter with a short segment of an "
 "additional perimeter. If expressed as percentage (example: 15%) it is "
-"calculated over infill extrusion width. PrusaSlicer tries to connect two "
+"calculated over infill extrusion width. X-SandSlicer tries to connect two "
 "close infill lines to a short perimeter segment. If no such perimeter "
 "segment shorter than infill_anchor_max is found, the infill line is "
 "connected to a perimeter segment at just one side and the length of the "
@@ -3560,7 +3560,7 @@ msgid ""
 msgstr ""
 "Bir dolgu hattını, kısa bir ilave duvar bölümüyle bir iç duvara bağlayın. "
 "Yüzde olarak ifade edilirse (örnek: %15), dolgu ekstrüzyon genişliği "
-"üzerinden hesaplanır. PrusaSlicer iki yakın dolgu hattını kısa bir duvar "
+"üzerinden hesaplanır. X-SandSlicer iki yakın dolgu hattını kısa bir duvar "
 "segmentine bağlamaya çalışır. Dolgu ankrajı maksimum uzunluğundan daha kısa "
 "bir duvar segmenti bulunamazsa, dolgu hattı sadece bir taraftan duvar "
 "segmentine bağlanır ve duvar segmentinin uzunluğu bu parametreyle "
@@ -3605,7 +3605,7 @@ msgstr "Dolgu ankrajının maksimum uzunluğu"
 msgid ""
 "Connect an infill line to an internal perimeter with a short segment of an "
 "additional perimeter. If expressed as percentage (example: 15%) it is "
-"calculated over infill extrusion width. PrusaSlicer tries to connect two "
+"calculated over infill extrusion width. X-SandSlicer tries to connect two "
 "close infill lines to a short perimeter segment. If no such perimeter "
 "segment shorter than this parameter is found, the infill line is connected "
 "to a perimeter segment at just one side and the length of the perimeter "
@@ -3614,7 +3614,7 @@ msgid ""
 msgstr ""
 "Bir dolgu hattını, kısa bir ilave duvar bölümüyle bir iç duvara bağlayın. "
 "Yüzde olarak ifade edilirse (örnek: %15), dolgu ekstrüzyon genişliği "
-"üzerinden hesaplanır. PrusaSlicer iki yakın dolgu hattını kısa bir duvar "
+"üzerinden hesaplanır. X-SandSlicer iki yakın dolgu hattını kısa bir duvar "
 "segmentine bağlamaya çalışır. Bu parametreden daha kısa bir duvar segmenti "
 "bulunamazsa, dolgu hattı sadece bir taraftan duvar segmentine bağlanır ve "
 "duvar segmentinin uzunluğu dolgu ankrajı uzunluğu ile sınırlıdır, ancak bu "
@@ -3811,12 +3811,12 @@ msgstr ""
 msgid ""
 "This custom code is inserted at every layer change, right after the Z move "
 "and before the extruder moves to the first layer point. Note that you can "
-"use placeholder variables for all PrusaSlicer settings as well as "
+"use placeholder variables for all X-SandSlicer settings as well as "
 "[layer_num] and [layer_z]."
 msgstr ""
 "Bu özel kod, Z hareketinden hemen sonra ve ekstrüder ilk katman noktasına "
 "hareket etmeden önce her katman değişiminde eklenir. Yer tutucu "
-"değişkenlerini tüm PrusaSlicer ayarlarının yanı sıra [layer_num] ve "
+"değişkenlerini tüm X-SandSlicer ayarlarının yanı sıra [layer_num] ve "
 "[layer_z] için kullanabileceğinizi unutmayın."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:2549
@@ -4056,11 +4056,11 @@ msgstr "En yüksek baskı hızı"
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:2790
 msgid ""
-"When setting other speed settings to 0 PrusaSlicer will autocalculate the "
+"When setting other speed settings to 0 X-SandSlicer will autocalculate the "
 "optimal speed in order to keep constant extruder pressure. This experimental "
 "setting is used to set the highest print speed you want to allow."
 msgstr ""
-"Diğer hız ayarlarını 0 olarak ayarlarken PrusaSlicer, sabit ekstrüder "
+"Diğer hız ayarlarını 0 olarak ayarlarken X-SandSlicer, sabit ekstrüder "
 "basıncını korumak için optimum hızı otomatik olarak hesaplayacaktır. Bu "
 "deneysel ayar, izin vermek istediğiniz en yüksek baskı hızını ayarlamak için "
 "kullanılır."
@@ -4143,8 +4143,8 @@ msgid "Min print speed"
 msgstr "En düşük baskı hızı"
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:2884
-msgid "PrusaSlicer will not scale speed down below this speed."
-msgstr "PrusaSlicer, hızı bu değerin altına düşürmez."
+msgid "X-SandSlicer will not scale speed down below this speed."
+msgstr "X-SandSlicer, hızı bu değerin altına düşürmez."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:2892
 msgid "Minimal filament extrusion length"
@@ -4294,7 +4294,7 @@ msgstr "Duvarlar için hız. Otomatik için sıfıra ayarlayın."
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:3066
 msgid ""
 "This option sets the minimal number of perimeters to generate for each "
-"layer. Note that PrusaSlicer may increase this number automatically when it "
+"layer. Note that X-SandSlicer may increase this number automatically when it "
 "detects sloping surfaces which benefit from a higher number of perimeters if "
 "the Extra perimeters option is enabled."
 msgstr ""
@@ -4308,13 +4308,13 @@ msgid ""
 "If you want to process the output G-code through custom scripts, just list "
 "their absolute paths here. Separate multiple scripts with a semicolon. "
 "Scripts will be passed the absolute path to the G-code file as the first "
-"argument, and they can access the PrusaSlicer config settings by reading "
+"argument, and they can access the X-SandSlicer config settings by reading "
 "environment variables."
 msgstr ""
 "G-code satırlarını özel komut dosyaları aracılığıyla işlemek istiyorsanız, "
 "burada mutlak yollarını listeleyebilirsiniz. Birden çok komut dosyasını "
 "noktalı virgülle ayırın. Komut dosyaları, G argümanına giden mutlak yolu ilk "
-"argüman olarak geçirir ve ortam değişkenlerini okuyarak PrusaSlicer "
+"argüman olarak geçirir ve ortam değişkenlerini okuyarak X-SandSlicer "
 "ayarlarına erişebilirler."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:3100
@@ -4526,7 +4526,7 @@ msgstr ""
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:3373
 msgid ""
-"If enabled, PrusaSlicer detects obstacles along the travel path and makes "
+"If enabled, X-SandSlicer detects obstacles along the travel path and makes "
 "the slope steeper in case an obstacle might be hit during the initial phase "
 "of the travel."
 msgstr ""
@@ -4863,12 +4863,12 @@ msgstr "Her n katmanda bir katı dolgu yap"
 msgid ""
 "This feature allows to force a solid layer every given number of layers. "
 "Zero to disable. You can set this to any value (for example 9999); "
-"PrusaSlicer will automatically choose the maximum possible number of layers "
+"X-SandSlicer will automatically choose the maximum possible number of layers "
 "to combine according to nozzle diameter and layer height."
 msgstr ""
 "Bu özellik, verilen her katmanda katı bir katmanın basılmasını sağlar. Devre "
 "dışı bırakmak için sıfır girin. Bunu herhangi bir değere ayarlayabilirsiniz "
-"(örneğin 9999); PrusaSlicer, nozül çapına ve katman yüksekliğine göre "
+"(örneğin 9999); X-SandSlicer, nozül çapına ve katman yüksekliğine göre "
 "birleştirilecek mümkün olan en fazla katman sayısını otomatik olarak "
 "seçecektir."
 
@@ -4930,18 +4930,18 @@ msgstr ""
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:3831
 msgid ""
-"When enabled, PrusaSlicer will check whether your custom Start G-code "
+"When enabled, X-SandSlicer will check whether your custom Start G-code "
 "contains G-codes to set extruder, bed or chamber temperature (M104, M109, "
 "M140, M190, M141 and M191). If so, the temperatures will not be emitted "
 "automatically so you're free to customize the order of heating commands and "
 "other custom actions. Note that you can use placeholder variables for all "
-"PrusaSlicer settings, so you can put a \"M109 S[first_layer_temperature]\" "
+"X-SandSlicer settings, so you can put a \"M109 S[first_layer_temperature]\" "
 "command wherever you want.\n"
-"If your custom Start G-code does NOT contain these G-codes, PrusaSlicer will "
+"If your custom Start G-code does NOT contain these G-codes, X-SandSlicer will "
 "execute the Start G-code after heated chamber was set to its temperature, "
 "bed reached its target temperature and extruder just started heating.\n"
 "\n"
-"When disabled, PrusaSlicer will NOT emit commands to heat up extruder, bed "
+"When disabled, X-SandSlicer will NOT emit commands to heat up extruder, bed "
 "or chamber, leaving all to custom Start G-code."
 msgstr ""
 
@@ -4956,20 +4956,20 @@ msgid ""
 "This start procedure is inserted at the beginning, after any printer start "
 "gcode (and after any toolchange to this filament in case of multi-material "
 "printers). This is used to override settings for a specific filament. If "
-"PrusaSlicer detects M104, M109, M140 or M190 in your custom codes, such "
+"X-SandSlicer detects M104, M109, M140 or M190 in your custom codes, such "
 "commands will not be prepended automatically so you're free to customize the "
 "order of heating commands and other custom actions. Note that you can use "
-"placeholder variables for all PrusaSlicer settings, so you can put a \"M109 "
+"placeholder variables for all X-SandSlicer settings, so you can put a \"M109 "
 "S[first_layer_temperature]\" command wherever you want. If you have multiple "
 "extruders, the gcode is processed in extruder order."
 msgstr ""
 "Bu başlatma prosedürü başlangıçta, yazıcı başlangıç g kod'u sonrasına (ve "
 "çok malzemeli yazıcılar söz konusu olduğunda filamentte yapılan herhangi bir "
 "takım değişikliğinden sonra) eklenir. Bu, belirli bir filamentin ayarlarını "
-"geçersiz kılmak için kullanılır. PrusaSlicer özel kodlarınızda M104, M109, "
+"geçersiz kılmak için kullanılır. X-SandSlicer özel kodlarınızda M104, M109, "
 "M140 veya M190 algılarsa, bu tür komutların başına otomatik olarak eklenmez, "
 "böylece ısıtma komutlarının ve diğer özel eylemlerin sırasını "
-"özelleştirmekte özgürsünüz. Tüm PrusaSlicer ayarları için yer tutucu "
+"özelleştirmekte özgürsünüz. Tüm X-SandSlicer ayarları için yer tutucu "
 "değişkenleri kullanabileceğinizi, böylece istediğiniz yere bir \"M109 "
 "S[first_layer_temperature]\" komutu koyabileceğinizi unutmayın. Birden fazla "
 "ekstrüderiniz varsa, g kod ekstrüder sırasına göre işlenir."
@@ -5113,11 +5113,11 @@ msgstr "Üst temas Z mesafesi"
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:4047
 msgid ""
 "The vertical distance between object and support material interface. Setting "
-"this to 0 will also prevent PrusaSlicer from using bridge flow and speed for "
+"this to 0 will also prevent X-SandSlicer from using bridge flow and speed for "
 "the first object layer."
 msgstr ""
 "Nesne ve destek ara bağlantısı arasındaki dikey mesafe. Bunu 0'a ayarlamak "
-"ayrıca PrusaSlicer'nin birinci nesne katmanı için köprü akışı ve hız "
+"ayrıca X-SandSlicer'nin birinci nesne katmanı için köprü akışı ve hız "
 "kullanmasını önleyecektir."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:4052
@@ -5575,17 +5575,17 @@ msgstr ""
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsFDM.cpp:4586
 msgid ""
 "This custom code is inserted before every toolchange. Placeholder variables "
-"for all PrusaSlicer settings as well as {toolchange_z}, {previous_extruder} "
+"for all X-SandSlicer settings as well as {toolchange_z}, {previous_extruder} "
 "and {next_extruder} can be used. When a tool-changing command which changes "
-"to the correct extruder is included (such as T{next_extruder}), PrusaSlicer "
+"to the correct extruder is included (such as T{next_extruder}), X-SandSlicer "
 "will emit no other such command. It is therefore possible to script custom "
 "behaviour both before and after the toolchange."
 msgstr ""
-"Bu özel kod her takım değişikliğinden önce eklenir. Tüm PrusaSlicer "
+"Bu özel kod her takım değişikliğinden önce eklenir. Tüm X-SandSlicer "
 "ayarlarının yer tutucu değişkenleri yanı sıra {toolchange_z}, "
 "{previous_extruder} ve {next_extruder} kullanılabilir. Doğru ekstrüdere "
 "değişen bir takım değiştirme komutu dahil edildiğinde (T{next_extruder} "
-"gibi), PrusaSlicer başka bir komut eklemez. Bu nedenle, takım "
+"gibi), X-SandSlicer başka bir komut eklemez. Bu nedenle, takım "
 "değişikliğinden önce ve sonra özel davranış komut dosyası oluşturmak "
 "mümkündür."
 
@@ -5694,7 +5694,7 @@ msgid ""
 "instead of linear millimeters. If your firmware doesn't already know "
 "filament diameter(s), you can put commands like 'M200 D[filament_diameter_0] "
 "T0' in your start G-code in order to turn volumetric mode on and use the "
-"filament diameter associated to the filament selected in PrusaSlicer. This "
+"filament diameter associated to the filament selected in X-SandSlicer. This "
 "is only supported in recent Marlin."
 msgstr ""
 "Bu deneysel ayar, E değerlerini doğrusal milimetre yerine kübik milimetre "
@@ -6290,8 +6290,8 @@ msgstr ""
 "çokgenlerde delik kaybetmeden kenar bozulmalarını ortadan kaldırır."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsSLA.cpp:279
-msgid "This is only used in the PrusaSlicer interface as a visual help."
-msgstr "Bu sadece PrusaSlicer arayüzünde görsel bir yardım olarak kullanılır."
+msgid "This is only used in the X-SandSlicer interface as a visual help."
+msgstr "Bu sadece X-SandSlicer arayüzünde görsel bir yardım olarak kullanılır."
 
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsSLA.cpp:293
 #: src/slic3r-domain/src/Slic3r/Domain/ConfigDefsSLA.cpp:295
@@ -7151,7 +7151,7 @@ msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:104
 msgctxt "Mouse navigation scheme"
-msgid "PrusaSlicer"
+msgid "X-SandSlicer"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:107
@@ -7429,7 +7429,7 @@ msgstr ""
 #. TRN Tooltip of the "Open hyperlinks in web browser" Preferences combobox.
 #: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:526
 msgid ""
-"Choose what happens when you click a link in PrusaSlicer: ask for "
+"Choose what happens when you click a link in X-SandSlicer: ask for "
 "confirmation, open it in your default web browser right away, or do nothing."
 msgstr ""
 
@@ -7885,7 +7885,7 @@ msgid ""
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/CrashedProjectsDialog.cpp:75
-msgid "If checked, PrusaSlicer will attempt to recover this project."
+msgid "If checked, X-SandSlicer will attempt to recover this project."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/CrashedProjectsDialog.cpp:119
@@ -7898,7 +7898,7 @@ msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/CrashedProjectsDialog.cpp:137
 msgid ""
-"PrusaSlicer was closed incorrectly and unsaved projects were found.\n"
+"X-SandSlicer was closed incorrectly and unsaved projects were found.\n"
 "Choose whether to attempt a recovery or discard them."
 msgstr ""
 
@@ -8649,7 +8649,7 @@ msgstr ""
 #: src/slic3r-shared/src/Slic3r/App/InvalidDataDialog.cpp:139
 msgid ""
 "This may be caused by loading a 3MF saved in a different version of "
-"PrusaSlicer. If that is the case, the easiest solution is to choose a system-"
+"X-SandSlicer. If that is the case, the easiest solution is to choose a system-"
 "provided printer in the right panel. Other features loaded from the 3MF, "
 "such as multi-material painting, will remain unchanged. Alternatively, if "
 "you want to keep using the loaded printer profile, you may try the automatic "
@@ -8992,7 +8992,7 @@ msgid "Flash printer firmware"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/MenuBuilder.cpp:127
-msgid "PrusaSlicer website"
+msgid "X-SandSlicer website"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/MenuBuilder.cpp:129
@@ -9012,11 +9012,11 @@ msgid "Show configuration folder"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/MenuBuilder.cpp:137
-msgid "Report PrusaSlicer issue"
+msgid "Report X-SandSlicer issue"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/MenuBuilder.cpp:139
-msgid "About PrusaSlicer"
+msgid "About X-SandSlicer"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/MenuBuilder.cpp:141
@@ -9440,7 +9440,7 @@ msgid "Files: {}"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/OpenFiles/OpenFilesDialog.cpp:203
-msgid "Not a PrusaSlicer project"
+msgid "Not a X-SandSlicer project"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/OpenFiles/OpenFilesDialog.cpp:213
@@ -9616,7 +9616,7 @@ msgstr "Ana bilgisayar türü"
 
 #: src/slic3r-shared/src/Slic3r/App/PhysicalPrinterForm.cpp:362
 msgid ""
-"PrusaSlicer can upload G-code files to a printer host.\n"
+"X-SandSlicer can upload G-code files to a printer host.\n"
 "This field must contain the kind of the host."
 msgstr ""
 
@@ -9626,7 +9626,7 @@ msgstr "Ana bilgisayar adı, IP veya URL"
 
 #: src/slic3r-shared/src/Slic3r/App/PhysicalPrinterForm.cpp:379
 msgid ""
-"PrusaSlicer can upload G-code files to a printer host.\n"
+"X-SandSlicer can upload G-code files to a printer host.\n"
 "This field should contain the hostname, IP address or URL\n"
 "of the printer host instance.\n"
 "Print host behind HAProxy with basic auth enabled can be accessed\n"
@@ -9644,7 +9644,7 @@ msgstr "API Anahtarı / Şifre"
 
 #: src/slic3r-shared/src/Slic3r/App/PhysicalPrinterForm.cpp:406
 msgid ""
-"PrusaSlicer can upload G-code files to a printer host.\n"
+"X-SandSlicer can upload G-code files to a printer host.\n"
 "This field should contain the API key or the password\n"
 "required for authentication."
 msgstr ""
@@ -13444,7 +13444,7 @@ msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:301
 msgid ""
-"PrusaSlicer 3.0.0 is the biggest update in the project's history. It brings "
+"X-SandSlicer 3.0.0 is the biggest update in the project's history. It brings "
 "multi-project support, different printers within one project, a new UI, a "
 "new profile system for multi-tool machines, plus early plugin support and "
 "built-in calibration prints. Things the old architecture simply couldn't "
@@ -13453,7 +13453,7 @@ msgid ""
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:328
-msgid "Your existing PrusaSlicer 2.x 3MF projects load and work."
+msgid "Your existing X-SandSlicer 2.x 3MF projects load and work."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:330
@@ -13465,7 +13465,7 @@ msgid "Profiles are stored separately."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:337
-msgid "PrusaSlicer 3.0.0 runs safely alongside 2.x with no conflicts."
+msgid "X-SandSlicer 3.0.0 runs safely alongside 2.x with no conflicts."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:349
@@ -13477,7 +13477,7 @@ msgid "Expect instability and unfinished features."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:356
-msgid "Not all PrusaSlicer 2.x features have been ported yet."
+msgid "Not all X-SandSlicer 2.x features have been ported yet."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:358
@@ -13660,14 +13660,14 @@ msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1147
 msgid ""
-"Enable crash reporting so that when PrusaSlicer crashes, a report is "
-"automatically sent to Prusa Research with precise information about the "
+"Enable crash reporting so that when X-SandSlicer crashes, a report is "
+"automatically sent to X-Sand with precise information about the "
 "crash. This significantly increases the chance that we will be able to fix "
 "the issue fast!"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1164
-msgid "Send crash reports to Prusa Research"
+msgid "Send crash reports to X-Sand"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1168
@@ -13795,31 +13795,31 @@ msgstr ""
 #: src/slic3r-shared/src/Slic3r/Biz/Config/Legacy/3mf_legacy.cpp:2657
 msgid ""
 "The selected 3MF contains FDM supports painted object using a newer version "
-"of PrusaSlicer and is not compatible."
+"of X-SandSlicer and is not compatible."
 msgstr ""
-"Seçilen 3MF, PrusaSlicer'ın daha yeni bir sürümünün FDM destek boyama "
+"Seçilen 3MF, X-SandSlicer'ın daha yeni bir sürümünün FDM destek boyama "
 "özelliğini içeren nesne içermektedir ve uyumlu değildir."
 
 #: src/slic3r-shared/src/Slic3r/Biz/Config/Legacy/3mf_legacy.cpp:2661
 msgid ""
 "The selected 3MF contains seam painted object using a newer version of "
-"PrusaSlicer and is not compatible."
+"X-SandSlicer and is not compatible."
 msgstr ""
-"Seçilen 3MF, PrusaSlicer'ın daha yeni bir sürümünün dikiş boyama özelliğini "
+"Seçilen 3MF, X-SandSlicer'ın daha yeni bir sürümünün dikiş boyama özelliğini "
 "içeren nesne içermektedir ve uyumlu değildir."
 
 #: src/slic3r-shared/src/Slic3r/Biz/Config/Legacy/3mf_legacy.cpp:2665
 msgid ""
 "The selected 3MF contains fuzzy skin painted object using a newer version of "
-"PrusaSlicer and is not compatible."
+"X-SandSlicer and is not compatible."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/Biz/Config/Legacy/3mf_legacy.cpp:2669
 msgid ""
 "The selected 3MF contains multi-material painted object using a newer "
-"version of PrusaSlicer and is not compatible."
+"version of X-SandSlicer and is not compatible."
 msgstr ""
-"Seçilen 3MF, PrusaSlicer'ın daha yeni bir sürümünün çoklu malzeme boyama "
+"Seçilen 3MF, X-SandSlicer'ın daha yeni bir sürümünün çoklu malzeme boyama "
 "özelliğini içeren nesne içermektedir ve uyumlu değildir."
 
 #. TRN {} is the path to the SVG file
@@ -13880,7 +13880,7 @@ msgstr "Nesne çok küçük"
 #, c++-format
 msgid ""
 "The dimensions of the object from file {} seem to be defined in meters.\n"
-"The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate "
+"The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate "
 "the dimensions of the object?"
 msgstr ""
 
@@ -13893,7 +13893,7 @@ msgstr "Yüklenen diğer tüm küçük nesnelere uygulayın."
 #, c++-format
 msgid ""
 "The dimensions of the object from file {} seem to be defined in inches.\n"
-"The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate "
+"The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate "
 "the dimensions of the object?"
 msgstr ""
 
@@ -13926,7 +13926,7 @@ msgstr ""
 #, c++-format
 msgid ""
 "Some painting in the 3MF file was created with a newer, unsupported version "
-"of PrusaSlicer and was not loaded: {}. The geometry was loaded without it."
+"of X-SandSlicer and was not loaded: {}. The geometry was loaded without it."
 msgstr ""
 
 #. TRN {} is the name of the loaded 3MF file
@@ -13984,7 +13984,7 @@ msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/Biz/FileLoadingLogic.cpp:1015
 msgid ""
-"The 3MF file does not contain PrusaSlicer configuration. Only geometry was "
+"The 3MF file does not contain X-SandSlicer configuration. Only geometry was "
 "loaded."
 msgstr ""
 
@@ -14195,14 +14195,14 @@ msgstr "geri arama yazma başarısız oldu"
 
 #: src/slic3r-shared/src/Slic3r/Biz/Network/HttpCurl.cpp:64
 msgid ""
-"Could not detect system SSL certificate store. PrusaSlicer will be unable to "
+"Could not detect system SSL certificate store. X-SandSlicer will be unable to "
 "establish secure network connections."
 msgstr ""
-"Sistem SSL sertifika deposu algılanamadı. PrusaSlicer güvenli ağ "
+"Sistem SSL sertifika deposu algılanamadı. X-SandSlicer güvenli ağ "
 "bağlantıları kuramaz."
 
 #: src/slic3r-shared/src/Slic3r/Biz/Network/HttpCurl.cpp:71
-msgid "PrusaSlicer detected system SSL certificate store in:"
+msgid "X-SandSlicer detected system SSL certificate store in:"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/Biz/Network/HttpCurl.cpp:76
@@ -14948,13 +14948,13 @@ msgstr "Seçilen seçenekleri yeni seçilen hazır ayar \"%1%\" a aktarın."
 msgid "Unselected options will be reverted."
 msgstr ""
 
-#. TRN %1% is the application name, e.g. PrusaSlicer.
+#. TRN %1% is the application name, e.g. X-SandSlicer.
 #: src/slic3r-shared-wx/src/Slic3r/App/WX/WebView/WebView.cpp:64
 #, boost-format
 msgid "%1% could not start the embedded web browser."
 msgstr ""
 
-#. TRN Both %1% are the application name, e.g. PrusaSlicer.
+#. TRN Both %1% are the application name, e.g. X-SandSlicer.
 #: src/slic3r-shared-wx/src/Slic3r/App/WX/WebView/WebView.cpp:67
 #, boost-format
 msgid ""

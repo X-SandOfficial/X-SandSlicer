@@ -841,7 +841,7 @@ void PlaterScenePresenter::build_volume_node(
         .set_mesh(volume_geometry, material, Scene::RenderLayerId(PlaterSceneLayer::DocumentObjects))
         .set_aabb(trimesh->aabb_mesh())
         // FIXME: for fff printers the pbr data should be set in dependence of the volume filament
-        // see PrusaSlicer PrintConfigDef::init_fff_params() option 'filament_type'
+        // see X-SandSlicer PrintConfigDef::init_fff_params() option 'filament_type'
         // and for sla printers it should be set in dependence of the resin type
         .set_pbr(Scene::DEFAULT_VOLUME_PBRPARAMS);
 }

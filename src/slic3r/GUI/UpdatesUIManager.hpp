@@ -1,4 +1,4 @@
-///|/ Copyright (c) Prusa Research 2018 - 2020 Oleksandra Iushchenko @YuSanka
+///|/ Copyright (c) X-Sand 2018 - 2020 Oleksandra Iushchenko @YuSanka
 ///|/
 #ifndef slic3r_GUI_UpdatesUIManager_hpp_
 #define slic3r_GUI_UpdatesUIManager_hpp_

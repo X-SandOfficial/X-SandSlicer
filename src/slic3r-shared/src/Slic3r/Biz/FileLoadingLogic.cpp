@@ -206,7 +206,7 @@ static void process_mesh(
                         // TRN {} is the name of the loaded file
                         _u8L(
                             "The dimensions of the object from file {} seem to be defined in meters.\n"
-                            "The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate the dimensions of the object?"
+                            "The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate the dimensions of the object?"
                         ),
                         fmt::make_format_args(input_file)
                     ) + "\n",
@@ -239,7 +239,7 @@ static void process_mesh(
                         // TRN {} is the name of the loaded file
                         _u8L(
                             "The dimensions of the object from file {} seem to be defined in inches.\n"
-                            "The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate the dimensions of the object?"
+                            "The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate the dimensions of the object?"
                         ),
                         fmt::make_format_args(input_file)
                     ) + "\n",
@@ -709,7 +709,7 @@ static std::string skipped_painting_warning_text(const Read3mfIssues& issues)
             // TRN {} is a comma-separated list of the skipped painting types
             // (e.g. "fuzzy skin, seam")
             "Some painting in the 3MF file was created with a newer, unsupported version of "
-            "PrusaSlicer and was not loaded: {}. The geometry was loaded without it."
+            "X-SandSlicer and was not loaded: {}. The geometry was loaded without it."
         ),
         fmt::make_format_args(painting_names)
     );
@@ -1052,7 +1052,7 @@ static Project convert_to_project(Loaded3MF&& loaded_3mf, IMessageDialogProvider
         if (dialog_provider) {
             dialog_provider->show_info_dialog(
                 _u8L(
-                    "The 3MF file does not contain PrusaSlicer configuration. "
+                    "The 3MF file does not contain X-SandSlicer configuration. "
                     "Only geometry was loaded."
                 ),
                 _u8L("Loading 3MF file")

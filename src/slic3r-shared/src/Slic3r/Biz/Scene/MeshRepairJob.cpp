@@ -315,7 +315,7 @@ std::optional<Domain::TriangleMesh> repair_single_mesh(
     ComPtr<Printing3D::IPrinting3DModel> model;
     if (HRESULT hr = winrt_activate_instance(fns, L"Windows.Graphics.Printing3D.Printing3DModel", model.GetAddressOf()); FAILED(hr))
         throw Slic3r::RuntimeError("Failed to create a WinRT Printing3DModel instance.");
-    // PrusaSlicer meshes are in millimeters; Unit defaults to Meter (0) if left unset, which
+    // X-SandSlicer meshes are in millimeters; Unit defaults to Meter (0) if left unset, which
     // would make the repair engine see a 1000x-too-large model.
     if (HRESULT hr = model->put_Unit(Printing3D::Printing3DModelUnit_Millimeter); FAILED(hr))
         throw Slic3r::RuntimeError("Failed to set the unit of a WinRT model.");

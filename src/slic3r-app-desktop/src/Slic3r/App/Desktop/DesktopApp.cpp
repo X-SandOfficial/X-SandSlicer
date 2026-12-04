@@ -203,7 +203,7 @@ void register_win32_device_notification_event()
 int run(const Slic3r::App::InitParams& init_params, AppServices& app_services)
 {
 #ifdef __WXGTK__
-    // https://github.com/prusa3d/PrusaSlicer/issues/12969
+    // https://github.com/prusa3d/X-SandSlicer/issues/12969
     ::setenv("WEBKIT_DISABLE_COMPOSITING_MODE", "1", /* replace */ false);
     ::setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", /* replace */ false);
 
@@ -348,7 +348,7 @@ bool DesktopApp::OnInit()
 
     auto& platform_services{PlatformServices::instance()};
     init_translations();
-    WX::register_prusaslicer_url();
+    WX::register_X-SandSlicer_url();
 
     platform_services.set_main_thread_dispatcher(std::make_unique<WXMainThreadDispatcher>());
 
@@ -600,7 +600,7 @@ void DesktopApp::finish_init()
 
         const std::string message =
             // TRN Error dialog shown at startup. The path of the folder follows on the next line.
-            Biz::_u8L("PrusaSlicer could not copy the system presets into its data folder:")
+            Biz::_u8L("X-SandSlicer could not copy the system presets into its data folder:")
             + "\n"
             + m_bundle_paths.local_bundle_path
             + "\n\n"
@@ -612,10 +612,10 @@ void DesktopApp::finish_init()
             + "\n"
             + filesystem_error.what()
             + "\n\n"
-            + Biz::_u8L("PrusaSlicer will close.");
+            + Biz::_u8L("X-SandSlicer will close.");
 
         app_services.dialog_manager()
-            .show_error_dialog(message, Biz::_u8L("PrusaSlicer - Loading presets failed"));
+            .show_error_dialog(message, Biz::_u8L("X-SandSlicer - Loading presets failed"));
         m_main_frame->Close(true);
 
         return;
@@ -750,7 +750,7 @@ void DesktopApp::finish_init()
 
     for (int i = 0; i < m_init_params.argc; ++i) {
         std::string arg(m_init_params.argv[i]);
-        if (boost::starts_with(arg, "prusaslicer://open")) {
+        if (boost::starts_with(arg, "X-SandSlicer://open")) {
             m_project_interactor->on_download_models({std::move(arg)});
         }
     }
@@ -785,16 +785,16 @@ DesktopApp::~DesktopApp()
 void DesktopApp::init_translations()
 {
     AppConfig& app_config = AppServices::instance().app_config();
-    // Get the active language from PrusaSlicer.ini, or empty string if the key does not exist.
+    // Get the active language from X-SandSlicer.ini, or empty string if the key does not exist.
     std::string language             = app_config.get<std::string>("translation_language");
     std::string language_description = localization().language_description(language);
     if (!language.empty())
-        SPDLOG_TRACE("translation_language provided by PrusaSlicer.ini: {}", language_description);
+        SPDLOG_TRACE("translation_language provided by X-SandSlicer.ini: {}", language_description);
 
     if (!localization().set_language(language)) {
         // Loading the language dictionary failed.
         wxString message =
-            WX::format_wxstr("Switching PrusaSlicer to language %1% failed.", language_description);
+            WX::format_wxstr("Switching X-SandSlicer to language %1% failed.", language_description);
 #if !defined(_WIN32) && !defined(__APPLE__)
         // likely some linux system
         message +=
@@ -810,7 +810,7 @@ void DesktopApp::init_translations()
         message += WX::from_u8("\n\nApplication will close.");
         wxMessageBox(
             message,
-            WX::from_u8("PrusaSlicer - Switching language failed"),
+            WX::from_u8("X-SandSlicer - Switching language failed"),
             wxOK | wxICON_ERROR
         );
 
@@ -818,7 +818,7 @@ void DesktopApp::init_translations()
     } else if (!language.empty() && language != localization().active_language()) {
         // Loading the language dictionary failed.
         wxString message =
-            WX::format_wxstr("Switching PrusaSlicer to language %1% failed.", language_description);
+            WX::format_wxstr("Switching X-SandSlicer to language %1% failed.", language_description);
         message += WX::from_u8("\n\n")
             + WX::format_wxstr(
                        localization().is_alternative_language() ?
@@ -828,7 +828,7 @@ void DesktopApp::init_translations()
             );
         wxMessageBox(
             message,
-            WX::from_u8("PrusaSlicer - Switching language"),
+            WX::from_u8("X-SandSlicer - Switching language"),
             wxOK | wxICON_WARNING
         );
         app_config.set(
@@ -852,7 +852,7 @@ void DesktopApp::handle_previous_crash_recovery(AppConfig& app_config)
         const std::string msg = fmt::format(
             fmt::runtime(
                 Biz::_u8L(
-                    "PrusaSlicer crashed last time when attempting to set window position or size.\n"
+                    "X-SandSlicer crashed last time when attempting to set window position or size.\n"
                     "We are sorry for the inconvenience, it unfortunately happens with certain multiple-monitor setups.\n"
                     "More precise reason for the crash: \"{0}\".\n"
                     "For more information see our GitHub issue tracker: \"{1}\" and \"{2}\"\n\n"
@@ -861,14 +861,14 @@ void DesktopApp::handle_previous_crash_recovery(AppConfig& app_config)
                 )
             ),
             "<b>" + crash_reason + "</b>",
-            "<a href=http://github.com/prusa3d/PrusaSlicer/issues/2939>#2939</a>",
-            "<a href=http://github.com/prusa3d/PrusaSlicer/issues/5573>#5573</a>",
+            "<a href=http://github.com/prusa3d/X-SandSlicer/issues/2939>#2939</a>",
+            "<a href=http://github.com/prusa3d/X-SandSlicer/issues/5573>#5573</a>",
             "<b>" + preferences_item + "</b>"
         );
 
         AppServices::instance().dialog_manager().show_info_dialog(
             msg,
-            Biz::_u8L("PrusaSlicer started after a crash"),
+            Biz::_u8L("X-SandSlicer started after a crash"),
             true
         );
 
@@ -923,9 +923,9 @@ void DesktopApp::handle_volumes_changed_event()
 void DesktopApp::MacOpenURL(const wxString& url)
 {
     std::string narrow_url = WX::into_u8(url);
-    if (boost::starts_with(narrow_url, "prusaslicer://login")) {
+    if (boost::starts_with(narrow_url, "X-SandSlicer://login")) {
         m_project_interactor->user_account_interactor().on_log_in_code_response(narrow_url);
-    } else if (boost::starts_with(narrow_url, "prusaslicer://open")) {
+    } else if (boost::starts_with(narrow_url, "X-SandSlicer://open")) {
         m_project_interactor->on_download_models({std::move(narrow_url)});
     } else {
         SPDLOG_ERROR("MacOpenURL recieved improper URL: {}", Biz::AppInstance::redact_app_urls(narrow_url));

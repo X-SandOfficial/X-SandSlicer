@@ -108,7 +108,7 @@ struct ProcessorConfig
     void reset();
 };
 
-ProcessorConfig extract_processor_config_from_prusaslicer_gcode(const std::string& gcode);
+ProcessorConfig extract_processor_config_from_X-SandSlicer_gcode(const std::string& gcode);
 
 // updated to AnkerMake Studio 1.5.24
 ProcessorConfig extract_processor_config_from_ankermakestudio_gcode(const std::string& gcode);

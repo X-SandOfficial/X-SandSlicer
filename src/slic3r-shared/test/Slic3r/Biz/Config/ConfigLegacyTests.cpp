@@ -155,13 +155,13 @@ TEST_CASE("FDM INI roundtrip", "[config]")
             "filament_unload_time",
             "stuck_filament_detection",
 
-            // Since PrusaSlicer 3.0.0, brim_type is the primary on/off control, and brim_width defaults to 5mm.
+            // Since X-SandSlicer 3.0.0, brim_type is the primary on/off control, and brim_width defaults to 5mm.
             // Legacy configs with brim_width = 0 (brim off) are migrated to brim_type = no_brim
             // with brim_width = 5, so these two keys intentionally differ after a roundtrip.
             "brim_type",
             "brim_width",
 
-            // Since PrusaSlicer 3.0.0, support_material is a single enum (SupportMode) that replaces the
+            // Since X-SandSlicer 3.0.0, support_material is a single enum (SupportMode) that replaces the
             // legacy support_material + support_material_auto bool pair. support_material_auto is consumed
             // by the migration and dropped, so these two keys intentionally differ after a roundtrip.
             "support_material",
@@ -424,7 +424,7 @@ TEST_CASE("Legacy FDM 3MF roundtrip", "[config]")
         Domain::Model model;
         Domain::ConfigPack cfg;
         Biz::LegacyPresetMetadata preset_metadata;
-        boost::optional<Slic3r::Semver> prusaslicer_generator_version;
+        boost::optional<Slic3r::Semver> X-SandSlicer_generator_version;
         Domain::WipeTowersOnBeds wipe_towers;
         Domain::CustomGCodesOnBeds custom_gcodes;
         Biz::VirtualExtrudersConfig virtual_extruders_config;
@@ -435,7 +435,7 @@ TEST_CASE("Legacy FDM 3MF roundtrip", "[config]")
             preset_metadata,
             &model,
             true,
-            prusaslicer_generator_version,
+            X-SandSlicer_generator_version,
             wipe_towers,
             custom_gcodes,
             virtual_extruders_config
@@ -468,12 +468,12 @@ TEST_CASE("Legacy SLA 3MF roundtrip", "[config]")
         Domain::Model model;
         Domain::ConfigPack cfg;
         Biz::LegacyPresetMetadata preset_metadata;
-        boost::optional<Slic3r::Semver> prusaslicer_generator_version;
+        boost::optional<Slic3r::Semver> X-SandSlicer_generator_version;
         Domain::WipeTowersOnBeds wipe_towers;
         Domain::CustomGCodesOnBeds custom_gcodes;
         Biz::VirtualExtrudersConfig virtual_extruders_config;
         const fs::path test_file_path{(fs::path(TEST_DATA_DIR) / fs::path{filename})};
-        Slic3rLegacy::load_3mf_legacy(test_file_path.string().c_str(), cfg, preset_metadata, &model, true, prusaslicer_generator_version, wipe_towers, custom_gcodes, virtual_extruders_config);
+        Slic3rLegacy::load_3mf_legacy(test_file_path.string().c_str(), cfg, preset_metadata, &model, true, X-SandSlicer_generator_version, wipe_towers, custom_gcodes, virtual_extruders_config);
 
         // Hw printer config is NOT loaded, this mock config must match, what is in the 3mf.
         const Domain::Preset::HwPrinterConfig hw_config{Test::create_dummy_hw_config(5, 0.4)};
@@ -504,12 +504,12 @@ TEST_CASE("Legacy SLA 3MF support points follow a tilted and scaled instance", "
     Domain::Model model;
     Domain::ConfigPack cfg;
     Biz::LegacyPresetMetadata preset_metadata;
-    boost::optional<Slic3r::Semver> prusaslicer_generator_version;
+    boost::optional<Slic3r::Semver> X-SandSlicer_generator_version;
     Domain::WipeTowersOnBeds wipe_towers;
     Domain::CustomGCodesOnBeds custom_gcodes;
     Biz::VirtualExtrudersConfig virtual_extruders_config;
     const fs::path test_file_path{fs::path(TEST_DATA_DIR) / "sla_roundtrip1.3mf"};
-    REQUIRE(Slic3rLegacy::load_3mf_legacy(test_file_path.string().c_str(), cfg, preset_metadata, &model, true, prusaslicer_generator_version, wipe_towers, custom_gcodes, virtual_extruders_config));
+    REQUIRE(Slic3rLegacy::load_3mf_legacy(test_file_path.string().c_str(), cfg, preset_metadata, &model, true, X-SandSlicer_generator_version, wipe_towers, custom_gcodes, virtual_extruders_config));
     REQUIRE_FALSE(model.objects.empty());
 
     // As the old slicer did: the instance carries a tilt and a non-uniform scale, the points
@@ -543,7 +543,7 @@ TEST_CASE("Legacy SLA 3MF support points follow a tilted and scaled instance", "
         custom_gcodes
     );
 
-    // Mark the file as written by PrusaSlicer 2.x, so that it is loaded as a legacy project.
+    // Mark the file as written by X-SandSlicer 2.x, so that it is loaded as a legacy project.
     {
         const Zip written{file_path.string().c_str()};
         Biz::Algorithms::ZipArchive archive =
@@ -552,9 +552,9 @@ TEST_CASE("Legacy SLA 3MF support points follow a tilted and scaled instance", "
         for (const auto& [name, data] : written.files()) {
             std::string content = to_string(data);
             if (name == model_file) {
-                const boost::regex application{R"(PrusaSlicer-[^<]*</metadata>)"};
-                content = boost::regex_replace(content, application, "PrusaSlicer-2.9.0</metadata>", boost::format_first_only);
-                REQUIRE(content.find("PrusaSlicer-2.9.0") != std::string::npos);
+                const boost::regex application{R"(X-SandSlicer-[^<]*</metadata>)"};
+                content = boost::regex_replace(content, application, "X-SandSlicer-2.9.0</metadata>", boost::format_first_only);
+                REQUIRE(content.find("X-SandSlicer-2.9.0") != std::string::npos);
             }
             REQUIRE(archive.add_entry(name, content.data(), content.size()));
         }

@@ -16,7 +16,7 @@ class MouseBindingScheme
 public:
     explicit MouseBindingScheme(MouseNavigationScheme scheme) : m_scheme(scheme) {}
 
-    bool is_prusaslicer() const { return m_scheme == MouseNavigationScheme::PrusaSlicer; }
+    bool is_X-SandSlicer() const { return m_scheme == MouseNavigationScheme::X-SandSlicer; }
 
     bool is_rotate_start(Platform::MouseButton button, Platform::KeyModifiers modifiers) const;
     bool is_pan_start(Platform::MouseButton button, Platform::KeyModifiers modifiers) const;

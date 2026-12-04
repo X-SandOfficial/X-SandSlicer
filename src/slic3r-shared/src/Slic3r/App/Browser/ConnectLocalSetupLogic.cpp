@@ -207,7 +207,7 @@ std::string ConnectLocalSetupLogic::setup_page_init_script() const
         {"discoveryTitle", Biz::_u8L("Find a server on the network")},
         {"discoveryIntro",
          Biz::_u8L(
-             "PrusaSlicer can look for local Prusa Connect servers running on your network."
+             "X-SandSlicer can look for local Prusa Connect servers running on your network."
          )},
         // TRN Button that starts the search for local Prusa Connect servers.
         {"discoveryStart", Biz::_u8L("Find servers on the network")},
@@ -254,7 +254,7 @@ std::string ConnectLocalSetupLogic::logged_out_page_init_script() const
         {"title", Biz::_u8L("Sign in to Prusa Connect")},
         {"intro",
          Biz::_u8L(
-             "PrusaSlicer will open the sign-in page of your server in a PrusaSlicer window."
+             "X-SandSlicer will open the sign-in page of your server in a X-SandSlicer window."
          )},
         {"login", Biz::_u8L("Sign in")},
         {"change", Biz::_u8L("Change server")},
@@ -545,7 +545,7 @@ std::vector<BrowserLogicCommand> ConnectLocalSetupLogic::finish_foreground_probe
         std::vector<BrowserLogicCommand> res = {show_checking(false)};
         if (candidate_trust && !ConnectLocalTrust::store_trust(*candidate_trust)) {
             res.push_back(show_error(
-                Biz::_u8L("The certificate could not be stored in the PrusaSlicer data folder.")
+                Biz::_u8L("The certificate could not be stored in the X-SandSlicer data folder.")
             ));
             return res;
         }

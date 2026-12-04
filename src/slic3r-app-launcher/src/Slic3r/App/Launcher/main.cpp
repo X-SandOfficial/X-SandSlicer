@@ -72,7 +72,7 @@ std::string app_description()
     }
 
     description << std::endl;
-    description << "https://github.com/prusa3d/PrusaSlicer";
+    description << "https://github.com/prusa3d/X-SandSlicer";
 
     return description.str();
 }
@@ -155,7 +155,7 @@ int main(int argc, char** argv)
 #endif
             return Slic3r::App::Desktop::run(init_params, app_services);
         } else {
-            SPDLOG_ERROR("PrusaSlicer was built without GUI support. Quitting.");
+            SPDLOG_ERROR("X-SandSlicer was built without GUI support. Quitting.");
             return EXIT_FAILURE;
         }
     }

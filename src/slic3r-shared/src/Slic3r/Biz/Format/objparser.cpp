@@ -16,7 +16,7 @@ namespace ObjParser {
 
 // To fix issues with obj loading on macOS Sonoma, we use the following function instead of strtod that
 // was used before. Apparently the locales are not handled as they should. We already saw this before in
-// https://github.com/prusa3d/PrusaSlicer/issues/10380.
+// https://github.com/prusa3d/X-SandSlicer/issues/10380.
 static double strtod_clocale(const char* str, char const** str_end)
 {
 	double val = 0.;
@@ -358,7 +358,7 @@ bool objparse(const char *path, ObjData &data)
         while ((len = ::fread(buf + lenPrev, 1, half_buf-1, pFile)) != 0) {
             if (std::feof(pFile)) {
                 // Fix issue with missing last trinagle in obj file:
-                // https://github.com/prusa3d/PrusaSlicer/issues/12157
+                // https://github.com/prusa3d/X-SandSlicer/issues/12157
                 // algorithm expect line endings after last face
                 // but file format support it
                 buf[len+lenPrev] = '\n';

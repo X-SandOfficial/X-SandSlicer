@@ -919,7 +919,7 @@ bool is_old_stored_version(const ModelMetadata &meta) {
         return false;
     if (std::get<ModelMetadataNames>(meta.name) != ModelMetadataNames::Application)
         return false;
-    if (!boost::starts_with(meta.value, "PrusaSlicer-"))
+    if (!boost::starts_with(meta.value, "X-SandSlicer-"))
         return false;
     auto version = Semver::parse(meta.value.substr(12));
     if (!version.has_value())
@@ -929,7 +929,7 @@ bool is_old_stored_version(const ModelMetadata &meta) {
     return true;
 }
 
-// PrusaSlicer < 2.3 did not store the "Application" metadata, only "slic3rpe:Version3mf".
+// X-SandSlicer < 2.3 did not store the "Application" metadata, only "slic3rpe:Version3mf".
 // Such 3mf has to be loaded by the "legacy" parser as well.
 bool is_stored_without_application_metadata(const format_3MF::Model &model) {
     auto has_metadata = [&model](ModelMetadataNames name) {
@@ -1722,7 +1722,7 @@ VolumeToObjectid write_volumes(std::stringstream &stream, const Slic3r::Domain::
 ObjectToObjectid write_objects(std::stringstream &stream, const Slic3r::Domain::Model &model, 
     unsigned &object_id, const VolumeToObjectid &stored_volumes)
 {
-    write_xml_commnet(stream, "List of PrusaSlicer:ModelObject(with object name) contain 1+ references on PrusaSlic3r:ModelVolume (with volume transformation)");
+    write_xml_commnet(stream, "List of X-SandSlicer:ModelObject(with object name) contain 1+ references on PrusaSlic3r:ModelVolume (with volume transformation)");
     ObjectToObjectid stored_objects;
     for (const ModelObject *object_ptr : model.objects) {
         if (!is_valid_object(object_ptr))
@@ -1788,7 +1788,7 @@ InstanceToBuildOrder write_instances(std::stringstream &stream, const Slic3r::Do
     //assert(!g_load_from_3mf->build_uuid.is_nil());
     //stream << " <" << BUILD_TAG  << " " << PROD_NS << UUID_ATTR << "=\"" << g_load_from_3mf->build_uuid << "\" >\n";
     stream << " <" << BUILD_TAG  << ">\n";
-    write_xml_commnet(stream, "List of PrusaSlicer:ModelInstance(with instance transformation)");
+    write_xml_commnet(stream, "List of X-SandSlicer:ModelInstance(with instance transformation)");
     unsigned stored_instance_index = 0;
     //const ItemsWithUUID &items_uuid = g_load_from_3mf->items_uuid;
     for (const ModelObject *object_ptr : model.objects) {

@@ -9,13 +9,13 @@
 
 namespace Slic3r::App::WX {
 
-void register_prusaslicer_url()
+void register_X-SandSlicer_url()
 {
     boost::filesystem::path binary_path(boost::filesystem::canonical(boost::dll::program_location()));
     wxString command = L"\"" + from_u8(binary_path.string()) + L"\" \"--single-instance\" \"%1\"";
 
-    wxRegKey key_scheme(wxRegKey::HKCU, L"Software\\Classes\\prusaslicer");
-    wxRegKey key_command(wxRegKey::HKCU, L"Software\\Classes\\prusaslicer\\shell\\open\\command");
+    wxRegKey key_scheme(wxRegKey::HKCU, L"Software\\Classes\\X-SandSlicer");
+    wxRegKey key_command(wxRegKey::HKCU, L"Software\\Classes\\X-SandSlicer\\shell\\open\\command");
 
     wxString current_command;
     if (key_command.Exists() && key_command.HasValue(L"") && key_command.QueryValue(L"", current_command)

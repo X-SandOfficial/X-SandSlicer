@@ -339,7 +339,7 @@ PresetUpdaterIndex::const_iterator PresetUpdaterIndex::recommended() const
 
 namespace {
 // Ignore system and hidden files, which may be created by the DropBox synchronisation process.
-// https://github.com/prusa3d/PrusaSlicer/issues/1298
+// https://github.com/prusa3d/X-SandSlicer/issues/1298
 bool is_plain_file(const boost::filesystem::directory_entry& dir_entry)
 {
     if (!boost::filesystem::is_regular_file(dir_entry.status()))

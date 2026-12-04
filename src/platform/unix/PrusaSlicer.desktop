@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=PrusaSlicer
+Name=X-SandSlicer
 GenericName=3D Printing Software
-Icon=PrusaSlicer
+Icon=X-SandSlicer
 Exec=prusa-slicer %F
 Terminal=false
 Type=Application

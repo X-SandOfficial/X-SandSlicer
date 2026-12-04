@@ -1,5 +1,5 @@
-#ifndef PRUSASLICER_OPTIMIZER_HPP
-#define PRUSASLICER_OPTIMIZER_HPP
+#ifndef X-SandSlicer_OPTIMIZER_HPP
+#define X-SandSlicer_OPTIMIZER_HPP
 
 #include <utility>
 #include <tuple>

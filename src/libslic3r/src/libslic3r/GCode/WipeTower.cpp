@@ -399,7 +399,7 @@ public:
 	// Let the firmware back up the active speed override value.
     WipeTowerWriter& speed_override_backup()
     {
-        // This is only supported by Prusa at this point (https://github.com/prusa3d/PrusaSlicer/issues/3114)
+        // This is only supported by Prusa at this point (https://github.com/prusa3d/X-SandSlicer/issues/3114)
         if (m_gcode_flavor == GCodeFlavor::gcfMarlinLegacy
             || m_gcode_flavor == GCodeFlavor::gcfMarlinFirmware
             || m_gcode_flavor == GCodeFlavor::gcfPrusaFirmwareBuddy)
@@ -1212,7 +1212,7 @@ void WipeTower::toolchange_Change(
     // postprocessor that we absolutely want to have this in the gcode, even if it thought it is the same as before.
     Vec2f current_pos = writer.pos_rotated();
     writer
-        .feedrate(m_travel_speed * 60.f) // see https://github.com/prusa3d/PrusaSlicer/issues/5483
+        .feedrate(m_travel_speed * 60.f) // see https://github.com/prusa3d/X-SandSlicer/issues/5483
         .append(
             std::string("G1 X")
             + Slic3r::float_to_string_decimal_point(current_pos.x())

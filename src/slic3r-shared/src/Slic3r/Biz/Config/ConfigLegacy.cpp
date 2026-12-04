@@ -25,7 +25,7 @@ using Domain::ConfigItem;
 
 namespace {
     struct LegacyKeysAndOverrides {
-        // Configs were exported flat in PrusaSlicer <= 2.9.2. This is the list of keys we should try to fill in.
+        // Configs were exported flat in X-SandSlicer <= 2.9.2. This is the list of keys we should try to fill in.
         std::vector<std::string> keys;
 
         // Which keys were overrides of something.
@@ -638,11 +638,11 @@ static void convert_legacy_fdm_options(Slic3rLegacy::DynamicPrintConfig& cfg)
         return;
     }
 
-    // Since PrusaSlicer 3.0.0, all extrusion width options are related to nozzle diameter instead of layer height,
+    // Since X-SandSlicer 3.0.0, all extrusion width options are related to nozzle diameter instead of layer height,
     // so we need to convert them into absolute values to preserve backward compatibility.
     convert_legacy_extrusion_width_options(cfg);
 
-    // Since PrusaSlicer 3.0.0, raft_first_layer_density/expansion are split into separate raft and support parameters.
+    // Since X-SandSlicer 3.0.0, raft_first_layer_density/expansion are split into separate raft and support parameters.
     split_raft_first_layer_params(cfg);
 }
 
@@ -891,7 +891,7 @@ std::string serialize_as_legacy_config(
             if (!item && box->location == legacy_data.override_box_type
              && std::ranges::find(legacy_data.overrides, key) != legacy_data.overrides.end()) {
                 // This old item is not present in any of the boxes, but it is an override of something.
-                // PrusaSlicer 2.9.2 had all overrides at filament/material level. Find the current override.
+                // X-SandSlicer 2.9.2 had all overrides at filament/material level. Find the current override.
                 ASSERT(boost::starts_with(key, legacy_data.override_prefix));
                 std::string new_key(key.begin() + legacy_data.override_prefix.size(), key.end());
 

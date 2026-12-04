@@ -14,7 +14,7 @@ on:
 
 jobs:
   bundle_flatpak:
-    uses: Prusa-Development/PrusaSlicer-Actions/.github/workflows/get_release_flatpak_manifest.yml@master
+    uses: Prusa-Development/X-SandSlicer-Actions/.github/workflows/get_release_flatpak_manifest.yml@master
     secrets: inherit
     with:
       actions_branch: master

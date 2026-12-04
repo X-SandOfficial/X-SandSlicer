@@ -1,6 +1,6 @@
 # Code Style
 
-PrusaSlicer is a project that has its history. The coding style is not at all consistent among the source files and we are not especially worried about it, as long as the code works and is readable. All new code has to comply with this document, though.
+X-SandSlicer is a project that has its history. The coding style is not at all consistent among the source files and we are not especially worried about it, as long as the code works and is readable. All new code has to comply with this document, though.
 
 ## C++
 
@@ -23,7 +23,7 @@ Consider going through [C++ Core Guidelines](https://isocpp.github.io/CppCoreGui
     std::vector<const ExtrusionEntityCollection*>::const_iterator eec_it = ee_collections.begin(); // BAD  (way too verbose)
     auto eec_it = ee_collections.cbegin();         // GOOD (the type is clear enough)
 ```
-- Don't homebrew what is already implemented in PrusaSlicer or some library it depends on (STL, Eigen, Clipper, boost, etc.)
+- Don't homebrew what is already implemented in X-SandSlicer or some library it depends on (STL, Eigen, Clipper, boost, etc.)
 - Prefer references over pointers.
 - Prefer using `std::unique_ptr` over raw pointers.
 

@@ -372,8 +372,8 @@ void add_misc_options(CLI::App& app, App::InitParams& params)
     app.add_flag(
         "--single-instance,!--no-single-instance,--single-instance-on-url",
         params.misc.single_instance,
-        "If enabled, the command line arguments are sent to an existing instance of GUI PrusaSlicer, "
-        "or an existing PrusaSlicer window is activated. Overrides the \"single_instance\" configuration "
+        "If enabled, the command line arguments are sent to an existing instance of GUI X-SandSlicer, "
+        "or an existing X-SandSlicer window is activated. Overrides the \"single_instance\" configuration "
         "value from application preferences."
     );
 
@@ -978,7 +978,7 @@ InitParams read_cli(::CLI::App& app, const std::string& app_version, const int a
     app.set_version_flag(
         "-v,--version",
         app_version,
-        "Display PrusaSlicer version information and exit."
+        "Display X-SandSlicer version information and exit."
     );
     app.set_help_flag("--help,-h", "Show this help message and exit.");
 

@@ -304,7 +304,7 @@ static ItemPtr create_changelog_screen(const Theme& theme, std::function<void()>
 
     auto introduction{result->content()->emplace_back<Paragraph>(
         Biz::_u8L(
-            "PrusaSlicer 3.0.0 is the biggest update in the project's history. It brings multi-project support,"
+            "X-SandSlicer 3.0.0 is the biggest update in the project's history. It brings multi-project support,"
             " different printers within one project, a new UI, a new profile system for multi-tool machines,"
             " plus early plugin support and built-in calibration prints. Things the old architecture simply couldn't handle."
             " It's still rough in places, but this is the version we've been building toward."
@@ -331,7 +331,7 @@ static ItemPtr create_changelog_screen(const Theme& theme, std::function<void()>
         green,
         std::initializer_list<std::initializer_list<ColoredText>>{
             {
-                {Biz::_u8L("Your existing PrusaSlicer 2.x 3MF projects load and work.")},
+                {Biz::_u8L("Your existing X-SandSlicer 2.x 3MF projects load and work.")},
                 {
                     Biz::_u8L("Configuration is automatically converted to the new format."),
                     secondary_color,
@@ -340,7 +340,7 @@ static ItemPtr create_changelog_screen(const Theme& theme, std::function<void()>
             {
                 {Biz::_u8L("Profiles are stored separately.")},
                 {
-                    Biz::_u8L("PrusaSlicer 3.0.0 runs safely alongside 2.x with no conflicts."),
+                    Biz::_u8L("X-SandSlicer 3.0.0 runs safely alongside 2.x with no conflicts."),
                     secondary_color,
                 },
             },
@@ -359,7 +359,7 @@ static ItemPtr create_changelog_screen(const Theme& theme, std::function<void()>
                 },
             },
             {
-                {Biz::_u8L("Not all PrusaSlicer 2.x features have been ported yet.")},
+                {Biz::_u8L("Not all X-SandSlicer 2.x features have been ported yet.")},
                 {
                     Biz::_u8L("Some are already under development."),
                     secondary_color,
@@ -1156,8 +1156,8 @@ ItemPtr create_sentry_screen(const Theme& theme,
     result->content()->emplace_back<Title>(
         Biz::_u8L("Give us a helping hand"),
         Biz::_u8L(
-            "Enable crash reporting so that when PrusaSlicer crashes, a report is automatically"
-            " sent to Prusa Research with precise information about the crash."
+            "Enable crash reporting so that when X-SandSlicer crashes, a report is automatically"
+            " sent to X-Sand with precise information about the crash."
             " This significantly increases the chance that we will be able to fix the issue fast!"));
 
     auto toggle_section{result->content()->emplace_back<Rectangle>()};
@@ -1173,7 +1173,7 @@ ItemPtr create_sentry_screen(const Theme& theme,
     label_section->set_orientation(Orientation::Vertical);
     label_section->set_gap(5_fpx);
     auto label_title{
-        label_section->emplace_back<Text>(Biz::_u8L("Send crash reports to Prusa Research"))};
+        label_section->emplace_back<Text>(Biz::_u8L("Send crash reports to X-Sand"))};
     label_title->set_font_type(Render::ImguiFontType::Bold);
     label_section->emplace_back<Paragraph>(
         Biz::_u8L(
@@ -1561,7 +1561,7 @@ void WelcomeDialog::reload_top_bar()
         }
 
         if (screen == m_current_screen) {
-            auto slicer_icon{m_top_bar->emplace_back<Icon>(Render::Icon::PrusaSlicerIcon)};
+            auto slicer_icon{m_top_bar->emplace_back<Icon>(Render::Icon::X-SandSlicerIcon)};
             slicer_icon->set_min_width(30_fpx);
             slicer_icon->set_min_height(30_fpx);
         } else {

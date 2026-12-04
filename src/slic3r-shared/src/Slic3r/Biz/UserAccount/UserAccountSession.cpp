@@ -196,7 +196,7 @@ void UserAccountSession::on_log_in_code_response(const std::string& code, const 
     {
         std::lock_guard<std::mutex> lock(m_session_mutex);
         // Data we have
-        const std::string REDIRECT_URI = "prusaslicer://login";
+        const std::string REDIRECT_URI = "X-SandSlicer://login";
         std::string post_fields =
             "code=" + code + "&client_id=" + Network::ServiceConfig::instance().account_client_id() + "&grant_type=authorization_code" + "&redirect_uri=" + REDIRECT_URI + "&code_verifier=" + code_verifier;
 

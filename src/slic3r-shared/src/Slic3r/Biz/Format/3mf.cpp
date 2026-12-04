@@ -557,11 +557,11 @@ bool contain_producution_extension(const format_3MF::Model& model)
 }
 
 /// <summary>
-/// Move geometry from 3mf format model into PrusaSlicer Model data type
+/// Move geometry from 3mf format model into X-SandSlicer Model data type
 /// </summary>
 /// <param name="from">Model loaded from 3mf,
 /// NOTE: from is not const because mesh(indexed_triangle_set) is moved out of it! </param>
-/// <param name="to">PrusaSlicer model</param>
+/// <param name="to">X-SandSlicer model</param>
 /// <returns>Object instances, Index corespond to item in build</returns>
 ModelMap move_model(/*const*/ LoadedModel& from,
                     Slic3r::Domain::Model& to,
@@ -759,7 +759,7 @@ Loaded3MF load_3mf(const std::string& filepath_3mf)
             return (
                 std::holds_alternative<ModelMetadataNames>(m.name)
                 && std::get<ModelMetadataNames>(m.name) == ModelMetadataNames::Application
-                && boost::starts_with(m.value, "PrusaSlicer-")
+                && boost::starts_with(m.value, "X-SandSlicer-")
             );
         });
         if (it != meta.end()) {
@@ -805,7 +805,7 @@ void store_3mf(const std::string& filepath, const Domain::Project& project, cons
     store(archive, get_relationships(relations), RELATIONSHIPS_FILE.c_str());
 
     // Adds content types file ("[Content_Types].xml";).
-    // The content of this file is the same for each PrusaSlicer 3mf.
+    // The content of this file is the same for each X-SandSlicer 3mf.
     ContentTypes content_types; // set default values
     store_content_type(archive, content_types);
 

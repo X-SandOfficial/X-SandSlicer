@@ -1,5 +1,5 @@
-#ifndef PRUSASLICER_AABBMESH_H
-#define PRUSASLICER_AABBMESH_H
+#ifndef X-SandSlicer_AABBMESH_H
+#define X-SandSlicer_AABBMESH_H
 
 #include "Slic3r/Biz/Algorithms/TriangleMesh.hpp"
 #include "Slic3r/Domain/Types.hpp"

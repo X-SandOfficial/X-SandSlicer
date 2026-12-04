@@ -67,7 +67,7 @@ public:
      * @brief Passed to the Connect tab as the page to show next: the setup page, asked for from
      * outside of the tab (the account menu, Preferences).
      */
-    static constexpr std::string_view SETUP_REQUEST = "prusaslicer://connect-server-setup";
+    static constexpr std::string_view SETUP_REQUEST = "X-SandSlicer://connect-server-setup";
 
     ConnectLocalSetupLogic(Biz::UserAccount::UserAccountInteractor& user_account, Page page);
     ~ConnectLocalSetupLogic();

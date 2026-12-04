@@ -34,7 +34,7 @@ struct LegacyPresetMetadata
     std::vector<std::string> material_settings_id;
 };
 
-// Loads config from INI / GCODE / BGCODE produced by PrusaSlicer < 3.0.0 and converts
+// Loads config from INI / GCODE / BGCODE produced by X-SandSlicer < 3.0.0 and converts
 // all matching keys into the provided ConfigBox.
 // May throw!
 Domain::ConfigPack load_config_from_legacy_file(const std::string& filename);

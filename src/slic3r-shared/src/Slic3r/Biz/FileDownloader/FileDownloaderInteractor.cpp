@@ -96,7 +96,7 @@ bool validate_and_complete_input(FileDownloaderJobInput& input)
 
 } // namespace
 
-void FileDownloaderInteractor::download_files_prusaslicer_url(
+void FileDownloaderInteractor::download_files_X-SandSlicer_url(
     const std::vector<std::string>& files_url, const FileDownloaderTagPtr& tag
 )
 {
@@ -104,8 +104,8 @@ void FileDownloaderInteractor::download_files_prusaslicer_url(
 
     for (const std::string& full_url : files_url) {
         std::string escaped_url            = Network::IHttp::unescape_string(full_url);
-        constexpr std::string_view prefix1 = "prusaslicer://open?file=";
-        constexpr std::string_view prefix2 = "prusaslicer://open/?file=";
+        constexpr std::string_view prefix1 = "X-SandSlicer://open?file=";
+        constexpr std::string_view prefix2 = "X-SandSlicer://open/?file=";
 
         if (escaped_url.starts_with(prefix1)) {
             escaped_url = escaped_url.substr(prefix1.length());

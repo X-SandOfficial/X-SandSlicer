@@ -1,7 +1,7 @@
 /*================================================================*/
 /*
  * Author:  Pavel Surynek, 2023 - 2024
- * Company: Prusa Research
+ * Company: X-Sand
  *
  * File:    seq_interface.hpp
  *

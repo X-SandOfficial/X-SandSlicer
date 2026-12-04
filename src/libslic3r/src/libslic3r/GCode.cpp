@@ -388,7 +388,7 @@ GCodeGenerator::ObjectsLayerToPrint GCodeGenerator::collect_layers_to_print(cons
                 + layer_to_print.layer()->height
                 + std::max(0., extra_gap);
             // Negative support_contact_z is not taken into account, it can result in false positives in cases
-            // where previous layer has object extrusions too (https://github.com/prusa3d/PrusaSlicer/issues/2752)
+            // where previous layer has object extrusions too (https://github.com/prusa3d/X-SandSlicer/issues/2752)
 
             if (has_extrusions && layer_to_print.print_z() > maximal_print_z + 2. * EPSILON)
                 warning_ranges.emplace_back(std::make_pair((last_extrusion_layer ? last_extrusion_layer->print_z() : 0.), layers_to_print.back().print_z()));
@@ -567,7 +567,7 @@ namespace DoExport {
     )
     {
         ProcessorConfig processor_config;
-        processor_config.producer = GCodeProducer::PrusaSlicer;
+        processor_config.producer = GCodeProducer::X-SandSlicer;
         processor_config.flavor = config.get<GCodeFlavor>("gcode_flavor");
         processor_config.use_volumetric_e = config.get<bool>("use_volumetric_e");
         processor_config.export_remaining_time_enabled = config.get<bool>("remaining_times");
@@ -788,7 +788,7 @@ namespace DoExport {
                     {
                         // Minimal volumetric flow should not be calculated over ironing extrusions.
                         // Use following lambda instead of the built-it method.
-                        // https://github.com/prusa3d/PrusaSlicer/issues/5082
+                        // https://github.com/prusa3d/X-SandSlicer/issues/5082
                         auto min_mm3_per_mm_no_ironing = [](const ExtrusionEntityCollection& eec) -> double {
                             double min = std::numeric_limits<double>::max();
                             for (const ExtrusionEntity* ee : eec.entities)
@@ -1402,7 +1402,7 @@ Domain::ExtraPrintStatistics GCodeGenerator::_do_export(
                     }
                 } else {
                     // This is not Marlin, M1 command is probably not supported.
-                    // (See https://github.com/prusa3d/PrusaSlicer/issues/5441.)
+                    // (See https://github.com/prusa3d/X-SandSlicer/issues/5441.)
                     if (overlap) {
                         print.append_warning_callback(
                             Biz::Slicing::Warning{
@@ -1471,7 +1471,7 @@ Domain::ExtraPrintStatistics GCodeGenerator::_do_export(
     file.write(m_writer.postamble());
 
     // From now to the end of G-code, the G-code find / replace post-processor will be disabled.
-    // Thus the PrusaSlicer generated config will NOT be processed by the G-code post-processor, see GH issue #7952.
+    // Thus the X-SandSlicer generated config will NOT be processed by the G-code post-processor, see GH issue #7952.
     file.find_replace_supress();
 
     // adds tags for time estimators
@@ -1489,24 +1489,24 @@ Domain::ExtraPrintStatistics GCodeGenerator::_do_export(
     )};
 
     // if exporting gcode in ascii format, config export in new format is done here
-    // Append full config, delimited by two 'phony' configuration keys prusaslicer_config = begin and prusaslicer_config = end.
-    // The delimiters are structured as configuration key / value pairs to be parsable by older versions of PrusaSlicer G-code viewer.
+    // Append full config, delimited by two 'phony' configuration keys X-SandSlicer_config = begin and X-SandSlicer_config = end.
+    // The delimiters are structured as configuration key / value pairs to be parsable by older versions of X-SandSlicer G-code viewer.
     {
-        file.write("; prusaslicer_json_config = begin\n");
+        file.write("; X-SandSlicer_json_config = begin\n");
         file.write(std::string("; ") + boost::replace_all_copy(serialized_config.json, "\n", "\n; ") + "\n");
-        file.write("; prusaslicer_json_config = end\n");
+        file.write("; X-SandSlicer_json_config = end\n");
     }
 
     file.write_format("; objects_info = %s\n", m_label_objects.all_objects_header_singleline_json().c_str());
     file.write_format(";%s\n", reserved_tag(Tags::Print_Statistics_Placeholder).data());
 
     // if exporting gcode in ascii format, config export is done here
-    // Append full config, delimited by two 'phony' configuration keys prusaslicer_config = begin and prusaslicer_config = end.
-    // The delimiters are structured as configuration key / value pairs to be parsable by older versions of PrusaSlicer G-code viewer.
+    // Append full config, delimited by two 'phony' configuration keys X-SandSlicer_config = begin and X-SandSlicer_config = end.
+    // The delimiters are structured as configuration key / value pairs to be parsable by older versions of X-SandSlicer G-code viewer.
     {
-        file.write("\n; prusaslicer_config = begin\n");
+        file.write("\n; X-SandSlicer_config = begin\n");
         file.write(std::string("; ") + boost::replace_all_copy(serialized_config.ini, "\n", "\n; ") + "\n");
-        file.write("; prusaslicer_config = end\n\n");
+        file.write("; X-SandSlicer_config = end\n\n");
     }
 
     if (std::optional<std::string> line_M84 = find_M84(print.config().get<std::string>("end_gcode"));
@@ -2255,14 +2255,14 @@ namespace Skirt {
             assert(valid);
             // This print_z has not been extruded yet (sequential print)
             // FIXME: The skirt_done should not be empty at this point. The check is a workaround
-            // of https://github.com/prusa3d/PrusaSlicer/issues/5652, but it deserves a real fix.
+            // of https://github.com/prusa3d/X-SandSlicer/issues/5652, but it deserves a real fix.
             if (valid) {
 #if 0
                 // Prime just the first printing extruder. This is original Slic3r's implementation.
                 skirt_loops_per_extruder_out[layer_tools.extruders.front()] = std::pair<size_t, size_t>(0, print.config().skirts.value);
 #else
                 // Prime all extruders planned for this layer, see
-                // https://github.com/prusa3d/PrusaSlicer/issues/469#issuecomment-322450619
+                // https://github.com/prusa3d/X-SandSlicer/issues/469#issuecomment-322450619
                 skirt_loops_per_extruder_all_printing(print, layer_tools, skirt_loops_per_extruder_out);
 #endif
                 assert(!skirt_done.empty());

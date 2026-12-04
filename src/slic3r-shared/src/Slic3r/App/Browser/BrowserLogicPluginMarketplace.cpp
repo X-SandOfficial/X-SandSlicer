@@ -66,7 +66,7 @@ bool is_local_web_page(const std::string& url, const std::string& page)
 BrowserLogicPluginMarketplace::BrowserLogicPluginMarketplace(Biz::ProjectInteractor& project_interactor, Lua::PluginSystem& plugin_system) :
     AbstractBrowserLogic(
         Biz::Network::ServiceConfig::instance().plugin_marketplace_url(),
-        {"_prusaSlicer"},
+        {"_X-SandSlicer"},
         "other_loading",
         "other_error",
         "Plugin Marketplace"
@@ -136,7 +136,7 @@ std::vector<BrowserLogicCommand> BrowserLogicPluginMarketplace::on_script_messag
     const std::string& message
 )
 {
-    // FE -> Slicer (_prusaSlicer.postMessage)
+    // FE -> Slicer (_X-SandSlicer.postMessage)
     //
     // { action: 'WEBAPP_READY', componentName: 'plugin-marketplace' }
     // { action: 'REQUEST_CONFIG' }
@@ -287,7 +287,7 @@ bool BrowserLogicPluginMarketplace::requires_native_script_run() const
 std::vector<BrowserLogicCommand> BrowserLogicPluginMarketplace::
     on_navigation_request_webview_event(const std::string& new_url, const std::string& current_url)
 {
-    // Any page in this webview can post _prusaSlicer messages, so only the marketplace
+    // Any page in this webview can post _X-SandSlicer messages, so only the marketplace
     // itself and the host's local loading/error pages may be shown here.
     if (is_marketplace_url(new_url, m_url) || new_url == "about:blank"
         || is_local_web_page(new_url, m_loading_html) || is_local_web_page(new_url, m_error_html)) {

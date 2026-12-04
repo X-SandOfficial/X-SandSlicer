@@ -387,7 +387,7 @@ float sum(const std::vector<float>& values) {
     return total;
 }
 
-ProcessorConfig extract_processor_config_from_prusaslicer_gcode_internal(const std::string& gcode,
+ProcessorConfig extract_processor_config_from_X-SandSlicer_gcode_internal(const std::string& gcode,
     const std::string& data_separators = "=", const std::vector<std::pair<std::string_view, std::string_view>>& dictionary = {})
 {
     ProcessorConfig ret;
@@ -581,28 +581,28 @@ ProcessorConfig extract_processor_config_from_prusaslicer_gcode_internal(const s
         ret.do_M104_backtrace = true;
     PANIC("Must load hw config!");
 
-    ret.producer = GCodeProducer::PrusaSlicer;
+    ret.producer = GCodeProducer::X-SandSlicer;
     ret.color_change_gcode = replace_double_slash_n(ret.color_change_gcode);
     ret.pause_print_gcode = replace_double_slash_n(ret.pause_print_gcode);
     ret.template_custom_gcode = replace_double_slash_n(ret.template_custom_gcode);
     return ret;
 }
 
-ProcessorConfig extract_processor_config_from_prusaslicer_gcode(const std::string& gcode)
+ProcessorConfig extract_processor_config_from_X-SandSlicer_gcode(const std::string& gcode)
 {
-    return extract_processor_config_from_prusaslicer_gcode_internal(gcode);
+    return extract_processor_config_from_X-SandSlicer_gcode_internal(gcode);
 }
 
 ProcessorConfig extract_processor_config_from_ankermakestudio_gcode(const std::string& gcode)
 {
-    ProcessorConfig ret = extract_processor_config_from_prusaslicer_gcode_internal(gcode, "=:");
+    ProcessorConfig ret = extract_processor_config_from_X-SandSlicer_gcode_internal(gcode, "=:");
     ret.producer = GCodeProducer::AnkerMakeStudio;
     return ret;
 }
 
 ProcessorConfig extract_processor_config_from_bambustudio_gcode(const std::string& gcode)
 {
-    ProcessorConfig ret = extract_processor_config_from_prusaslicer_gcode_internal(gcode, "=:", KEYS_BAMBUSTUDIO_DICTIONARY);
+    ProcessorConfig ret = extract_processor_config_from_X-SandSlicer_gcode_internal(gcode, "=:", KEYS_BAMBUSTUDIO_DICTIONARY);
     ret.producer = GCodeProducer::BambuStudio;
     return ret;
 }
@@ -704,7 +704,7 @@ ProcessorConfig extract_processor_config_from_ideamaker_gcode(const std::string&
 
 ProcessorConfig extract_processor_config_from_orcaslicer_gcode(const std::string& gcode)
 {
-    ProcessorConfig ret = extract_processor_config_from_prusaslicer_gcode_internal(gcode, "=:", KEYS_ORCASLICER_DICTIONARY);
+    ProcessorConfig ret = extract_processor_config_from_X-SandSlicer_gcode_internal(gcode, "=:", KEYS_ORCASLICER_DICTIONARY);
     ret.producer = GCodeProducer::OrcaSlicer;
     return ret;
 }
@@ -718,14 +718,14 @@ ProcessorConfig extract_processor_config_from_simplify3d_gcode(const std::string
 
 ProcessorConfig extract_processor_config_from_superslicer_gcode(const std::string& gcode)
 {
-    ProcessorConfig ret = extract_processor_config_from_prusaslicer_gcode_internal(gcode);
+    ProcessorConfig ret = extract_processor_config_from_X-SandSlicer_gcode_internal(gcode);
     ret.producer = GCodeProducer::SuperSlicer;
     return ret;
 }
 
 ProcessorConfig extract_processor_config_from_xdesktop_gcode(const std::string& gcode)
 {
-    ProcessorConfig ret = extract_processor_config_from_prusaslicer_gcode_internal(gcode);
+    ProcessorConfig ret = extract_processor_config_from_X-SandSlicer_gcode_internal(gcode);
     ret.producer = GCodeProducer::XDesktop;
     return ret;
 }

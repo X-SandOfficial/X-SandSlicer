@@ -62,7 +62,7 @@ struct ArchiveFile
     boost::filesystem::path path; ///< Extracted file, empty when skipped.
     std::uint64_t size = 0; ///< Uncompressed size.
     bool is_project = false; ///< 3MF file, opens as a project by default.
-    bool has_config = false; ///< PrusaSlicer configuration found inside a 3MF.
+    bool has_config = false; ///< X-SandSlicer configuration found inside a 3MF.
     std::optional<SkipReason> skip_reason;
 };
 

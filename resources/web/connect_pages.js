@@ -1,9 +1,9 @@
 // Shared script of the slicer's own Connect tab pages (connect_logged_out, connect_local_setup,
-// connect_local_logged_out): messages to PrusaSlicer.
+// connect_local_logged_out): messages to X-SandSlicer.
 window.connectPages = (function () {
   function post(message) {
-    if (window._prusaSlicer) {
-      window._prusaSlicer.postMessage(JSON.stringify(message));
+    if (window._X-SandSlicer) {
+      window._X-SandSlicer.postMessage(JSON.stringify(message));
     }
   }
   function el(id) { return document.getElementById(id); }
@@ -31,7 +31,7 @@ window.connectPages = (function () {
     post: post,
     el: el,
     setText: setText,
-    // Translated labels of the switch, sent by PrusaSlicer in the init() of each page. The switch
+    // Translated labels of the switch, sent by X-SandSlicer in the init() of each page. The switch
     // is shown only while both services are enabled.
     setModeTexts: function (t, showSwitch) {
       setText('mode-cloud', t.modeCloud);

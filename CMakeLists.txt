@@ -1,4 +1,4 @@
-#/|/ Copyright (c) Prusa Research 2017 - 2023 Tomáš Mészáros @tamasmeszaros, Vojtěch Bubník @bubnikv, Lukáš Matěna @lukasmatena, Filip Sykala @Jony01, Oleksandra Iushchenko @YuSanka, Lukáš Hejl @hejllukas, David Kocík @kocikdav, Enrico Turri @enricoturri1966, Vojtěch Král @vojtechkral
+#/|/ Copyright (c) X-Sand 2017 - 2023 Tomáš Mészáros @tamasmeszaros, Vojtěch Bubník @bubnikv, Lukáš Matěna @lukasmatena, Filip Sykala @Jony01, Oleksandra Iushchenko @YuSanka, Lukáš Hejl @hejllukas, David Kocík @kocikdav, Enrico Turri @enricoturri1966, Vojtěch Král @vojtechkral
 #/|/ Copyright (c) 2023 Ben Greiner
 #/|/ Copyright (c) 2021 D-mo @dimitry-ishenko
 #/|/ Copyright (c) 2020 Pascal de Bruijn @pmjdebruijn
@@ -6,13 +6,13 @@
 #/|/ Copyright (c) 2019 Colin Gilgenbach @hexane360
 #/|/ Copyright (c) 2018 Dan Kortschak
 #/|/
-#/|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+#/|/ X-SandSlicer is released under the terms of the AGPLv3 or higher
 #/|/
 cmake_minimum_required(VERSION 3.13)
-project(PrusaSlicer)
+project(X-SandSlicer)
 
-option(SLIC3R_STATIC "Compile PrusaSlicer with static libraries (Boost, TBB, glew)" ON)
-option(SLIC3R_FHS "Assume PrusaSlicer is to be installed in a FHS directory structure" OFF)
+option(SLIC3R_STATIC "Compile X-SandSlicer with static libraries (Boost, TBB, glew)" ON)
+option(SLIC3R_FHS "Assume X-SandSlicer is to be installed in a FHS directory structure" OFF)
 
 if (DEFINED SLIC3R_PCH AND SLIC3R_PCH AND MSVC)
     message(FATAL_ERROR "SLIC3R_PCH was explicitly requested, but they are currently not "
@@ -45,7 +45,7 @@ endif()
 if (NOT EMSCRIPTEN)
     option(SLIC3R_ENABLE_FORMAT_STEP "Support STEP loading (requires OpenCASCADE)" ON)
     option(SLIC3R_BUILD_TESTS "Build unit tests" ON)
-    option(SLIC3R_GUI "Compile PrusaSlicer with GUI components (OpenGL, wxWidgets)" ON)
+    option(SLIC3R_GUI "Compile X-SandSlicer with GUI components (OpenGL, wxWidgets)" ON)
     option(SLIC3R_OPENGL_ES "Use OpenGL ES" OFF)
     if (SLIC3R_GUI)
         option(SLIC3R_ENABLE_WEBKIT "Enables linking against WebKitGTK on Linux, Webkit on MacOs or WebView2 on Windows" ON)
@@ -117,8 +117,8 @@ include(Utils)
 
 if (UNIX AND NOT APPLE)
     configure_file(
-        ${CMAKE_SOURCE_DIR}/src/platform/unix/com.prusa3d.PrusaSlicer.desktop.in
-        ${CMAKE_BINARY_DIR}/com.prusa3d.PrusaSlicer.desktop
+        ${CMAKE_SOURCE_DIR}/src/platform/unix/com.prusa3d.X-SandSlicer.desktop.in
+        ${CMAKE_BINARY_DIR}/com.prusa3d.X-SandSlicer.desktop
         @ONLY
     )
 endif ()
@@ -193,7 +193,7 @@ if (MSVC)
     # Enforce strict C++ conformance, so our code that compiles on MSVC also compiles on GCC and clang.
     add_compile_options(/permissive-)
 
-    # Force the source code encoding to UTF-8. See PrusaSlicer GH pull request #5583
+    # Force the source code encoding to UTF-8. See X-SandSlicer GH pull request #5583
     add_compile_options("$<$<C_COMPILER_ID:MSVC>:/utf-8>")
     add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 endif ()
@@ -255,7 +255,7 @@ if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" OR "${CMAKE_CXX_COMPILER_ID}" MATC
         # https://eigen.tuxfamily.org/bz/show_bug.cgi?id=1221
         -Wno-ignored-attributes
 
-        # ARMs (Raspberry PI) use an unsigned char by default. Let's make it consistent for PrusaSlicer on all platforms.
+        # ARMs (Raspberry PI) use an unsigned char by default. Let's make it consistent for X-SandSlicer on all platforms.
         -fsigned-char
     )
 

@@ -135,52 +135,52 @@ std::string BrowserLogicConnectPage::get_login_script(bool refresh, const std::s
             if ()")
             + page_auth().page_js_condition()
             + std::string(R"() {
-                if (window._prusaSlicer_initLogin !== undefined) {
+                if (window._X-SandSlicer_initLogin !== undefined) {
                     console.log('Init login');
-                    if (window._prusaSlicer !== undefined)
-                        _prusaSlicer.postMessage({action: 'LOG', message: 'Refreshing login'});
-                    _prusaSlicer_initLogin(')")
+                    if (window._X-SandSlicer !== undefined)
+                        _X-SandSlicer.postMessage({action: 'LOG', message: 'Refreshing login'});
+                    _X-SandSlicer_initLogin(')")
             + access_token
             + std::string(R"(');
                 } else {
-                    console.log('Refreshing login skipped as no _prusaSlicer_login defined (yet?)');
-                    if (window._prusaSlicer === undefined) {
-                        console.log('Message handler _prusaSlicer not defined yet');
+                    console.log('Refreshing login skipped as no _X-SandSlicer_login defined (yet?)');
+                    if (window._X-SandSlicer === undefined) {
+                        console.log('Message handler _X-SandSlicer not defined yet');
                     } else {
-                        _prusaSlicer.postMessage({action: 'LOG', message: 'Refreshing login skipped as no _prusaSlicer_initLogin defined (yet?)'});
+                        _X-SandSlicer.postMessage({action: 'LOG', message: 'Refreshing login skipped as no _X-SandSlicer_initLogin defined (yet?)'});
                     }
                 }
             }
             )");
     } else {
         javascript = R"(
-            function _prusaSlicer_log(msg) {
+            function _X-SandSlicer_log(msg) {
                 console.log(msg);
-                if (window._prusaSlicer !== undefined)
-                    _prusaSlicer.postMessage({action: 'LOG', message: msg});
+                if (window._X-SandSlicer !== undefined)
+                    _X-SandSlicer.postMessage({action: 'LOG', message: msg});
             }
-            function _prusaSlicer_errorHandler(err) {
+            function _X-SandSlicer_errorHandler(err) {
                 const msg = {
                     action: 'ERROR',
                     error: typeof(err) === 'string' ? err : JSON.stringify(err),
                     critical: false
                 };
                 console.error('Login error occurred', msg);
-                window._prusaSlicer.postMessage(msg);
+                window._X-SandSlicer.postMessage(msg);
             };
 
-            function _prusaSlicer_delay(ms) {
+            function _X-SandSlicer_delay(ms) {
                 return new Promise((resolve, reject) => {
                     setTimeout(resolve, ms);
                 });
             }
 
-            async function _prusaSlicer_initLogin(token) {
+            async function _X-SandSlicer_initLogin(token) {
                 const parts = token.split('.');
                 const claims = JSON.parse(atob(parts[1]));
                 const now = new Date().getTime() / 1000;
                 if (claims.exp <= now) {
-                    _prusaSlicer_log('Skipping initLogin as token is expired');
+                    _X-SandSlicer_log('Skipping initLogin as token is expired');
                     return;
                 }
 
@@ -194,27 +194,27 @@ std::string BrowserLogicConnectPage::get_login_script(bool refresh, const std::s
                     let error = false;
 
                     try {
-                        _prusaSlicer_log('Slicer Login request ' + token.substring(token.length - 8));
+                        _X-SandSlicer_log('Slicer Login request ' + token.substring(token.length - 8));
                         let resp = await fetch('/slicer/login', {method: 'POST', headers: {Authorization: 'Bearer ' + token}});
                         let body = await resp.text();
-                        _prusaSlicer_log('Slicer Login resp ' + resp.status + ' (' + token.substring(token.length - 8) + ') body: ' + body);
+                        _X-SandSlicer_log('Slicer Login resp ' + resp.status + ' (' + token.substring(token.length - 8) + ') body: ' + body);
                         if (resp.status >= 500 || resp.status == 408) {
                             numRetries++;
                             retry = maxRetries <= 0 || numRetries <= maxRetries;
                         } else {
                             retry = false;
                             if (resp.status >= 400)
-                                _prusaSlicer_errorHandler({status: resp.status, body});
+                                _X-SandSlicer_errorHandler({status: resp.status, body});
                         }
                     } catch (e) {
-                        _prusaSlicer_log('Slicer Login failed: ' + e.toString());
+                        _X-SandSlicer_log('Slicer Login failed: ' + e.toString());
                         console.error('Slicer Login failed', e.toString());
                         // intentionally not taking care about max retry count, as this is not server error but likely being offline
                         retry = true;
                     }
 
                     if (retry) {
-                        await _prusaSlicer_delay(backoff + 1000 * Math.random());
+                        await _X-SandSlicer_delay(backoff + 1000 * Math.random());
                         if (backoff < maxBackoff) {
                             backoff *= 2;
                         }
@@ -224,9 +224,9 @@ std::string BrowserLogicConnectPage::get_login_script(bool refresh, const std::s
 
             if ()"
             + page_auth().page_js_condition()
-            + R"( && window._prusaSlicer) {
-                _prusaSlicer_log('Requesting login');
-                _prusaSlicer.postMessage({action: 'REQUEST_LOGIN'});
+            + R"( && window._X-SandSlicer) {
+                _X-SandSlicer_log('Requesting login');
+                _X-SandSlicer.postMessage({action: 'REQUEST_LOGIN'});
             }
         )";
     }

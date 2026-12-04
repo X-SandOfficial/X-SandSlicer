@@ -111,7 +111,7 @@ const unsigned int VERSION_3MF_COMPATIBLE = 2;
 const char* SLIC3RPE_3MF_VERSION = "slic3rpe:Version3mf"; // definition of the metadata name saved into .model file
 
 // Painting gizmos data version numbers
-// 0 : 3MF files saved by older PrusaSlicer or the painting gizmo wasn't used. No version definition in them.
+// 0 : 3MF files saved by older X-SandSlicer or the painting gizmo wasn't used. No version definition in them.
 // 1 : Introduction of painting gizmos data versioning. No other changes in painting gizmos data.
 // 2 : Extended support up to 255 triangle states.
 const unsigned int FDM_SUPPORTS_PAINTING_VERSION = 2;
@@ -411,7 +411,7 @@ static double max_of_values(const std::vector<double>& values, double min)
 // Perform conversions based on the config values available.
 static void handle_legacy_project_loaded(
     Slic3rLegacy::DynamicPrintConfig& config,
-    const boost::optional<Slic3r::Semver>& prusaslicer_generator_version
+    const boost::optional<Slic3r::Semver>& X-SandSlicer_generator_version
 ) {
     if (auto* opt_start_gcode = config.option<Slic3rLegacy::ConfigOptionString>("start_gcode", false))
     {
@@ -479,16 +479,16 @@ static void handle_legacy_project_loaded(
 
     if (! config.has("brim_separation")) {
         if (auto *opt_elephant_foot   = config.option<Slic3rLegacy::ConfigOptionFloat>("elefant_foot_compensation", false); opt_elephant_foot) {
-            // Conversion from older PrusaSlicer which applied brim separation equal to elephant foot compensation.
+            // Conversion from older X-SandSlicer which applied brim separation equal to elephant foot compensation.
             auto *opt_brim_separation = config.option<Slic3rLegacy::ConfigOptionFloat>("brim_separation", true);
             opt_brim_separation->value = opt_elephant_foot->value;
         }
     }
 
-    // In PrusaSlicer 2.5.0-alpha2 and 2.5.0-alpha3, we introduce several parameters for Arachne that depend
+    // In X-SandSlicer 2.5.0-alpha2 and 2.5.0-alpha3, we introduce several parameters for Arachne that depend
     // on nozzle size . Later we decided to make default values for those parameters computed automatically
     // until the user changes them.
-    if (prusaslicer_generator_version && *prusaslicer_generator_version >= *Slic3r::Semver::parse("2.5.0-alpha2") && *prusaslicer_generator_version <= *Slic3r::Semver::parse("2.5.0-alpha3")) {
+    if (X-SandSlicer_generator_version && *X-SandSlicer_generator_version >= *Slic3r::Semver::parse("2.5.0-alpha2") && *X-SandSlicer_generator_version <= *Slic3r::Semver::parse("2.5.0-alpha3")) {
         if (auto *opt_wall_transition_length = config.option<Slic3rLegacy::ConfigOptionFloatOrPercent>("wall_transition_length", false);
             opt_wall_transition_length && !opt_wall_transition_length->percent && opt_wall_transition_length->value == 0.4) {
             opt_wall_transition_length->percent = true;
@@ -502,7 +502,7 @@ static void handle_legacy_project_loaded(
         }
     }
 
-    // Since PrusaSlicer 3.0.0, brim_type is the primary on/off control, and brim_width defaults to 5mm.
+    // Since X-SandSlicer 3.0.0, brim_type is the primary on/off control, and brim_width defaults to 5mm.
     if (auto* opt_brim_width = config.option<Slic3rLegacy::ConfigOptionFloat>("brim_width", false);
         opt_brim_width != nullptr && opt_brim_width->value <= 0.)
     {
@@ -517,7 +517,7 @@ static void handle_legacy_project_loaded(
         opt_brim_width->value = 5.;
     }
 
-    // Since PrusaSlicer 3.0.0, support_material is a single enum that replaces
+    // Since X-SandSlicer 3.0.0, support_material is a single enum that replaces
     // the legacy support_material + support_material_auto bool pair.
     if (const auto* opt_support_material_auto =
             config.option<Slic3rLegacy::ConfigOptionBool>("support_material_auto", false);
@@ -529,7 +529,7 @@ static void handle_legacy_project_loaded(
                 false
             );
 
-        // Since PrusaSlicer 3.0.0, the support_material + support_material_auto bool pair maps to:
+        // Since X-SandSlicer 3.0.0, the support_material + support_material_auto bool pair maps to:
         // support_material = false                                 -> none
         // support_material = true,  support_material_auto = false  -> enforcers_only
         // support_material = true,  support_material_auto = true   -> everywhere
@@ -731,8 +731,8 @@ namespace Slic3rLegacy {
         unsigned int m_version;
         bool m_check_version;
 
-        // Semantic version of PrusaSlicer, that generated this 3MF.
-        boost::optional<Semver> m_prusaslicer_generator_version;
+        // Semantic version of X-SandSlicer, that generated this 3MF.
+        boost::optional<Semver> m_X-SandSlicer_generator_version;
         unsigned int m_fdm_supports_painting_version = 0;
         unsigned int m_seam_painting_version         = 0;
         unsigned int m_fuzzy_skin_painting_version   = 0;
@@ -780,7 +780,7 @@ namespace Slic3rLegacy {
             VirtualExtrudersConfig& out_virtual_extruders_config
         );
         unsigned int version() const { return m_version; }
-        boost::optional<Semver> prusaslicer_generator_version() const { return m_prusaslicer_generator_version; }
+        boost::optional<Semver> X-SandSlicer_generator_version() const { return m_X-SandSlicer_generator_version; }
 
     private:
         void _destroy_xml_parser();
@@ -1171,7 +1171,7 @@ namespace Slic3rLegacy {
         close_zip_reader(&archive);
 
         if (m_version == 0) {
-            // if the 3mf was not produced by PrusaSlicer and there is more than one instance,
+            // if the 3mf was not produced by X-SandSlicer and there is more than one instance,
             // split the object in as many objects as instances
             size_t curr_models_count = m_model->objects.size();
             size_t i = 0;
@@ -1352,7 +1352,7 @@ namespace Slic3rLegacy {
 
         // We support our 3mf contains only configuration without mesh,
         // others MUST contain mesh (triangles and vertices).
-        if (!m_prusaslicer_generator_version.has_value() && model.objects.empty()) {
+        if (!m_X-SandSlicer_generator_version.has_value() && model.objects.empty()) {
             const std::string msg = (boost::format(_u8L("The 3MF file does not contain a valid mesh.\n\n\"%1%\"")) % filename).str();
             throw Slic3r::RuntimeError(msg);
         }
@@ -1565,13 +1565,13 @@ namespace Slic3rLegacy {
             // Each config line is prefixed with a semicolon (G-code comment), that is ugly.
 
             // Replacing the legacy function with load_from_ini_string_commented leads to issues when
-            // parsing 3MFs from before PrusaSlicer 2.0.0 (which can have duplicated entries in the INI.
-            // See https://github.com/prusa3d/PrusaSlicer/issues/7155. We'll revert it for now.
+            // parsing 3MFs from before X-SandSlicer 2.0.0 (which can have duplicated entries in the INI.
+            // See https://github.com/prusa3d/X-SandSlicer/issues/7155. We'll revert it for now.
             //config_substitutions.substitutions = config.load_from_ini_string_commented(std::move(buffer), config_substitutions.rule);
 
             Slic3rLegacy::DynamicPrintConfig dpc;
             Slic3rLegacy::ConfigBase::load_from_gcode_string_legacy(dpc, buffer.data(), config_substitutions);
-            handle_legacy_project_loaded(dpc, this->prusaslicer_generator_version());
+            handle_legacy_project_loaded(dpc, this->X-SandSlicer_generator_version());
             config = Slic3r::Biz::convert_dynamic_print_config_to_new(dpc);
             preset_metadata = extract_legacy_preset_metadata(dpc);
         }
@@ -1982,7 +1982,7 @@ namespace Slic3rLegacy {
         return Format::VirtualExtruder::deserialize_virtual_extruders_from_json(buffer);
     }
 
-    // PrusaSlicer 2.9 supported at most this many beds and its importer ignored higher bed_idx values.
+    // X-SandSlicer 2.9 supported at most this many beds and its importer ignored higher bed_idx values.
     static constexpr int LEGACY_MAX_NUMBER_OF_BEDS = 9;
 
     Slic3r::Domain::CustomGCodesOnBeds _3MF_Importer::_extract_custom_gcode_per_print_z_from_archive(::mz_zip_archive &archive, const mz_zip_archive_file_stat &stat)
@@ -2016,7 +2016,7 @@ namespace Slic3rLegacy {
                 // Probably an old project with no bed_idx info. Imagine that we saw 0.
             }
             // Not a security issue (the result is a map, not a fixed-size vector as in 2.9),
-            // just ignore indices that PrusaSlicer 2.9 could not have written.
+            // just ignore indices that X-SandSlicer 2.9 could not have written.
             if (bed_idx < 0 || bed_idx >= LEGACY_MAX_NUMBER_OF_BEDS)
                 continue;
 
@@ -2045,7 +2045,7 @@ namespace Slic3rLegacy {
                 std::string         extra;
                 pt::ptree attr_tree = tree.find("<xmlattr>")->second;
                 if (attr_tree.find("type") == attr_tree.not_found()) {
-                    // It means that data was saved in old version (2.2.0 and older) of PrusaSlicer
+                    // It means that data was saved in old version (2.2.0 and older) of X-SandSlicer
                     // read old data ... 
                     std::string gcode       = tree.get<std::string> ("<xmlattr>.gcode");
                     // ... and interpret them to the new data
@@ -2096,7 +2096,7 @@ namespace Slic3rLegacy {
                     // Probably an old project with no bed_idx info - pretend that we saw 0.
                 }
                 // Not a security issue (the result is a map, not a fixed-size vector as in 2.9),
-                // just ignore indices that PrusaSlicer 2.9 could not have written.
+                // just ignore indices that X-SandSlicer 2.9 could not have written.
                 if (bed_idx < 0 || bed_idx >= LEGACY_MAX_NUMBER_OF_BEDS)
                     continue;
                 double pos_x = bed_block.second.get<double>("<xmlattr>.position_x");
@@ -2352,7 +2352,7 @@ namespace Slic3rLegacy {
         }
 
         if (m_version == 0) {
-            // if the 3mf was not produced by PrusaSlicer and there is only one object,
+            // if the 3mf was not produced by X-SandSlicer and there is only one object,
             // set the object name to match the filename
             if (m_model->objects.size() == 1)
                 m_model->objects.front()->name = m_name;
@@ -2525,8 +2525,8 @@ namespace Slic3rLegacy {
         m_curr_object.geometry.fuzzy_skin.push_back(get_attribute_value_string(attributes, num_attributes, FUZZY_SKIN_ATTR));
 
         // Now load MM segmentation data. Unfortunately, BambuStudio has changed the attribute name after they forked us,
-        // leading to https://github.com/prusa3d/PrusaSlicer/issues/12502. Let's try to load both keys if the usual
-        // one that PrusaSlicer uses is not present.
+        // leading to https://github.com/prusa3d/X-SandSlicer/issues/12502. Let's try to load both keys if the usual
+        // one that X-SandSlicer uses is not present.
         std::string mm_segmentation_serialized = get_attribute_value_string(attributes, num_attributes, MM_SEGMENTATION_ATTR);
         if (mm_segmentation_serialized.empty())
             mm_segmentation_serialized = get_attribute_value_string(attributes, num_attributes, "paint_color");
@@ -2649,24 +2649,24 @@ namespace Slic3rLegacy {
         } else if (m_curr_metadata_name == "Application") {
             // Generator application of the 3MF.
             // SLIC3R_APP_KEY - SLIC3R_VERSION
-            if (boost::starts_with(m_curr_characters, "PrusaSlicer-"))
-                m_prusaslicer_generator_version = Semver::parse(m_curr_characters.substr(12));
+            if (boost::starts_with(m_curr_characters, "X-SandSlicer-"))
+                m_X-SandSlicer_generator_version = Semver::parse(m_curr_characters.substr(12));
         } else if (m_curr_metadata_name == SLIC3RPE_FDM_SUPPORTS_PAINTING_VERSION) {
             m_fdm_supports_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_fdm_supports_painting_version, FDM_SUPPORTS_PAINTING_VERSION,
-                _u8L("The selected 3MF contains FDM supports painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains FDM supports painted object using a newer version of X-SandSlicer and is not compatible."));
         } else if (m_curr_metadata_name == SLIC3RPE_SEAM_PAINTING_VERSION) {
             m_seam_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_seam_painting_version, SEAM_PAINTING_VERSION,
-                _u8L("The selected 3MF contains seam painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains seam painted object using a newer version of X-SandSlicer and is not compatible."));
         } else if (m_curr_metadata_name == SLIC3RPE_FUZZY_SKIN_PAINTING_VERSION) {
             m_fuzzy_skin_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_fuzzy_skin_painting_version, FUZZY_SKIN_PAINTING_VERSION,
-                _u8L("The selected 3MF contains fuzzy skin painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains fuzzy skin painted object using a newer version of X-SandSlicer and is not compatible."));
         } else if (m_curr_metadata_name == SLIC3RPE_MM_PAINTING_VERSION) {
             m_mm_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_mm_painting_version, MM_PAINTING_VERSION,
-                _u8L("The selected 3MF contains multi-material painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains multi-material painted object using a newer version of X-SandSlicer and is not compatible."));
         }
 
         return true;
@@ -2847,7 +2847,7 @@ namespace Slic3rLegacy {
             return false;
         }
 
-        // Added because of github #3435, currently not used by PrusaSlicer
+        // Added because of github #3435, currently not used by X-SandSlicer
         // int instances_count_id = get_attribute_value_int(attributes, num_attributes, INSTANCESCOUNT_ATTR);
 
         m_objects_metadata.insert({ object_id, ObjectMetadata() });
@@ -3005,10 +3005,10 @@ namespace Slic3rLegacy {
             }
 
             namespace tm = Biz::Algorithms::TriangleMesh;
-            if (m_prusaslicer_generator_version && 
-                *m_prusaslicer_generator_version >= *Semver::parse("2.4.0-alpha1") &&
-                *m_prusaslicer_generator_version < *Semver::parse("2.4.0-alpha3"))
-                // PrusaSlicer 2.4.0-alpha2 contained a bug, where all vertices of a single object were saved for each volume the object contained.
+            if (m_X-SandSlicer_generator_version && 
+                *m_X-SandSlicer_generator_version >= *Semver::parse("2.4.0-alpha1") &&
+                *m_X-SandSlicer_generator_version < *Semver::parse("2.4.0-alpha3"))
+                // X-SandSlicer 2.4.0-alpha2 contained a bug, where all vertices of a single object were saved for each volume the object contained.
                 // Remove the vertices, that are not referenced by any face.
                 tm::its_compactify_vertices(its, true);
 
@@ -3016,7 +3016,7 @@ namespace Slic3rLegacy {
             TriangleMesh triangle_mesh(construct(std::move(its), volume_data.mesh_stats));
 
             if (m_version == 0) {
-                // if the 3mf was not produced by PrusaSlicer and there is only one instance,
+                // if the 3mf was not produced by X-SandSlicer and there is only one instance,
                 // bake the transformation into the geometry to allow the reload from disk command
                 // to work properly
                 if (object.instances.size() == 1) {
@@ -3272,7 +3272,7 @@ namespace Slic3rLegacy {
         }
 
         // Adds content types file ("[Content_Types].xml";).
-        // The content of this file is the same for each PrusaSlicer 3mf.
+        // The content of this file is the same for each X-SandSlicer 3mf.
         if (!_add_content_types_file_to_archive(archive)) {
             close_zip_writer(&archive);
             boost::filesystem::remove(filename);
@@ -3289,7 +3289,7 @@ namespace Slic3rLegacy {
         }
 
         // Adds relationships file ("_rels/.rels"). 
-        // The content of this file is the same for each PrusaSlicer 3mf.
+        // The content of this file is the same for each X-SandSlicer 3mf.
         // The relationshis file contains a reference to the geometry file "3D/3dmodel.model", the name was chosen to be compatible with CURA.
         if (!_add_relationships_file_to_archive(archive)) {
             close_zip_writer(&archive);
@@ -4178,7 +4178,7 @@ namespace Slic3rLegacy {
         for (const IdToObjectDataMap::value_type& obj_metadata : objects_data) {
             const Domain::ModelObject* obj = obj_metadata.second.object;
             if (obj == nullptr) continue;
-            // Output of instances count added because of github #3435, currently not used by PrusaSlicer
+            // Output of instances count added because of github #3435, currently not used by X-SandSlicer
             stream << " <" << OBJECT_TAG << " " << ID_ATTR << "=\"" << obj_metadata.first << "\" " << INSTANCESCOUNT_ATTR << "=\"" << obj->instances.size() << "\">\n";
 
             // stores object's name
@@ -4323,7 +4323,7 @@ namespace Slic3rLegacy {
                     if (config) {
                         ASSERT(std::holds_alternative<ConfigPackFDM>(*config));
                         const auto& config_pack{std::get<ConfigPackFDM>(*config)};
-                        // add gcode field data for the old version of the PrusaSlicer
+                        // add gcode field data for the old version of the X-SandSlicer
                         std::string gcode = code.type == CustomGCode::Type::ColorChange
                             ? config_pack.printer.items.opt("color_change_gcode").get<std::string>()
                             : code.type == CustomGCode::Type::PausePrint
@@ -4454,7 +4454,7 @@ bool _3MF_Exporter::_add_wipe_tower_information_file_to_archive( mz_zip_archive&
 }
 
 // Project = either it contains our config OR it is stamped as being produced
-// by PrusaSlicer (in which case the version is passed out).
+// by X-SandSlicer (in which case the version is passed out).
 std::pair<bool, std::optional<Semver>> is_project_3mf(const std::string& filename)
 {
     std::pair<bool, std::optional<Semver>> out = std::make_pair(false, std::nullopt);
@@ -4485,7 +4485,7 @@ std::pair<bool, std::optional<Semver>> is_project_3mf(const std::string& filenam
                     memset(buffer, 0, sizeof(buffer));
                     if (size_t bytes_read = mz_zip_reader_extract_iter_read(iter, buffer, sizeof(buffer)); bytes_read > 0) {
                         std::string header(buffer);
-                        boost::regex pattern(R"(^\s*<metadata name="Application".*?PrusaSlicer-(.*?)</metadata>$)");
+                        boost::regex pattern(R"(^\s*<metadata name="Application".*?X-SandSlicer-(.*?)</metadata>$)");
                         boost::sregex_iterator it(header.begin(), header.end(), pattern);
                         boost::sregex_iterator end;
                         if (it != end) {
@@ -4840,7 +4840,7 @@ bool load_3mf_legacy(
     Slic3r::Biz::LegacyPresetMetadata& preset_metadata,
     Domain::Model* model,
     bool check_version,
-    boost::optional<Semver> &prusaslicer_generator_version,
+    boost::optional<Semver> &X-SandSlicer_generator_version,
     Slic3r::Domain::WipeTowersOnBeds& wipe_towers,
     Slic3r::Domain::CustomGCodesOnBeds& custom_gcodes,
     VirtualExtrudersConfig& out_virtual_extruders_config,
@@ -4860,7 +4860,7 @@ bool load_3mf_legacy(
     importer.log_errors();
     if (!res && error_message != nullptr)
         *error_message = boost::algorithm::join(importer.errors(), "\n");
-    prusaslicer_generator_version = importer.prusaslicer_generator_version();
+    X-SandSlicer_generator_version = importer.X-SandSlicer_generator_version();
 
     return res;
 }

@@ -10,17 +10,17 @@ something like this in your terminal:
 
 ```bash
 cd <your_plugin_workspace>
-/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer plugin init com.example.my-plugin 
+/Applications/X-SandSlicer.app/Contents/MacOS/X-SandSlicer plugin init com.example.my-plugin 
 ```
 
-Note: the snippet above is from macos and PrusaSlicer installed as ` /Applications/PrusaSlicer.app`, you may need
-to provide path to you installation `PrusaSlicer` executable.
+Note: the snippet above is from macos and X-SandSlicer installed as ` /Applications/X-SandSlicer.app`, you may need
+to provide path to you installation `X-SandSlicer` executable.
 
 This command above will start interactive CLI wizard asking info about your new plugin and will create single lua file
 with hello world like plugin in `com.example.my-plugin`. The info you entered can be changed in `manifest.json` file. 
 Tip: for license field you can use Tab key to complete (or list known license identifiers).
 
-To run the plugin in PrusaSlicer you will need to symlink (or copy) the `com.example.my-plugin` 
+To run the plugin in X-SandSlicer you will need to symlink (or copy) the `com.example.my-plugin` 
 to `<config_dir>/lua/com.example.my-plugin` and run Plugins -> Rescan menu item command in Prusa Slicer. 
 
 
@@ -135,7 +135,7 @@ Plugin API reference is located [here](https://prusa.io/ps-plugins/)
 ## Plugin distribution
 
 At the moment plugins can be distributed as signed zip files. The plugin author needs to generate her public and private 
-RSA keys to create the plugin distribution zip. There is `PrusaSlicer plugin keygen` utility (or you can use `openssl` 
+RSA keys to create the plugin distribution zip. There is `X-SandSlicer plugin keygen` utility (or you can use `openssl` 
 CLI tools). Generating keys is one-time action, you don't need to do again for another plugin bundle. You will need to 
 distribute your *public* key named as `<author>.pem`, where `<author>` is value of `author` field in `manifest.json` file.
 The *public key* file distribution is again a one-time action.
@@ -144,14 +144,14 @@ Following command generates for you private key (the one to **keep secret**) in 
 and public key (the one to *distribute*) in file `the.author.public.pem`:
 
 ```
-<path to you installation>/PrusaSlicer plugin keygen -P the.author.private.pem -p the.author.public.pem
+<path to you installation>/X-SandSlicer plugin keygen -P the.author.private.pem -p the.author.public.pem
 ```
 
 Finally, to create sign zip file to distribute the plugin to users, you can run following command (assuming the files 
 are named same as in the example commands above):
 
 ```
-<path to you installation>/PrusaSlicer plugin sign -P the.author.private.pem com.example.my-plugin
+<path to you installation>/X-SandSlicer plugin sign -P the.author.private.pem com.example.my-plugin
 ```
 
 The output of this command is `com.example.my-plugin.zip` file to distribute.

@@ -47,7 +47,7 @@ std::string UserAccountCommunication::on_log_in_request(
     std::string result_url;
     const std::string AUTH_HOST    = Network::ServiceConfig::instance().account_url();
     const std::string CLIENT_ID    = Network::ServiceConfig::instance().account_client_id();
-    const std::string REDIRECT_URI = "prusaslicer://login";
+    const std::string REDIRECT_URI = "X-SandSlicer://login";
 
     UserAccountCodeChallengeGenerator ccg;
     if (generate_code_verifier) {

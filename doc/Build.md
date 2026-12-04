@@ -1,5 +1,5 @@
 # Building from source
-These are the build steps for Windows, MacOS and Linux. Depending on your hardware the dependencies compilation may take a significant amount of time (hours). PrusaSlicer compilation is also not instant. 
+These are the build steps for Windows, MacOS and Linux. Depending on your hardware the dependencies compilation may take a significant amount of time (hours). X-SandSlicer compilation is also not instant. 
 
 ## 0. Prerequisites
 
@@ -34,7 +34,7 @@ After the dependencies build finishes, run `cmake --build deps/build` again. It 
 make: Nothing to be done for 'all'.
 ```
 
-## 2. Build PrusaSlicer
+## 2. Build X-SandSlicer
 From the repository root:
 
 - **Unix shells or PowerShell:** use `$PWD` for the current directory
@@ -57,8 +57,8 @@ ctest --test-dir build
 
 ## Advanced build options
 The standard `CMAKE_BUILD_TYPE` option is supported. Furthermore there are
-several more build options provided by PrusaSlicer. These options have the
-`SLIC3R_` prefix and can be passed to cmake during in the `Build PrusaSlicer`
+several more build options provided by X-SandSlicer. These options have the
+`SLIC3R_` prefix and can be passed to cmake during in the `Build X-SandSlicer`
 step. E.g.:
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DSLIC3R_ASAN=ON -DCMAKE_PREFIX_PATH="$PWD/../deps/build/destdir/usr/local"

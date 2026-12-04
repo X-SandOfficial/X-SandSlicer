@@ -141,7 +141,7 @@
 //---- Tip: You can add extra functions within the ImGui:: namespace from anywhere (e.g. your own sources/header files)
 
 //
-// PrusaSlicer extension
+// X-SandSlicer extension
 //
 // {
 #define IMGUI_DEFINE_MATH_OPERATORS

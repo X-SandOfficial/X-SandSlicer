@@ -1,10 +1,8 @@
 ### Maintainers
-
-- Alessandro Ranellucci (@alranel) - 2011-2016 (Slic3r)
-- Prusa Research - since 2016 (Slic3rPE, PrusaSlicer)
+- X-Sand - since 2026 (X-SandSlicer)
 
 
-### Prusa Research contributors
+### X-Sand contributors
 
 - Jan Bařtipán (@barzto)
 - Roman Beránek (@zavorka)
@@ -36,12 +34,12 @@ Several important features were either ported from Cura, or used as an inspirati
 - Adaptive cubic infill
 - Avoid crossing perimeters
 
-Regarding Organic supports, PrusaSlicer ported Cura's tree supports greatly modified in a PR by Thomas Rahm (@thomasrahm).
+Regarding Organic supports, X-SandSlicer ported Cura's tree supports greatly modified in a PR by Thomas Rahm (@thomasrahm).
 
 Many thanks to @ultimaker for keeping their Cura slicer open-source.
 
 
-### Other software that PrusaSlicer pulled from in the past
+### Other software that X-SandSlicer pulled from in the past
 
 - SuperSlicer, Remi Durand (@supermerill)
 - OrcaSlicer, SoftFever (@SoftFever)

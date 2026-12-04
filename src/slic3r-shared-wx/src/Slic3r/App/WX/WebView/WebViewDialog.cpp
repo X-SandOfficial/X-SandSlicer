@@ -676,9 +676,9 @@ bool WebViewDialog::handle_logic_command_LoadResourcesPage(const std::string& da
     return true;
 }
 
-bool WebViewDialog::handle_logic_command_RegisterPrusaSlicerURL(const std::string& data)
+bool WebViewDialog::handle_logic_command_RegisterX-SandSlicerURL(const std::string& data)
 {
-    register_prusaslicer_url();
+    register_X-SandSlicer_url();
     return true;
 }
 

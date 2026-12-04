@@ -1909,7 +1909,7 @@ void MenuCommandRegistrar::register_main_menu_help_commands()
                 {
                     open_browser(
                         OpenBrowserParams{
-                            .url = "https://github.com/prusa3d/PrusaSlicer/releases"
+                            .url = "https://github.com/prusa3d/X-SandSlicer/releases"
                         }
                     );
                 },

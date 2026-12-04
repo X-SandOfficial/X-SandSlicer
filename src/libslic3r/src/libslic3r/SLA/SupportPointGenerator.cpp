@@ -1058,7 +1058,7 @@ SupportPointGeneratorData Slic3r::sla::prepare_generator_data(
             // IMPROVE: overhangs could be calculated with Z coordninate
             // soo one will know source shape of point and do not have to search this
             // information Get inspiration at
-            // https://github.com/Prusa-Development/PrusaSlicerPrivate/blob/e00c46f070ec3d6fc325640b0dd10511f8acf5f7/src/libslic3r/PerimeterGenerator.cpp#L399
+            // https://github.com/Prusa-Development/X-SandSlicerPrivate/blob/e00c46f070ec3d6fc325640b0dd10511f8acf5f7/src/libslic3r/PerimeterGenerator.cpp#L399
             it_part->samples = sample_overhangs(*it_part, sample_distance_in_um2);
         }
     }, 8 /* gransize */);

@@ -982,8 +982,8 @@ msgid "Allow downloads from Printables.com"
 msgstr "Autoriser les téléchargements depuis Printables.com"
 
 #: src/slic3r/GUI/Preferences.cpp:376 src/slic3r/GUI/Preferences.cpp:380
-msgid "Allow just a single PrusaSlicer instance"
-msgstr "N'autoriser qu'une seule instance de PrusaSlicer"
+msgid "Allow just a single X-SandSlicer instance"
+msgstr "N'autoriser qu'une seule instance de X-SandSlicer"
 
 #: src/slic3r/GUI/ExtruderSequenceDialog.cpp:177
 msgid "Allow next color repetition"
@@ -1058,12 +1058,12 @@ msgstr "Alt + molette de la souris"
 #: src/slic3r/GUI/Preferences.cpp:398
 msgid ""
 "Always ask for unsaved changes in presets, when: \n"
-"- Closing PrusaSlicer while some presets are modified,\n"
+"- Closing X-SandSlicer while some presets are modified,\n"
 "- Loading a new project while some presets are modified"
 msgstr ""
 "Toujours demander pour les modifications non enregistrées dans les "
 "préréglages, lors :\n"
-"- De la fermeture de PrusaSlicer alors que certains préréglages sont "
+"- De la fermeture de X-SandSlicer alors que certains préréglages sont "
 "modifiés,\n"
 "- Du chargement d'un nouveau projet alors que certains préréglages sont "
 "modifiés"
@@ -1086,12 +1086,12 @@ msgstr ""
 #: src/slic3r/GUI/Preferences.cpp:389
 msgid ""
 "Always ask for unsaved changes in project, when: \n"
-"- Closing PrusaSlicer,\n"
+"- Closing X-SandSlicer,\n"
 "- Loading or creating a new project"
 msgstr ""
 "Toujours demander pour les modifications non enregistrées dans le projet, "
 "lors de :\n"
-"- La fermeture de PrusaSlicer,\n"
+"- La fermeture de X-SandSlicer,\n"
 "- Le chargement ou la création d'un nouveau projet"
 
 #: src/slic3r/GUI/Gizmos/GLGizmoSimplify.cpp:311
@@ -1475,10 +1475,10 @@ msgstr ""
 
 #: src/slic3r/GUI/OpenGLManager.cpp:393
 msgid ""
-"As a workaround, you may run PrusaSlicer with a software rendered 3D "
+"As a workaround, you may run X-SandSlicer with a software rendered 3D "
 "graphics by running prusa-slicer.exe with the --sw-renderer parameter."
 msgstr ""
-"Pour contourner le problème, vous pouvez exécuter PrusaSlicer avec un rendu "
+"Pour contourner le problème, vous pouvez exécuter X-SandSlicer avec un rendu "
 "graphique 3D logiciel en exécutant prusa-slicer.exe avec le paramètre --sw-"
 "renderer."
 
@@ -1531,21 +1531,21 @@ msgid "Assembling model from parts"
 msgstr "Assemblage d'un modèle à partir de pièces"
 
 #: src/slic3r/GUI/ConfigWizard.cpp:1835 src/slic3r/GUI/Preferences.cpp:331
-msgid "Associate .3mf files to PrusaSlicer"
-msgstr "Associer les fichiers .3mf à PrusaSlicer"
+msgid "Associate .3mf files to X-SandSlicer"
+msgstr "Associer les fichiers .3mf à X-SandSlicer"
 
 #: src/slic3r/GUI/Preferences.cpp:420
-msgid "Associate .bgcode files to PrusaSlicer G-code Viewer"
-msgstr "Associer les fichiers .bgcode à PrusaSlicer G-code Viewer"
+msgid "Associate .bgcode files to X-SandSlicer G-code Viewer"
+msgstr "Associer les fichiers .bgcode à X-SandSlicer G-code Viewer"
 
 #: src/slic3r/GUI/Preferences.cpp:416
-msgid "Associate .gcode files to PrusaSlicer G-code Viewer"
+msgid "Associate .gcode files to X-SandSlicer G-code Viewer"
 msgstr ""
-"Associer les fichiers .gcode à à la prévisualisation de G-code de PrusaSlicer"
+"Associer les fichiers .gcode à à la prévisualisation de G-code de X-SandSlicer"
 
 #: src/slic3r/GUI/ConfigWizard.cpp:1836 src/slic3r/GUI/Preferences.cpp:336
-msgid "Associate .stl files to PrusaSlicer"
-msgstr "Associer les fichiers .stl à PrusaSlicer"
+msgid "Associate .stl files to X-SandSlicer"
+msgstr "Associer les fichiers .stl à X-SandSlicer"
 
 #: src/slic3r/GUI/GLCanvas3D.cpp:6640
 msgid "A toolpath outside the print area was detected."
@@ -1824,8 +1824,8 @@ msgid "Between objects G-code (for sequential printing)"
 msgstr "Entre le G-code des objets (pour une impression séquentielle)"
 
 #: src/slic3r/GUI/SysInfoDialog.cpp:166
-msgid "Blacklisted libraries loaded into PrusaSlicer process:"
-msgstr "Bibliothèques sur liste noire chargées dans le processus PrusaSlicer :"
+msgid "Blacklisted libraries loaded into X-SandSlicer process:"
+msgstr "Bibliothèques sur liste noire chargées dans le processus X-SandSlicer :"
 
 #: src/slic3r/GUI/Gizmos/GLGizmoSeam.cpp:42
 #: src/slic3r/GUI/Gizmos/GLGizmoSeam.cpp:256
@@ -2069,11 +2069,11 @@ msgstr "Proportion du renflement liée au rayon"
 
 #: src/slic3r/GUI/GUI_App.cpp:2009
 msgid ""
-"But since this version of PrusaSlicer we don't show this information in "
+"But since this version of X-SandSlicer we don't show this information in "
 "Printer Settings anymore.\n"
 "Settings will be available in physical printers settings."
 msgstr ""
-"Mais depuis cette version de PrusaSlicer, nous ne montrons plus ces "
+"Mais depuis cette version de X-SandSlicer, nous ne montrons plus ces "
 "informations dans les Réglages de l'imprimante.\n"
 "Les réglages seront disponibles dans les réglages des imprimantes physiques."
 
@@ -2713,12 +2713,12 @@ msgid "Closing distance"
 msgstr "Intervalle d'espacement"
 
 #: src/slic3r/GUI/MainFrame.cpp:251
-msgid "Closing PrusaSlicer. Current project is modified."
-msgstr "Fermeture de PrusaSlicer. Le projet en cours est modifié."
+msgid "Closing X-SandSlicer. Current project is modified."
+msgstr "Fermeture de X-SandSlicer. Le projet en cours est modifié."
 
 #: src/slic3r/GUI/MainFrame.cpp:258
-msgid "Closing PrusaSlicer while some presets are modified."
-msgstr "Fermeture de PrusaSlicer lorsque certains préréglages sont modifiés."
+msgid "Closing X-SandSlicer while some presets are modified."
+msgstr "Fermeture de X-SandSlicer lorsque certains préréglages sont modifiés."
 
 #: src/libslic3r/PrintConfig.cpp:3071
 msgid "Closing radius"
@@ -3027,7 +3027,7 @@ msgstr ""
 msgid ""
 "Connect an infill line to an internal perimeter with a short segment of an "
 "additional perimeter. If expressed as percentage (example: 15%) it is "
-"calculated over infill extrusion width. PrusaSlicer tries to connect two "
+"calculated over infill extrusion width. X-SandSlicer tries to connect two "
 "close infill lines to a short perimeter segment. If no such perimeter "
 "segment shorter than infill_anchor_max is found, the infill line is "
 "connected to a perimeter segment at just one side and the length of the "
@@ -3037,7 +3037,7 @@ msgid ""
 msgstr ""
 "Connecte une ligne de remplissage à un périmètre interne avec un segment "
 "court de périmètre additionnel. Si exprimé en pourcentage (exemple : 15%), "
-"est calculé sur la largeur d'extrusion de remplissage. PrusaSlicer essaie de "
+"est calculé sur la largeur d'extrusion de remplissage. X-SandSlicer essaie de "
 "connecter deux lignes de remplissage proches à un court segment de "
 "périmètre. Si aucun segment de périmètre plus court que infill_anchor_max ne "
 "peut être trouvé, la ligne de remplissage est connectée à un segment de "
@@ -3050,7 +3050,7 @@ msgstr ""
 msgid ""
 "Connect an infill line to an internal perimeter with a short segment of an "
 "additional perimeter. If expressed as percentage (example: 15%) it is "
-"calculated over infill extrusion width. PrusaSlicer tries to connect two "
+"calculated over infill extrusion width. X-SandSlicer tries to connect two "
 "close infill lines to a short perimeter segment. If no such perimeter "
 "segment shorter than this parameter is found, the infill line is connected "
 "to a perimeter segment at just one side and the length of the perimeter "
@@ -3059,7 +3059,7 @@ msgid ""
 msgstr ""
 "Connecte une ligne de remplissage à un périmètre interne avec un segment "
 "court de périmètre additionnel. Si exprimé en pourcentage (exemple : 15%), "
-"est calculé sur la largeur d'extrusion de remplissage. PrusaSlicer essaie de "
+"est calculé sur la largeur d'extrusion de remplissage. X-SandSlicer essaie de "
 "connecter deux lignes de remplissage proches à un court segment de "
 "périmètre. Si aucun segment de périmètre plus court que ce paramètre ne peut "
 "être trouvé, la ligne de remplissage est connectée à un segment de périmètre "
@@ -3419,11 +3419,11 @@ msgstr "Impossible de se connecter à Repetier"
 
 #: src/slic3r/Utils/Http.cpp:79
 msgid ""
-"Could not detect system SSL certificate store. PrusaSlicer will be unable to "
+"Could not detect system SSL certificate store. X-SandSlicer will be unable to "
 "establish secure network connections."
 msgstr ""
 "Impossible de détecter le stockage de certificats SSL du système. "
-"PrusaSlicer ne pourra pas établir de connexions réseau sécurisées."
+"X-SandSlicer ne pourra pas établir de connexions réseau sécurisées."
 
 #: src/slic3r/GUI/PhysicalPrinterDialog.cpp:413
 msgid "Could not get a valid Printer Host reference"
@@ -3534,10 +3534,10 @@ msgstr "Cubique"
 
 #: src/slic3r/Utils/Http.cpp:97
 msgid ""
-"CURL init has failed. PrusaSlicer will be unable to establish network "
+"CURL init has failed. X-SandSlicer will be unable to establish network "
 "connections. See logs for additional details."
 msgstr ""
-"L'initialisation de CURL a échoué. PrusaSlicer ne pourra pas établir de "
+"L'initialisation de CURL a échoué. X-SandSlicer ne pourra pas établir de "
 "connexions réseau. Voir les journaux pour plus de détails."
 
 #. TRN Means "current color"
@@ -4245,8 +4245,8 @@ msgstr ""
 "outrepassé à l'aide des réglages spécifiques au projet."
 
 #: src/slic3r/GUI/GUI_App.cpp:306
-msgid "Developed by Prusa Research."
-msgstr "Développé par Prusa Research.Développé par Prusa Research."
+msgid "Developed by X-Sand."
+msgstr "Développé par X-Sand.Développé par X-Sand."
 
 #: src/slic3r/GUI/Mouse3DController.cpp:469
 msgid "Device:"
@@ -6797,11 +6797,11 @@ msgstr "Plein écran"
 #: resources/data/hints.ini: [hint:Fullscreen mode]
 msgid ""
 "Fullscreen mode\n"
-"Did you know that you can switch PrusaSlicer to fullscreen mode? Use the "
+"Did you know that you can switch X-SandSlicer to fullscreen mode? Use the "
 "<b>F11</b> hotkey."
 msgstr ""
 "Mode plein écran\n"
-"Saviez-vous que vous pouvez basculer PrusaSlicer en mode plein écran ? "
+"Saviez-vous que vous pouvez basculer X-SandSlicer en mode plein écran ? "
 "Utilisez le raccourci clavier <b>F11</b>."
 
 #: src/libslic3r/PrintConfig.cpp:1572 src/libslic3r/PrintConfig.cpp:1573
@@ -7642,35 +7642,35 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:2542
 msgid ""
-"If enabled, PrusaSlicer detects obstacles along the travel path and makes "
+"If enabled, X-SandSlicer detects obstacles along the travel path and makes "
 "the slope steeper in case an obstacle might be hit during the initial phase "
 "of the travel."
 msgstr ""
-"Si activé, PrusaSlicer détecte les obstacles le long du trajet et rend la "
+"Si activé, X-SandSlicer détecte les obstacles le long du trajet et rend la "
 "pente plus raide au cas où un obstacle pourrait être heurté pendant la phase "
 "initiale du déplacement."
 
 #: src/slic3r/GUI/Preferences.cpp:640
-msgid "If enabled, PrusaSlicer will be allowed to download from Printables.com"
+msgid "If enabled, X-SandSlicer will be allowed to download from Printables.com"
 msgstr ""
-"Si est activé, PrusaSlicer sera autorisé à télécharger depuis Printables.com"
+"Si est activé, X-SandSlicer sera autorisé à télécharger depuis Printables.com"
 
 #: src/slic3r/GUI/Preferences.cpp:444
-msgid "If enabled, PrusaSlicer will be open at the position it was closed"
-msgstr "Si activé, PrusaSlicer sera ouvert à la position où il a été fermé"
+msgid "If enabled, X-SandSlicer will be open at the position it was closed"
+msgstr "Si activé, X-SandSlicer sera ouvert à la position où il a été fermé"
 
 #: src/slic3r/GUI/Preferences.cpp:628
-msgid "If enabled, PrusaSlicer will not open a hyperlinks in your browser."
+msgid "If enabled, X-SandSlicer will not open a hyperlinks in your browser."
 msgstr ""
-"Si activé, PrusaSlicer n'ouvrira pas de liens hypertexte dans votre "
+"Si activé, X-SandSlicer n'ouvrira pas de liens hypertexte dans votre "
 "navigateur."
 
 #: src/slic3r/GUI/Preferences.cpp:635
 msgid ""
-"If enabled, PrusaSlicer will show up \"Log in\" button in application top "
+"If enabled, X-SandSlicer will show up \"Log in\" button in application top "
 "bar."
 msgstr ""
-"Si activé, PrusaSlicer affichera le bouton \"Connexion\" dans la barre "
+"Si activé, X-SandSlicer affichera le bouton \"Connexion\" dans la barre "
 "supérieure de l'application."
 
 #: src/slic3r/GUI/ExtruderSequenceDialog.cpp:171
@@ -7722,31 +7722,31 @@ msgstr ""
 "disponible, elle est proposée au démarrage de l'application."
 
 #: src/slic3r/GUI/Preferences.cpp:332
-msgid "If enabled, sets PrusaSlicer as default application to open .3mf files."
+msgid "If enabled, sets X-SandSlicer as default application to open .3mf files."
 msgstr ""
-"Si activé, définit PrusaSlicer comme application par défaut pour ouvrir les "
+"Si activé, définit X-SandSlicer comme application par défaut pour ouvrir les "
 "fichiers .3mf."
 
 #: src/slic3r/GUI/Preferences.cpp:337
-msgid "If enabled, sets PrusaSlicer as default application to open .stl files."
+msgid "If enabled, sets X-SandSlicer as default application to open .stl files."
 msgstr ""
-"Si activé, définit PrusaSlicer comme l'application par défaut pour ouvrir "
+"Si activé, définit X-SandSlicer comme l'application par défaut pour ouvrir "
 "les fichiers .stl."
 
 #: src/slic3r/GUI/Preferences.cpp:421
 msgid ""
-"If enabled, sets PrusaSlicer G-code Viewer as default application to open ."
+"If enabled, sets X-SandSlicer G-code Viewer as default application to open ."
 "bgcode files."
 msgstr ""
-"Si activé, définit PrusaSlicer G-code Viewer comme application par défaut "
+"Si activé, définit X-SandSlicer G-code Viewer comme application par défaut "
 "pour ouvrir les fichiers .bgcode."
 
 #: src/slic3r/GUI/Preferences.cpp:417
 msgid ""
-"If enabled, sets PrusaSlicer G-code Viewer as default application to open ."
+"If enabled, sets X-SandSlicer G-code Viewer as default application to open ."
 "gcode files."
 msgstr ""
-"Si activé, définit la Visualisation de G-code de PrusaSlicer comme "
+"Si activé, définit la Visualisation de G-code de X-SandSlicer comme "
 "application par défaut pour ouvrir les fichiers .gcode."
 
 #: src/slic3r/GUI/Preferences.cpp:553
@@ -7794,11 +7794,11 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:5645
 msgid ""
 "If enabled, the command line arguments are sent to an existing instance of "
-"GUI PrusaSlicer, or an existing PrusaSlicer window is activated. Overrides "
+"GUI X-SandSlicer, or an existing X-SandSlicer window is activated. Overrides "
 "the \"single_instance\" configuration value from application preferences."
 msgstr ""
 "Si activé, les arguments de ligne de commande sont envoyés à une instance "
-"existante de la GUI de PrusaSlicer, ou une fenêtre existante de PrusaSlicer "
+"existante de la GUI de X-SandSlicer, ou une fenêtre existante de X-SandSlicer "
 "est activée. Remplace la valeur de configuration \"single_instance\" des "
 "préférences de l'application."
 
@@ -7874,7 +7874,7 @@ msgstr ""
 "Si activé, vous pouvez changer la taille des icônes de la barre d'outils "
 "manuellement."
 
-#. TRN ConfigWizard : Downloader : %1% = "printables.com", %2% = "PrusaSlicer"
+#. TRN ConfigWizard : Downloader : %1% = "printables.com", %2% = "X-SandSlicer"
 #: src/slic3r/GUI/ConfigWizard.cpp:1680
 #, boost-format
 msgid ""
@@ -8024,12 +8024,12 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:381
 msgid ""
-"If this is enabled, when starting PrusaSlicer and another instance of the "
-"same PrusaSlicer is already running, that instance will be reactivated "
+"If this is enabled, when starting X-SandSlicer and another instance of the "
+"same X-SandSlicer is already running, that instance will be reactivated "
 "instead."
 msgstr ""
-"Si cela est activé, lors du démarrage de PrusaSlicer et si une autre "
-"instance du même PrusaSlicer est déjà en cours d'exécution, cette instance "
+"Si cela est activé, lors du démarrage de X-SandSlicer et si une autre "
+"instance du même X-SandSlicer est déjà en cours d'exécution, cette instance "
 "sera réactivée à la place."
 
 #: src/slic3r/GUI/SendSystemInfoDialog.cpp:595
@@ -9403,10 +9403,10 @@ msgstr "Connexion (facultatif)"
 #: src/slic3r/GUI/ConfigWizardWebViewPage.cpp:63
 msgid ""
 "Log in to control your printers remotely through the built-in Connect in "
-"PrusaSlicer."
+"X-SandSlicer."
 msgstr ""
 "Connectez-vous pour contrôler vos imprimantes à distance via la connexion "
-"intégrée à PrusaSlicer."
+"intégrée à X-SandSlicer."
 
 #. TRN Config wizard page headline.
 #: src/slic3r/GUI/ConfigWizardWebViewPage.cpp:18
@@ -9859,8 +9859,8 @@ msgid "Max print speed"
 msgstr "Vitesse d'impression maximale"
 
 #: src/slic3r/GUI/ConfigSnapshotDialog.cpp:82
-msgid "max PrusaSlicer version"
-msgstr "version maximum de PrusaSlicer"
+msgid "max X-SandSlicer version"
+msgstr "version maximum de X-SandSlicer"
 
 #: src/libslic3r/PrintConfig.cpp:2150
 msgid "Max volumetric slope negative"
@@ -10137,8 +10137,8 @@ msgid "Min print speed"
 msgstr "Vitesse d'impression minimale"
 
 #: src/slic3r/GUI/ConfigSnapshotDialog.cpp:80
-msgid "min PrusaSlicer version"
-msgstr "version minimum de PrusaSlicer"
+msgid "min X-SandSlicer version"
+msgstr "version minimum de X-SandSlicer"
 
 #: src/libslic3r/PrintConfig.cpp:5959
 msgid "Minute"
@@ -10440,11 +10440,11 @@ msgstr "Plus d'informations sur"
 
 #: src/slic3r/GUI/GUI.cpp:203
 msgid ""
-"Most likely the configuration was produced by a newer version of PrusaSlicer "
-"or by some PrusaSlicer fork."
+"Most likely the configuration was produced by a newer version of X-SandSlicer "
+"or by some X-SandSlicer fork."
 msgstr ""
 "La configuration a été très probablement générée par une version plus "
-"récente de PrusaSlicer ou par un fork de PrusaSlicer."
+"récente de X-SandSlicer ou par un fork de X-SandSlicer."
 
 #: src/slic3r/GUI/Gizmos/GLGizmoSlaSupports.cpp:1281
 msgid "Mouse wheel"
@@ -10693,13 +10693,13 @@ msgid ""
 "Negative volume\n"
 "Did you know that you can subtract one mesh from another using the Negative "
 "volume modifier? That way you can, for example, create easily resizable "
-"holes directly in PrusaSlicer. Read more in the documentation. (Requires "
+"holes directly in X-SandSlicer. Read more in the documentation. (Requires "
 "Advanced or Expert mode.)"
 msgstr ""
 "Volume négatif\n"
 "Saviez-vous que vous pouvez soustraire un maillage d'un autre en utilisant "
 "le modificateur Volume négatif ? De cette façon, vous pouvez, par exemple, "
-"créer des trous facilement redimensionnables directement dans PrusaSlicer. "
+"créer des trous facilement redimensionnables directement dans X-SandSlicer. "
 "Lire la suite dans la documentation. (Nécessite le mode Avancé ou Expert.)"
 
 #: src/slic3r/GUI/BonjourDialog.cpp:62
@@ -10906,7 +10906,7 @@ msgid ""
 "right of the Printer profiles combo box, by selecting the \"Add physical "
 "printer\" item in the Printer combo box. The Physical Printer profile editor "
 "opens also when clicking on the \"cog\" icon in the Printer settings tab. "
-"The Physical Printer profiles are being stored into PrusaSlicer/"
+"The Physical Printer profiles are being stored into X-SandSlicer/"
 "physical_printer directory."
 msgstr ""
 "Remarque : Tous les paramètres de ce groupe sont déplacés vers les "
@@ -10918,7 +10918,7 @@ msgstr ""
 "de liste déroulante Imprimante. L'éditeur de profil d'imprimante physique "
 "s'ouvre également en cliquant sur l'icône \"rouage\" dans l'onglet Réglages "
 "de l'imprimante. Les profils d'imprimante physique sont stockés dans le "
-"répertoire PrusaSlicer/physical_printer."
+"répertoire X-SandSlicer/physical_printer."
 
 #: src/slic3r/Utils/AstroBox.cpp:99
 msgid "Note: AstroBox version at least 1.1.0 is required."
@@ -11528,8 +11528,8 @@ msgstr "Ouvrir un fichier G-code"
 
 #: src/slic3r/GUI/MainFrame.cpp:93 src/slic3r/GUI/MainFrame.cpp:107
 #: src/slic3r/GUI/MainFrame.cpp:1590
-msgid "Open a new PrusaSlicer instance"
-msgstr "Ouvrir une nouvelle instance de PrusaSlicer"
+msgid "Open a new X-SandSlicer instance"
+msgstr "Ouvrir une nouvelle instance de X-SandSlicer"
 
 #: src/slic3r/GUI/MainFrame.cpp:1333
 msgid "Open a project file"
@@ -11648,12 +11648,12 @@ msgid "Open project AMF/3MF with config, clear plater"
 msgstr "Ouvrir un projet AMF/3MF avec configuration, libérer le plateau"
 
 #: src/slic3r/GUI/MainFrame.cpp:1724
-msgid "Open &PrusaSlicer"
-msgstr "Ouvrir &PrusaSlicer"
+msgid "Open &X-SandSlicer"
+msgstr "Ouvrir &X-SandSlicer"
 
 #: src/slic3r/GUI/MainFrame.cpp:107 src/slic3r/GUI/MainFrame.cpp:1724
-msgid "Open PrusaSlicer"
-msgstr "Ouvrir PrusaSlicer"
+msgid "Open X-SandSlicer"
+msgstr "Ouvrir X-SandSlicer"
 
 #: src/slic3r/GUI/MainFrame.cpp:1285
 msgid ""
@@ -12273,10 +12273,10 @@ msgstr ""
 #: src/slic3r/GUI/DesktopIntegrationDialog.cpp:429
 msgid ""
 "Performing desktop integration failed - could not create Gcodeviewer desktop "
-"file. PrusaSlicer desktop file was probably created successfully."
+"file. X-SandSlicer desktop file was probably created successfully."
 msgstr ""
 "L'intégration au bureau a échoué - impossible de créer le fichier de bureau "
-"Gcodeviewer. Le fichier PrusaSlicer sur le bureau a probablement été créé "
+"Gcodeviewer. Le fichier X-SandSlicer sur le bureau a probablement été créé "
 "avec succès."
 
 #: src/slic3r/GUI/DesktopIntegrationDialog.cpp:249
@@ -12522,10 +12522,10 @@ msgstr ""
 
 #: src/slic3r/GUI/BackgroundSlicingProcess.cpp:92
 msgid ""
-"Please save your project and restart PrusaSlicer. We would be glad if you "
+"Please save your project and restart X-SandSlicer. We would be glad if you "
 "reported the issue."
 msgstr ""
-"Veuillez enregistrer votre projet et redémarrer PrusaSlicer. Nous serions "
+"Veuillez enregistrer votre projet et redémarrer X-SandSlicer. Nous serions "
 "heureux si vous signaliez le problème."
 
 #: src/slic3r/GUI/UpdatesUIManager.cpp:35
@@ -12580,11 +12580,11 @@ msgstr "Position des points de départ des périmètres."
 msgid ""
 "Position of the extruder at the beginning of the custom G-code block. If the "
 "custom G-code travels somewhere else, it should write to this variable so "
-"PrusaSlicer knows where it travels from when it gets control back."
+"X-SandSlicer knows where it travels from when it gets control back."
 msgstr ""
 "Position de l'extrudeur au début du bloc de G-code personnalisé. Si le G-"
 "code personnalisé voyage ailleurs, il doit écrire dans cette variable afin "
-"que PrusaSlicer sache d'où il vient lorsqu'il reprend le contrôle."
+"que X-SandSlicer sache d'où il vient lorsqu'il reprend le contrôle."
 
 #: src/libslic3r/PrintConfig.cpp:3462
 msgid "Position X"
@@ -12825,12 +12825,12 @@ msgstr "Imprimable"
 msgid ""
 "Printables.com integration\n"
 "Did you know that when you are browsing Printables.com, you can send 3D "
-"model files to PrusaSlicer with a single click? Learn more in the "
+"model files to X-SandSlicer with a single click? Learn more in the "
 "documentation."
 msgstr ""
 "Intégration de Printables.com\n"
 "Saviez-vous que lorsque vous naviguez sur Printables.com, vous pouvez "
-"envoyer des fichiers de modèle 3D à PrusaSlicer en un seul clic ? Apprenez-"
+"envoyer des fichiers de modèle 3D à X-SandSlicer en un seul clic ? Apprenez-"
 "en plus dans la documentation."
 
 #: resources/data/hints.ini: [hint:Printable toggle]
@@ -13121,7 +13121,7 @@ msgstr "&Drivers Prusa 3D"
 #: src/slic3r/GUI/GUI_App.cpp:1574
 #, boost-format
 msgid ""
-"PrusaSlicer crashed last time when attempting to set window position.\n"
+"X-SandSlicer crashed last time when attempting to set window position.\n"
 "We are sorry for the inconvenience, it unfortunately happens with certain "
 "multiple-monitor setups.\n"
 "More precise reason for the crash: \"%1%\".\n"
@@ -13130,7 +13130,7 @@ msgid ""
 "To avoid this problem, consider disabling \"%4%\" in \"Preferences\". "
 "Otherwise, the application will most likely crash again next time."
 msgstr ""
-"PrusaSlicer a planté la dernière fois lors de la tentative de définition de "
+"X-SandSlicer a planté la dernière fois lors de la tentative de définition de "
 "la position de la fenêtre.\n"
 "Nous sommes désolés pour la gêne occasionnée, cela arrive malheureusement "
 "avec certaines configurations à plusieurs moniteurs.\n"
@@ -13143,122 +13143,122 @@ msgstr ""
 
 #: src/slic3r/Utils/Http.cpp:84
 #, boost-format
-msgid "PrusaSlicer detected system SSL certificate store in: %1%"
+msgid "X-SandSlicer detected system SSL certificate store in: %1%"
 msgstr ""
-"PrusaSlicer a détecté un stockage de certificats SSL système dans : %1%"
+"X-SandSlicer a détecté un stockage de certificats SSL système dans : %1%"
 
 #: src/slic3r/GUI/GUI_App.cpp:3567 src/slic3r/GUI/MainFrame.cpp:643
 #: src/slic3r/GUI/Plater.cpp:343 src/slic3r/GUI/UnsavedChangesDialog.cpp:961
-msgid "PrusaSlicer: Don't ask me again"
-msgstr "PrusaSlicer : Ne me demandez plus"
+msgid "X-SandSlicer: Don't ask me again"
+msgstr "X-SandSlicer : Ne me demandez plus"
 
 #: src/slic3r/Config/Snapshot.cpp:603
-msgid "PrusaSlicer error"
-msgstr "Erreur de PrusaSlicer"
+msgid "X-SandSlicer error"
+msgstr "Erreur de X-SandSlicer"
 
 #: src/slic3r/GUI/GUI_Init.cpp:74 src/slic3r/GUI/GUI_Init.cpp:77
-msgid "PrusaSlicer GUI initialization failed"
-msgstr "L'initialisation de la GUI de PrusaSlicer a échoué"
+msgid "X-SandSlicer GUI initialization failed"
+msgstr "L'initialisation de la GUI de X-SandSlicer a échoué"
 
 #: src/slic3r/GUI/BackgroundSlicingProcess.cpp:91
 #, boost-format
-msgid "PrusaSlicer has encountered a fatal error: \"%1%\""
-msgstr "PrusaSlicer a rencontré une erreur fatale : \" %1%\""
+msgid "X-SandSlicer has encountered a fatal error: \"%1%\""
+msgstr "X-SandSlicer a rencontré une erreur fatale : \" %1%\""
 
 #: src/slic3r/GUI/GUI_App.cpp:751
 msgid ""
-"PrusaSlicer has encountered a localization error. Please report to "
-"PrusaSlicer team, what language was active and in which scenario this issue "
+"X-SandSlicer has encountered a localization error. Please report to "
+"X-SandSlicer team, what language was active and in which scenario this issue "
 "happened. Thank you.\n"
 "\n"
 "The application will now terminate."
 msgstr ""
-"PrusaSlicer a rencontré une erreur de localisation. Veuillez signaler à "
-"l'équipe PrusaSlicer quelle langue était active et dans quel scénario cette "
+"X-SandSlicer a rencontré une erreur de localisation. Veuillez signaler à "
+"l'équipe X-SandSlicer quelle langue était active et dans quel scénario cette "
 "erreur s'est produite. Merci.\n"
 "\n"
 "L'application va maintenant fermer."
 
 #: src/slic3r/Config/Snapshot.cpp:602
 msgid ""
-"PrusaSlicer has encountered an error while taking a configuration snapshot."
+"X-SandSlicer has encountered an error while taking a configuration snapshot."
 msgstr ""
-"PrusaSlicer a rencontré une erreur lors de la prise d'un instantané de "
+"X-SandSlicer a rencontré une erreur lors de la prise d'un instantané de "
 "configuration."
 
 #: src/slic3r/GUI/AboutDialog.cpp:284
 msgid ""
-"PrusaSlicer is based on Slic3r by Alessandro Ranellucci and the RepRap "
+"X-SandSlicer is based on Slic3r by Alessandro Ranellucci and the RepRap "
 "community."
 msgstr ""
-"PrusaSlicer est basé sur Slic3r par Alessandro Ranellucci et la communauté "
+"X-SandSlicer est basé sur Slic3r par Alessandro Ranellucci et la communauté "
 "RepRap."
 
 #: src/slic3r/GUI/MainFrame.cpp:258
-msgid "PrusaSlicer is closing"
-msgstr "PrusaSlicer se ferme"
+msgid "X-SandSlicer is closing"
+msgstr "X-SandSlicer se ferme"
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:276
 msgid ""
-"PrusaSlicer is not using the newest configuration available.\n"
+"X-SandSlicer is not using the newest configuration available.\n"
 "Configuration Wizard may not offer the latest printers, filaments and SLA "
 "materials to be installed."
 msgstr ""
-"PrusaSlicer n'utilise pas la dernière configuration disponible.\n"
+"X-SandSlicer n'utilise pas la dernière configuration disponible.\n"
 "L'assistant de configuration peut ne pas proposer les dernières imprimantes, "
 "filaments et matériaux SLA à installer."
 
 #: src/slic3r/GUI/GUI_App.cpp:3556 src/slic3r/GUI/GUI_App.cpp:3579
-msgid "PrusaSlicer: Open hyperlink"
-msgstr "PrusaSlicer : Ouvrir le lien hypertexte"
+msgid "X-SandSlicer: Open hyperlink"
+msgstr "X-SandSlicer : Ouvrir le lien hypertexte"
 
 #: src/slic3r/GUI/GUI_App.cpp:3590
-msgid "PrusaSlicer: Open Log in page"
-msgstr "PrusaSlicer : ouvrir la page de connexion"
+msgid "X-SandSlicer: Open Log in page"
+msgstr "X-SandSlicer : ouvrir la page de connexion"
 
 #. TRN: The text is followed by a hyperlink saying "here." It is necessary to split it in two phrases, sorry.
 #: src/slic3r/GUI/NotificationManager.hpp:921
 msgid ""
-"PrusaSlicer received a download request from Printables.com, but it's not "
+"X-SandSlicer received a download request from Printables.com, but it's not "
 "allowed. You can allow it"
 msgstr ""
-"PrusaSlicer a reçu une demande de téléchargement de Printables.com, mais il "
+"X-SandSlicer a reçu une demande de téléchargement de Printables.com, mais il "
 "n'y est pas autorisé. Vous pouvez l'autoriser"
 
 #: src/slic3r/GUI/OpenGLManager.cpp:386
 #, c-format, boost-format
 msgid ""
-"PrusaSlicer requires OpenGL 3.2 capable graphics driver to run correctly,\n"
+"X-SandSlicer requires OpenGL 3.2 capable graphics driver to run correctly,\n"
 "while OpenGL version %s, renderer %s, vendor %s was detected."
 msgstr ""
-"PrusaSlicer nécessite un pilote graphique compatible OpenGL 3.2 pour "
+"X-SandSlicer nécessite un pilote graphique compatible OpenGL 3.2 pour "
 "fonctionner correctement,\n"
 "tandis que la version OpenGL %s, renderer %s, vendor %s a été détectée."
 
 #: src/slic3r/GUI/OpenGLManager.cpp:383
 #, c-format, boost-format
 msgid ""
-"PrusaSlicer requires OpenGL ES 3.0 capable graphics driver to run "
+"X-SandSlicer requires OpenGL ES 3.0 capable graphics driver to run "
 "correctly, \n"
 "while OpenGL version %s, renderer %s, vendor %s was detected."
 msgstr ""
-"PrusaSlicer nécessite un pilote graphique compatible OpenGL ES 3.0 pour "
+"X-SandSlicer nécessite un pilote graphique compatible OpenGL ES 3.0 pour "
 "fonctionner correctement, tandis que la version OpenGL %s, renderer %s, "
 "vendor %s a été détectée."
 
 #: src/slic3r/GUI/GUI_App.cpp:1573
-msgid "PrusaSlicer started after a crash"
-msgstr "PrusaSlicer a démarré après un crash"
+msgid "X-SandSlicer started after a crash"
+msgstr "X-SandSlicer a démarré après un crash"
 
 #: src/slic3r/GUI/ConfigWizard.cpp:1848
 msgid ""
-"PrusaSlicer's user interfaces comes in three variants:\n"
+"X-SandSlicer's user interfaces comes in three variants:\n"
 "Simple, Advanced, and Expert.\n"
 "The Simple mode shows only the most frequently used settings relevant for "
 "regular 3D printing. The other two offer progressively more sophisticated "
 "fine-tuning, they are suitable for advanced and expert users, respectively."
 msgstr ""
-"Les interfaces utilisateur de PrusaSlicer se déclinent en trois variantes :\n"
+"Les interfaces utilisateur de X-SandSlicer se déclinent en trois variantes :\n"
 "Simple, Avancé et Expert.\n"
 "Le mode Simple affiche uniquement les paramètres les plus fréquemment "
 "utilisés pertinents pour l'impression 3D régulière. Les deux autres offrent "
@@ -13266,17 +13266,17 @@ msgstr ""
 "respectivement aux utilisateurs avancés et experts."
 
 #: src/slic3r/GUI/ConfigSnapshotDialog.cpp:64
-msgid "PrusaSlicer version"
-msgstr "Version de PrusaSlicer"
+msgid "X-SandSlicer version"
+msgstr "Version de X-SandSlicer"
 
 #: src/slic3r/GUI/UnsavedChangesDialog.cpp:958
-msgid "PrusaSlicer will remember your action."
-msgstr "PrusaSlicer se souviendra de votre action."
+msgid "X-SandSlicer will remember your action."
+msgstr "X-SandSlicer se souviendra de votre action."
 
 #: src/slic3r/GUI/GUI_App.cpp:3563 src/slic3r/GUI/MainFrame.cpp:640
 #: src/slic3r/GUI/Plater.cpp:337
-msgid "PrusaSlicer will remember your choice."
-msgstr "PrusaSlicer se souviendra de votre choix."
+msgid "X-SandSlicer will remember your choice."
+msgstr "X-SandSlicer se souviendra de votre choix."
 
 #: src/libslic3r/PrintConfig.cpp:1259
 msgid "Purge volume multiplier"
@@ -13599,12 +13599,12 @@ msgstr "Re&charger à partir du disque"
 msgid ""
 "Reload from disk\n"
 "Did you know that if you created a newer version of your model, you can "
-"simply reload it in PrusaSlicer? Right-click the model in the 3D view and "
+"simply reload it in X-SandSlicer? Right-click the model in the 3D view and "
 "choose Reload from disk. Read more in the documentation."
 msgstr ""
 "Recharger depuis le disque\n"
 "Saviez-vous que si vous avez créé une version plus récente de votre modèle, "
-"vous pouvez simplement le recharger dans PrusaSlicer ? Cliquez avec le "
+"vous pouvez simplement le recharger dans X-SandSlicer ? Cliquez avec le "
 "bouton droit sur le modèle dans la vue 3D et choisissez Recharger depuis le "
 "disque. Lire la suite dans la documentation."
 
@@ -14068,11 +14068,11 @@ msgstr "Vitesse de Rétraction"
 msgid ""
 "Retraction state at the beginning of the custom G-code block. If the custom "
 "G-code moves the extruder axis, it should write to this variable so "
-"PrusaSlicer deretracts correctly when it gets control back."
+"X-SandSlicer deretracts correctly when it gets control back."
 msgstr ""
 "État de rétraction au début du bloc de G-code personnalisé. Si le G-code "
 "personnalisé déplace l'axe de l'extrudeur, il doit écrire dans cette "
-"variable afin que PrusaSlicer se rétracte correctement lorsqu'il reprend le "
+"variable afin que X-SandSlicer se rétracte correctement lorsqu'il reprend le "
 "contrôle."
 
 #: src/slic3r/GUI/Tab.cpp:3311
@@ -14317,7 +14317,7 @@ msgstr "Run %s"
 msgid "s"
 msgstr "s"
 
-#. TRN %s = PrusaSlicer
+#. TRN %s = X-SandSlicer
 #: src/slic3r/GUI/UpdateDialogs.cpp:478
 #, c-format, boost-format
 msgid "%s 1.40 configuration update"
@@ -14599,11 +14599,11 @@ msgstr "Rechercher"
 msgid ""
 "Search functionality\n"
 "Did you know that you use the<a>Search</a>tool to quickly find a specific "
-"PrusaSlicer setting? Or use the familiar shortcut <b>Ctrl+F</b>."
+"X-SandSlicer setting? Or use the familiar shortcut <b>Ctrl+F</b>."
 msgstr ""
 "Fonctionnalité de recherche\n"
 "Saviez-vous que vous pouvez utiliser l'<a>outil de recherche</a> pour "
-"trouver rapidement un réglage spécifique de PrusaSlicer ? Ou utilisez le "
+"trouver rapidement un réglage spécifique de X-SandSlicer ? Ou utilisez le "
 "raccourci familier <b>Ctrl+F</b>."
 
 #: src/slic3r/GUI/ImGuiWrapper.cpp:872 src/slic3r/GUI/Search.cpp:600
@@ -15398,12 +15398,12 @@ msgstr "La forme est marquée comme invisible (%1%)."
 #: resources/data/hints.ini: [hint:Shapes gallery]
 msgid ""
 "Shapes gallery\n"
-"Did you know that PrusaSlicer has a Shapes Gallery? You can use the included "
+"Did you know that X-SandSlicer has a Shapes Gallery? You can use the included "
 "models as modifiers, negative volumes or as printable objects. Right-click "
 "the platter and select<a>Add Shape - Gallery</a>."
 msgstr ""
 "Galerie de Formes\n"
-"Saviez-vous que PrusaSlicer a une Galerie de Formes ? Vous pouvez utiliser "
+"Saviez-vous que X-SandSlicer a une Galerie de Formes ? Vous pouvez utiliser "
 "les modèles inclus comme modificateurs, volumes négatifs ou comme objets "
 "imprimables. Cliquez avec le bouton droit sur le plateau et sélectionnez "
 "<a>Ajouter une Forme - Galerie</a> ."
@@ -16202,13 +16202,13 @@ msgstr "Certains filaments ont été désinstallés."
 msgid ""
 "Some G/M-code commands, including temperature control and others, are not "
 "universal. Set this option to your printer's firmware to get a compatible "
-"output. The \"No extrusion\" flavor prevents PrusaSlicer from exporting any "
+"output. The \"No extrusion\" flavor prevents X-SandSlicer from exporting any "
 "extrusion value at all."
 msgstr ""
 "Certaines commandes G/M-code, y compris le contrôle de la température ainsi "
 "que d'autres, ne sont pas universelles. Paramétrez cette option dans le "
 "firmware de votre imprimante pour obtenir une sortie compatible. L'option "
-"\"Pas d'extrusion\" empêche complètement PrusaSlicer d'exporter toute valeur "
+"\"Pas d'extrusion\" empêche complètement X-SandSlicer d'exporter toute valeur "
 "d'extrusion."
 
 #: src/libslic3r/GCode.cpp:390
@@ -16631,8 +16631,8 @@ msgid "Stars"
 msgstr "Étoiles"
 
 #: src/slic3r/GUI/Plater.cpp:4490
-msgid "Start a new instance of PrusaSlicer"
-msgstr "Démarrer une nouvelle instance de PrusaSlicer"
+msgid "Start a new instance of X-SandSlicer"
+msgstr "Démarrer une nouvelle instance de X-SandSlicer"
 
 #: src/slic3r/GUI/MainFrame.cpp:1330
 msgid "Start a new project"
@@ -16687,8 +16687,8 @@ msgstr ""
 "Que voulez-vous faire maintenant ?"
 
 #: src/slic3r/GUI/Plater.cpp:4845
-msgid "Start new PrusaSlicer instance"
-msgstr "Démarrer une nouvelle instance de PrusaSlicer"
+msgid "Start new X-SandSlicer instance"
+msgstr "Démarrer une nouvelle instance de X-SandSlicer"
 
 #: src/slic3r/GUI/MainFrame.cpp:1467
 msgid "Start new slicing process"
@@ -17384,39 +17384,39 @@ msgstr ""
 #, c-format, boost-format
 msgid ""
 "The dimensions of the object from file %s seem to be defined in inches.\n"
-"The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate "
+"The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate "
 "the dimensions of the object?"
 msgid_plural ""
 "The dimensions of some objects from file %s seem to be defined in inches.\n"
-"The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate "
+"The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate "
 "the dimensions of these objects?"
 msgstr[0] ""
 "Les dimensions de l'objet du fichier %s semblent être définies en pouces.\n"
-"L'unité interne de PrusaSlicer est un millimètre. Souhaitez-vous recalculer "
+"L'unité interne de X-SandSlicer est un millimètre. Souhaitez-vous recalculer "
 "les dimensions de cet objet ?"
 msgstr[1] ""
 "Les dimensions de certains objets du fichier %s semblent être définies en "
 "pouces.\n"
-"L'unité interne de PrusaSlicer est un millimètre. Souhaitez-vous recalculer "
+"L'unité interne de X-SandSlicer est un millimètre. Souhaitez-vous recalculer "
 "les dimensions de ces objets ?"
 
 #: src/slic3r/GUI/Plater.cpp:1351
 #, c-format, boost-format
 msgid ""
 "The dimensions of the object from file %s seem to be defined in meters.\n"
-"The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate "
+"The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate "
 "the dimensions of the object?"
 msgid_plural ""
 "The dimensions of some objects from file %s seem to be defined in meters.\n"
-"The internal unit of PrusaSlicer is a millimeter. Do you want to recalculate "
+"The internal unit of X-SandSlicer is a millimeter. Do you want to recalculate "
 "the dimensions of these objects?"
 msgstr[0] ""
 "Les dimensions de l'objet du fichier %s semblent être définies en mètres. "
-"L'unité interne de PrusaSlicer est un millimètre. Vous souhaitez recalculer "
+"L'unité interne de X-SandSlicer est un millimètre. Vous souhaitez recalculer "
 "les dimensions de l'objet ?"
 msgstr[1] ""
 "Les dimensions des objets du fichier %s semblent être définies en mètres. "
-"L'unité interne de PrusaSlicer est un millimètre. Vous souhaitez recalculer "
+"L'unité interne de X-SandSlicer est un millimètre. Vous souhaitez recalculer "
 "les dimensions des objets ?"
 
 #: src/slic3r/GUI/Downloader.cpp:185
@@ -17655,7 +17655,7 @@ msgstr ""
 "Les dernières données de changement de couleur ont été sauvegardées une vue "
 "d'une impression avec extrudeur simple."
 
-#. TRN PrusaSlicer-Medical ConfigWizard: Materials"
+#. TRN X-SandSlicer-Medical ConfigWizard: Materials"
 #: src/slic3r/GUI/ConfigWizard.cpp:1018
 msgid ""
 "The list of validated workflows for Medical One can be found in this <a href="
@@ -17878,16 +17878,16 @@ msgstr ""
 #: src/slic3r/GUI/Plater.cpp:1131
 msgid ""
 "The preset below was temporarily installed on the active instance of "
-"PrusaSlicer"
+"X-SandSlicer"
 msgid_plural ""
 "The presets below were temporarily installed on the active instance of "
-"PrusaSlicer"
+"X-SandSlicer"
 msgstr[0] ""
 "Le préréglage ci-dessous a été temporairement installé sur l'instance active "
-"de PrusaSlicer"
+"de X-SandSlicer"
 msgstr[1] ""
 "Les préréglages ci-dessous ont été temporairement installés sur l'instance "
-"active de PrusaSlicer"
+"active de X-SandSlicer"
 
 #: src/slic3r/GUI/UnsavedChangesDialog.cpp:1374
 msgid "The preset modifications are successfully saved"
@@ -18025,26 +18025,26 @@ msgstr ""
 #: src/libslic3r/Format/3mf.cpp:2105
 msgid ""
 "The selected 3MF contains FDM supports painted object using a newer version "
-"of PrusaSlicer and is not compatible."
+"of X-SandSlicer and is not compatible."
 msgstr ""
 "Le 3MF sélectionné contient un objet avec des supports FDM peints utilisant "
-"une version plus récente de PrusaSlicer et n'est pas compatible."
+"une version plus récente de X-SandSlicer et n'est pas compatible."
 
 #: src/libslic3r/Format/3mf.cpp:2113
 msgid ""
 "The selected 3MF contains multi-material painted object using a newer "
-"version of PrusaSlicer and is not compatible."
+"version of X-SandSlicer and is not compatible."
 msgstr ""
 "Le 3MF sélectionné contient un objet avec de la peinture multi-matériaux "
-"utilisant une version plus récente de PrusaSlicer et n'est pas compatible."
+"utilisant une version plus récente de X-SandSlicer et n'est pas compatible."
 
 #: src/libslic3r/Format/3mf.cpp:2109
 msgid ""
 "The selected 3MF contains seam painted object using a newer version of "
-"PrusaSlicer and is not compatible."
+"X-SandSlicer and is not compatible."
 msgstr ""
 "Le 3MF sélectionné contient un objet avec une jointure peinte utilisant une "
-"version plus récente de PrusaSlicer et n'est pas compatible."
+"version plus récente de X-SandSlicer et n'est pas compatible."
 
 #: src/libslic3r/Format/3mf.cpp:2094
 #, boost-format
@@ -18416,18 +18416,18 @@ msgstr ""
 #: src/slic3r/GUI/Plater.cpp:1836
 msgid ""
 "This action will break a cut information.\n"
-"After that PrusaSlicer can't guarantee model consistency"
+"After that X-SandSlicer can't guarantee model consistency"
 msgstr ""
 "Cette action cassera une information de coupe.\n"
-"Après cela, PrusaSlicer ne peut pas garantir la cohérence du modèle"
+"Après cela, X-SandSlicer ne peut pas garantir la cohérence du modèle"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2004
 msgid ""
 "This action will break a cut information.\n"
-"After that PrusaSlicer can't guarantee model consistency."
+"After that X-SandSlicer can't guarantee model consistency."
 msgstr ""
 "Cette action cassera une information de coupe.\n"
-"Après cela, PrusaSlicer ne peut garantir la cohérence du modèle."
+"Après cela, X-SandSlicer ne peut garantir la cohérence du modèle."
 
 #: src/slic3r/GUI/TickCodesManager.cpp:138
 msgid "This action will cause deletion of all ticks on vertical slider."
@@ -18478,17 +18478,17 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:3319
 msgid ""
 "This custom code is inserted before every toolchange. Placeholder variables "
-"for all PrusaSlicer settings as well as {toolchange_z}, {previous_extruder} "
+"for all X-SandSlicer settings as well as {toolchange_z}, {previous_extruder} "
 "and {next_extruder} can be used. When a tool-changing command which changes "
-"to the correct extruder is included (such as T{next_extruder}), PrusaSlicer "
+"to the correct extruder is included (such as T{next_extruder}), X-SandSlicer "
 "will emit no other such command. It is therefore possible to script custom "
 "behaviour both before and after the toolchange."
 msgstr ""
 "Ce code personnalisé est inséré avant chaque changement d'outil. Les "
-"variables d'espace réservé pour tous les paramètres PrusaSlicer ainsi que "
+"variables d'espace réservé pour tous les paramètres X-SandSlicer ainsi que "
 "{toolchange_z}, {previous_extruder} et {next_extruder} peuvent être "
 "utilisées. Lorsqu'une commande de changement d'outil qui change pour le bon "
-"extrudeur correct est incluse (telle que T{next_extruder}), PrusaSlicer "
+"extrudeur correct est incluse (telle que T{next_extruder}), X-SandSlicer "
 "n'émettra aucune autre commande de ce type. Il est donc possible de scripter "
 "un comportement personnalisé à la fois avant et après le changement d'outil."
 
@@ -18497,24 +18497,24 @@ msgid ""
 "This end procedure is inserted at the end of the output file, before the "
 "printer end gcode (and before any toolchange from this filament in case of "
 "multimaterial printers). Note that you can use placeholder variables for all "
-"PrusaSlicer settings. If you have multiple extruders, the gcode is processed "
+"X-SandSlicer settings. If you have multiple extruders, the gcode is processed "
 "in extruder order."
 msgstr ""
 "Cette procédure de fin est insérée à la fin d'un fichier de sortie, avant le "
 "gcode de fin de l'imprimante (et avant tout changement d'outil de ce "
 "filament dans le cas des imprimantes multimatériaux). Notez que vous pouvez "
-"utiliser des variables génériques pour tous les réglages PrusaSlicer. Si "
+"utiliser des variables génériques pour tous les réglages X-SandSlicer. Si "
 "vous avez des extrudeurs multiples, le gcode est traité dans l'ordre des "
 "extrudeurs."
 
 #: src/libslic3r/PrintConfig.cpp:925
 msgid ""
 "This end procedure is inserted at the end of the output file. Note that you "
-"can use placeholder variables for all PrusaSlicer settings."
+"can use placeholder variables for all X-SandSlicer settings."
 msgstr ""
 "Cette procédure de fin est insérée à la fin d'un fichier de sortie. Notez "
 "que vous pouvez utiliser des variables génériques pour tous les paramètres "
-"PrusaSlicer."
+"X-SandSlicer."
 
 #: src/libslic3r/PrintConfig.cpp:2151
 msgid ""
@@ -19051,22 +19051,22 @@ msgid ""
 "This start procedure is inserted at the beginning, after any printer start "
 "gcode (and after any toolchange to this filament in case of multi-material "
 "printers). This is used to override settings for a specific filament. If "
-"PrusaSlicer detects M104, M109, M140 or M190 in your custom codes, such "
+"X-SandSlicer detects M104, M109, M140 or M190 in your custom codes, such "
 "commands will not be prepended automatically so you're free to customize the "
 "order of heating commands and other custom actions. Note that you can use "
-"placeholder variables for all PrusaSlicer settings, so you can put a \"M109 "
+"placeholder variables for all X-SandSlicer settings, so you can put a \"M109 "
 "S[first_layer_temperature]\" command wherever you want. If you have multiple "
 "extruders, the gcode is processed in extruder order."
 msgstr ""
 "Cette procédure de départ est insérée au début, après n'importe quel gcode "
 "de départ de l'imprimante (et après n'importe quel changement d'outil pour "
 "ce filament dans le cas des imprimantes multi-matériaux). Ceci est utilisé "
-"pour supplanter les réglages d'un filament spécifique. Si PrusaSlicer "
+"pour supplanter les réglages d'un filament spécifique. Si X-SandSlicer "
 "détecte M104, M109, M140 ou M190 dans vos codes personnalisés, de telles "
 "commandes ne seront pas ajoutées automatiquement de sorte que vous restez "
 "libre de personnaliser l'ordre des commandes de chauffe et autres actions "
 "personnalisées. Notez que vous pouvez utiliser des variables génériques pour "
-"les tous les paramètres PrusaSlicer, donc vous pouvez utiliser une commande "
+"les tous les paramètres X-SandSlicer, donc vous pouvez utiliser une commande "
 "\"M109 S[first_layer_temperature]\" où vous voulez."
 
 #: src/libslic3r/PrintConfig.cpp:2817
@@ -19114,14 +19114,14 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:5624
 msgid ""
-"This version of PrusaSlicer may not understand configurations produced by "
-"the newest PrusaSlicer versions. For example, newer PrusaSlicer may extend "
+"This version of X-SandSlicer may not understand configurations produced by "
+"the newest X-SandSlicer versions. For example, newer X-SandSlicer may extend "
 "the list of supported firmware flavors. One may decide to bail out or to "
 "substitute an unknown value with a default silently or verbosely."
 msgstr ""
-"Cette version de PrusaSlicer peut ne pas comprendre les configurations "
-"produites par les dernières versions de PrusaSlicer. Par exemple, le nouveau "
-"PrusaSlicer peut étendre la liste des versions de firmware prises en charge. "
+"Cette version de X-SandSlicer peut ne pas comprendre les configurations "
+"produites par les dernières versions de X-SandSlicer. Par exemple, le nouveau "
+"X-SandSlicer peut étendre la liste des versions de firmware prises en charge. "
 "On peut décider de renflouer ou de substituer une valeur inconnue par une "
 "valeur par défaut de manière silencieuse ou verbeuse."
 
@@ -20535,7 +20535,7 @@ msgid ""
 "identify you later. To detect duplicate entries, a unique number derived "
 "from your system is sent, but the source information cannot be "
 "reconstructed. Apart from that, only general data about your OS, hardware "
-"and OpenGL installation are sent. PrusaSlicer is open source, if you want to "
+"and OpenGL installation are sent. X-SandSlicer is open source, if you want to "
 "inspect the code actually performing the communication, see %1%."
 msgstr ""
 "Nous ne transmettons aucune information personnelle ni aucun élément qui "
@@ -20543,7 +20543,7 @@ msgstr ""
 "entrées en double, un numéro unique dérivé de votre système est envoyé, mais "
 "l'information source ne peut pas être reconstruite. En dehors de cela, "
 "seules les données générales sur votre système d'exploitation, votre "
-"matériel et votre installation OpenGL sont envoyées. PrusaSlicer est open "
+"matériel et votre installation OpenGL sont envoyées. X-SandSlicer est open "
 "source, si vous souhaitez inspecter le code effectuant réellement la "
 "communication, consultez %1%."
 
@@ -20607,34 +20607,34 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:2801
 msgid ""
-"When enabled, PrusaSlicer will check whether your custom Start G-Code "
+"When enabled, X-SandSlicer will check whether your custom Start G-Code "
 "contains G-codes to set extruder, bed or chamber temperature (M104, M109, "
 "M140, M190, M141 and M191). If so, the temperatures will not be emitted "
 "automatically so you're free to customize the order of heating commands and "
 "other custom actions. Note that you can use placeholder variables for all "
-"PrusaSlicer settings, so you can put a \"M109 S[first_layer_temperature]\" "
+"X-SandSlicer settings, so you can put a \"M109 S[first_layer_temperature]\" "
 "command wherever you want.\n"
-"If your custom Start G-Code does NOT contain these G-codes, PrusaSlicer will "
+"If your custom Start G-Code does NOT contain these G-codes, X-SandSlicer will "
 "execute the Start G-Code after heated chamber was set to its temperature, "
 "bed reached its target temperature and extruder just started heating.\n"
 "\n"
-"When disabled, PrusaSlicer will NOT emit commands to heat up extruder, bed "
+"When disabled, X-SandSlicer will NOT emit commands to heat up extruder, bed "
 "or chamber, leaving all to Custom Start G-Code."
 msgstr ""
-"Si activé, PrusaSlicer vérifiera si votre G-code de début personnalisé "
+"Si activé, X-SandSlicer vérifiera si votre G-code de début personnalisé "
 "contient des G-codes pour définir la température de l'extrudeur, du plateau "
 "ou de la chambre (M104, M109, M140, M190, M141 et M191). Si tel est le cas, "
 "les températures ne seront pas émises automatiquement, vous êtes donc libre "
 "de personnaliser l'ordre des commandes de chauffe et d'autres actions "
 "personnalisées. Notez que vous pouvez utiliser des variables d'espace "
-"réservé pour tous les paramètres de PrusaSlicer, vous pouvez donc mettre une "
+"réservé pour tous les paramètres de X-SandSlicer, vous pouvez donc mettre une "
 "commande \"M109 S[first_layer_temperature]\" où vous voulez.\n"
 "Si votre G-code de début personnalisé ne contient PAS ces G-codes, "
-"PrusaSlicer exécutera le G-code de début une fois que la chambre chauffée a "
+"X-SandSlicer exécutera le G-code de début une fois que la chambre chauffée a "
 "été réglée à sa température, que le plateau a atteint sa température cible "
 "et que l'extrudeur vient de commencer à chauffer.\n"
 "\n"
-"Si désactivé, PrusaSlicer n'émettra PAS de commandes pour chauffer "
+"Si désactivé, X-SandSlicer n'émettra PAS de commandes pour chauffer "
 "l'extrudeur, le plateau ou la chambre, laissant tout au G-code de début "
 "personnalisé."
 
@@ -21098,18 +21098,18 @@ msgstr "Vous ouvrez %1% version %2%."
 
 #: src/slic3r/GUI/GUI_App.cpp:1262
 msgid ""
-"You are running a 32 bit build of PrusaSlicer on 64-bit Windows.\n"
-"32 bit build of PrusaSlicer will likely not be able to utilize all the RAM "
+"You are running a 32 bit build of X-SandSlicer on 64-bit Windows.\n"
+"32 bit build of X-SandSlicer will likely not be able to utilize all the RAM "
 "available in the system.\n"
-"Please download and install a 64 bit build of PrusaSlicer from https://www."
-"prusa3d.cz/prusaslicer/.\n"
+"Please download and install a 64 bit build of X-SandSlicer from https://www."
+"prusa3d.cz/X-SandSlicer/.\n"
 "Do you wish to continue?"
 msgstr ""
-"Vous exécutez une version 32 bits de PrusaSlicer sur Windows 64 bits.\n"
-"La version 32 bits de PrusaSlicer ne pourra probablement pas utiliser toute "
+"Vous exécutez une version 32 bits de X-SandSlicer sur Windows 64 bits.\n"
+"La version 32 bits de X-SandSlicer ne pourra probablement pas utiliser toute "
 "la RAM disponible dans le système.\n"
-"Veuillez télécharger et installer une version 64 bits de PrusaSlicer à "
-"partir de https://www.prusa3d.fr/prusaslicer/.\n"
+"Veuillez télécharger et installer une version 64 bits de X-SandSlicer à "
+"partir de https://www.prusa3d.fr/X-SandSlicer/.\n"
 "Souhaitez-vous continuer ?"
 
 #: src/slic3r/GUI/Plater.cpp:2843 src/slic3r/GUI/Plater.cpp:2849
@@ -21260,7 +21260,7 @@ msgstr ""
 msgid "You must install a configuration update."
 msgstr "Il est nécessaire d'installer une mise à niveau de configuration."
 
-#. TRN %1% is PrusaSlicer
+#. TRN %1% is X-SandSlicer
 #: src/slic3r/GUI/UpdateDialogs.cpp:515
 #, boost-format
 msgid "Your %1% is up to date."
@@ -21340,23 +21340,23 @@ msgstr ""
 #: src/slic3r/GUI/Plater.cpp:338
 msgid ""
 "You will not be asked about it again, when: \n"
-"- Closing PrusaSlicer,\n"
+"- Closing X-SandSlicer,\n"
 "- Loading or creating a new project"
 msgstr ""
 "Vous ne serez plus sollicité à ce sujet, lors de :\n"
-"- La fermeture de PrusaSlicer,\n"
+"- La fermeture de X-SandSlicer,\n"
 "- Le chargement ou la création d'un nouveau projet"
 
 #: src/slic3r/GUI/UnsavedChangesDialog.cpp:955
 msgid ""
 "You will not be asked about the unsaved changes in presets the next time "
 "you: \n"
-"- Closing PrusaSlicer while some presets are modified,\n"
+"- Closing X-SandSlicer while some presets are modified,\n"
 "- Loading a new project while some presets are modified"
 msgstr ""
 "Vous ne serez plus sollicité pour les modifications non enregistrées dans "
 "les préréglages, lors :\n"
-"- De la fermeture de PrusaSlicer alors que certains préréglages sont "
+"- De la fermeture de X-SandSlicer alors que certains préréglages sont "
 "modifiés,\n"
 "- Du chargement d'un nouveau projet alors que certains préréglages sont "
 "modifiés"

@@ -682,7 +682,7 @@ void QuickSelectGizmo::on_keyboard(Scene::GizmoKeyEventContext& ctx)
             if (hover_data.nodes.size() == 1)
                 refine_hover_data(hover_data, modifier_pressed, m_scene_interactor.object_selection(), m_scene_provider.scene());
             if (hover_data.type == HoverType::Unselect && !hover_data.nodes.empty()) {
-                // override type to comply with old PrusaSlicer behavior
+                // override type to comply with old X-SandSlicer behavior
                 const auto tag = hover_data.nodes.front()->tag_of_type<SceneNodeTag>();
                 if (!m_scene_interactor.object_selection().is_selected({ tag->object_id, tag->instance_id, tag->volume_id }))
                     hover_data.type = HoverType::Select;

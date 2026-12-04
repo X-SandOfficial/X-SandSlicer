@@ -37,7 +37,7 @@ enum class Icon : wchar_t
     LegendCOG,
     LegendShells,
     LegendToolMarker,
-    PrusaSlicerIcon,
+    X-SandSlicerIcon,
     Printables,
     Connect,
     Cloud,

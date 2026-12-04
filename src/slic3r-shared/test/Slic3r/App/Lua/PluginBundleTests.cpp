@@ -16,7 +16,7 @@
 #include <string>
 
 /*
- * Pins the install contract between the plugin marketplace and PrusaSlicer.
+ * Pins the install contract between the plugin marketplace and X-SandSlicer.
  *
  * The fixtures are real signed bundles taken from the marketplace API
  * (GET /api/slicer/v1/plugins/{id}/download) together with the author public key it hands

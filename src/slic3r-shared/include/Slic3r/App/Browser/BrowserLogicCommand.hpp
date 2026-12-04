@@ -21,7 +21,7 @@ enum class BrowserLogicCommandType
     LoadResourcesPage,
     OpenExternalBrowser,
     OpenExternalBrowserForced,
-    RegisterPrusaSlicerURL,
+    RegisterX-SandSlicerURL,
     SetLoadDefaultURLOnErrorTrue,
     SetLoadDefaultURLOnErrorFalse,
     SwitchToSlicing,

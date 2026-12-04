@@ -34,7 +34,7 @@ enum class GraphicsQuality
 
 enum class MouseNavigationScheme
 {
-    PrusaSlicer,
+    X-SandSlicer,
     Tinkercad,
     Blender,
     SolidWorks,

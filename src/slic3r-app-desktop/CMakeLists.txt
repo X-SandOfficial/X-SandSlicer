@@ -73,7 +73,7 @@ target_link_libraries(slic3r-app-desktop PUBLIC
 
 target_include_directories(slic3r-app-desktop PUBLIC include PRIVATE src)
 
-# See https://github.com/prusa3d/PrusaSlicer/issues/4584.
+# See https://github.com/prusa3d/X-SandSlicer/issues/4584.
 if (UNIX AND NOT APPLE)
     find_package(GTK3 REQUIRED)
     target_link_libraries(slic3r-app-desktop PUBLIC GTK3::GTK3)
@@ -130,6 +130,6 @@ if (SLIC3R_BUILD_TESTS)
     )
 
     if (WIN32)
-        prusaslicer_copy_dlls(slic3r-app-desktop-tests)
+        X-SandSlicer_copy_dlls(slic3r-app-desktop-tests)
     endif ()
 endif ()

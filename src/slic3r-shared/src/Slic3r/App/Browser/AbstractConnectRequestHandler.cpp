@@ -52,12 +52,12 @@ std::string AbstractConnectRequestHandler::get_engine_check_script() const
     return R"(
         if ()"
         + m_page_auth->page_js_condition()
-        + R"( && window._prusaSlicer) {
+        + R"( && window._X-SandSlicer) {
             try {
                 new Function('class _{static{}}');
                 new RegExp('(?<=a)b');
             } catch (e) {
-                _prusaSlicer.postMessage({action: 'UNSUPPORTED_WEBVIEW', error: String(e)});
+                _X-SandSlicer.postMessage({action: 'UNSUPPORTED_WEBVIEW', error: String(e)});
             }
         }
     )";

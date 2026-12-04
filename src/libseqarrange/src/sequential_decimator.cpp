@@ -1,7 +1,7 @@
 /*================================================================*/
 /*
  * Author:  Pavel Surynek, 2023 - 2025
- * Company: Prusa Research
+ * Company: X-Sand
  *
  * File:    sequential_decimator.cpp
  *
@@ -53,7 +53,7 @@ void print_IntroductoryMessage(void)
 {
     printf("----------------------------------------------------------------\n");
     printf("Polygon decimation utility\n");
-    printf("(C) 2024 Prusa Research \n");
+    printf("(C) 2024 X-Sand \n");
     printf("================================================================\n");	
 }
 

@@ -281,7 +281,7 @@ DoubleSliderForLayers::set_layers_times(const std::vector<float>& layers_times, 
 
     // Erase duplicates values from m_values and save it to the m_layers_values
     // They will be used for show the correct estimated time for MM print, when "No sparce layer" is enabled
-    // See https://github.com/prusa3d/PrusaSlicer/issues/6232
+    // See https://github.com/prusa3d/X-SandSlicer/issues/6232
     if (m_ticks.is_wipe_tower && m_values.size() != m_layers_times.size()) {
         m_layers_values = m_values;
         std::sort(m_layers_values.begin(), m_layers_values.end());
@@ -638,7 +638,7 @@ std::string DoubleSliderForLayers::label(int pos, LabelType label_type, unsigned
     // When "Print Settings -> Multiple Extruders -> No sparse layer" is enabled, then "Smart" Wipe Tower is used for wiping.
     // As a result, each layer with tool changes is splited for min 3 parts: first tool, wiping, second tool ...
     // So, vertical slider have to respect to this case.
-    // see https://github.com/prusa3d/PrusaSlicer/issues/6232.
+    // see https://github.com/prusa3d/X-SandSlicer/issues/6232.
     // m_values contains data for all layer's parts,
     // but m_layers_values contains just unique Z values.
     // Use this function for correct conversion slider position to number of printed layer
@@ -698,7 +698,7 @@ std::string DoubleSliderForLayers::label(int pos, LabelType label_type, unsigned
 static std::string limit_gcode_lines(std::string_view gcode)
 {
     // when the tooltip is too long, it starts to flicker,
-    // see: https://github.com/prusa3d/PrusaSlicer/issues/7368
+    // see: https://github.com/prusa3d/X-SandSlicer/issues/7368
     // so we limit the number of lines shown
     static constexpr size_t MAX_LINES = 10;
     size_t end = 0;
@@ -1232,7 +1232,7 @@ void DoubleSliderForLayers::draw_ruler(const ImRect& slideable_region)
                 tick++;
             }
         }
-        // very short object or some non-trivial ruler with non-regular step (see https://github.com/prusa3d/PrusaSlicer/issues/7263)
+        // very short object or some non-trivial ruler with non-regular step (see https://github.com/prusa3d/X-SandSlicer/issues/7263)
         else {
             if (
                 step < 1

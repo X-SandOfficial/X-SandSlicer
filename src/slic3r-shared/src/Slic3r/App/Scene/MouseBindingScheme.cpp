@@ -10,7 +10,7 @@ using Platform::MouseButton;
 bool MouseBindingScheme::is_rotate_start(MouseButton button, KeyModifiers modifiers) const
 {
     switch (m_scheme) {
-    case MouseNavigationScheme::PrusaSlicer:
+    case MouseNavigationScheme::X-SandSlicer:
         return button == MouseButton::Left;
     case MouseNavigationScheme::Tinkercad:
         return button == MouseButton::Right && !Platform::shift_down(modifiers);
@@ -28,7 +28,7 @@ bool MouseBindingScheme::is_rotate_start(MouseButton button, KeyModifiers modifi
 bool MouseBindingScheme::is_pan_start(MouseButton button, KeyModifiers modifiers) const
 {
     switch (m_scheme) {
-    case MouseNavigationScheme::PrusaSlicer:
+    case MouseNavigationScheme::X-SandSlicer:
         return button == MouseButton::Right || button == MouseButton::Middle;
     case MouseNavigationScheme::Tinkercad:
         return button == MouseButton::Middle

@@ -654,7 +654,7 @@ libpgcode::ProcessorResult PrePreview::generate_result() const {
     moves_per_layer = merge(std::move(moves_per_layer), m_skirt_preview);
 
     libpgcode::ProcessorResult result;
-    result.producer = libpgcode::GCodeProducer::PrusaSlicer;
+    result.producer = libpgcode::GCodeProducer::X-SandSlicer;
     result.spiral_vase_enabled = m_prepreview_config.spiral_vase_enabled;
     result.sequential_print = m_prepreview_config.sequential_print;
     result.z_offset = m_prepreview_config.z_offset;

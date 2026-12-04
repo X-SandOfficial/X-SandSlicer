@@ -1,4 +1,4 @@
-﻿///|/ Copyright (c) Prusa Research 2023 Filip Sykala @Jony01
+﻿///|/ Copyright (c) X-Sand 2023 Filip Sykala @Jony01
 #pragma once
 
 #include <map>
@@ -249,7 +249,7 @@ enum class Read3mfIssueType: unsigned short {
     archive_contain_non_unique_uuid, // next param is first found non unique uuid (Not a stopper for import)
 
     cant_load_zip_file, // embossed svg in 3mf archive( mz_zip_reader_extract_to_mem)
-    legacy_loader_required, // project identified as produced by PrusaSlicer 2.x. Should be readable by legacy loader.
+    legacy_loader_required, // project identified as produced by X-SandSlicer 2.x. Should be readable by legacy loader.
     legacy_loader_failed, // Legacy loader tried to read the file but failed for unknown reason.
 
     unknown

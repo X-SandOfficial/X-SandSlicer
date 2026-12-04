@@ -51,7 +51,7 @@
 //   v1.01  - (stb) fix bug converting to RGB that messed up quality, thanks ryg & cbloom
 //   v1.00  - (stb) first release
 
-// PrusaSlicer v3 changes: All custom detected code were removed from this dependency
+// X-SandSlicer v3 changes: All custom detected code were removed from this dependency
 // It should be possible without issues to replace this with the latest version of stb_dxt library
 
 #ifndef STB_INCLUDE_STB_DXT_H

@@ -94,7 +94,7 @@ bool TickCodeManager::edit_tick(std::set<TickCode>::iterator it, float print_z, 
 {
     // Save previously value of the tick before the call a Dialog from get_... functions,
     // otherwise a background process can change ticks values and current iterator wouldn't be valid for the moment of a Dialog close
-    // and PS will crash (see https://github.com/prusa3d/PrusaSlicer/issues/10941)
+    // and PS will crash (see https://github.com/prusa3d/X-SandSlicer/issues/10941)
     TickCode changed_tick = *it;
 
     std::string edited_value;

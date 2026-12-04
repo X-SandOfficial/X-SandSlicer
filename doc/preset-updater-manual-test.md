@@ -23,7 +23,7 @@ download/install pipeline, and the files written to disk.
 | stdout | JSON result of the action. A failure is an object with an `"error"` key. |
 | `<datadir>/shared_runtime/RepositoryManifest.json` | The sources list and their `selected` flags |
 | `<datadir>/update_sync/<repo_id>/<Vendor>.idx` | What each source offers. Indices only — never vendor data |
-| `<cache>/staging/<job>/<repo_id>/<Vendor>/<version>/` | Downloads of a running install, one `<job>` directory per install, removed when it ends. One left behind by a crash is dropped after two days. `<cache>` is `<datadir>/cache` when `--datadir` is passed, otherwise the platform cache directory (`%LOCALAPPDATA%\PrusaSlicer3`, `~/.cache/PrusaSlicer3`, `~/Library/Caches/PrusaSlicer3`) |
+| `<cache>/staging/<job>/<repo_id>/<Vendor>/<version>/` | Downloads of a running install, one `<job>` directory per install, removed when it ends. One left behind by a crash is dropped after two days. `<cache>` is `<datadir>/cache` when `--datadir` is passed, otherwise the platform cache directory (`%LOCALAPPDATA%\X-SandSlicer3`, `~/.cache/X-SandSlicer3`, `~/Library/Caches/X-SandSlicer3`) |
 | `<datadir>/presets/local/<repo_id>/<Vendor>/` + `<Vendor>.idx` | Installed vendor profiles |
 | `<datadir>/local_repositories/<uuid>/` | Unzipped local (offline) sources |
 

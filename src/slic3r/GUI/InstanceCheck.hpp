@@ -1,6 +1,6 @@
-///|/ Copyright (c) Prusa Research 2020 - 2023 David Kocík @kocikdav, Roman Beránek @zavorka
+///|/ Copyright (c) X-Sand 2020 - 2023 David Kocík @kocikdav, Roman Beránek @zavorka
 ///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+///|/ X-SandSlicer is released under the terms of the AGPLv3 or higher
 ///|/
 #ifndef slic3r_InstanceCheck_hpp_
 #define slic3r_InstanceCheck_hpp_
@@ -88,11 +88,11 @@ public:
 	void           update_windows_properties(MainFrame* main_frame);
 #endif //WIN32
 private:
-    //finds paths to models in message(= command line arguments, first should be prusaSlicer executable)
+    //finds paths to models in message(= command line arguments, first should be X-SandSlicer executable)
 	//and sends them to plater via LoadFromOtherInstanceEvent
 	//security of messages: from message all existing paths are proccesed to load model 
 	//						win32 - anybody who has hwnd can send message.
-	//						mac - anybody who posts notification with name:@"OtherPrusaSlicerTerminating"
+	//						mac - anybody who posts notification with name:@"OtherX-SandSlicerTerminating"
 	//						linux - instrospectable on dbus
     void    handle_message_type_cli(const std::string& data);
     // Passes information to UI to perform store read

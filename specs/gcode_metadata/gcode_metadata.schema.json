@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PrusaSlicer Project Configuration",
-  "description": "Schema for PrusaSlicer configuration and project files",
+  "title": "X-SandSlicer Project Configuration",
+  "description": "Schema for X-SandSlicer configuration and project files",
   "type": "object",
   "required": [
     "config"

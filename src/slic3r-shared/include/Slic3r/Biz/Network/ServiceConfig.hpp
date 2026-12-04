@@ -66,10 +66,10 @@ public:
     static std::optional<std::string> normalize_connect_local_server_url(std::string_view url);
 
     /**
-     * @brief Path under the Connect Local server where the PrusaSlicer module API is mounted.
+     * @brief Path under the Connect Local server where the X-SandSlicer module API is mounted.
      */
     static constexpr std::string_view CONNECT_LOCAL_MODULE_PATH =
-        "/api/v1/modules/com.github.aux.prusa3d.prusaslicer3-connector";
+        "/api/v1/modules/com.github.aux.prusa3d.X-SandSlicer3-connector";
 
 
     /**

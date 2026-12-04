@@ -1,7 +1,7 @@
 # Create a slic3r-app-launcher executable
 # Process mainfests for various platforms.
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/../platform/msw/slic3r-app-launcher.rc.in ${CMAKE_CURRENT_BINARY_DIR}/slic3r-app-launcher.rc @ONLY)
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/../platform/msw/PrusaSlicer.manifest.in ${CMAKE_CURRENT_BINARY_DIR}/slic3r-app-launcher.manifest @ONLY)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/../platform/msw/X-SandSlicer.manifest.in ${CMAKE_CURRENT_BINARY_DIR}/slic3r-app-launcher.manifest @ONLY)
 
 add_executable(slic3r-app-launcher
     src/Slic3r/App/Launcher/main.cpp
@@ -66,7 +66,7 @@ if (SLIC3R_GUI)
 endif()
 
 if (MSVC)
-    # Manifest is provided through PrusaSlicer.rc, don't generate your own.
+    # Manifest is provided through X-SandSlicer.rc, don't generate your own.
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO")
 endif ()
 
@@ -74,7 +74,7 @@ slic3r_link_resources(slic3r-app-launcher ${SLIC3R_RESOURCES_DIR})
 slic3r_app_extract_symbols(slic3r-app-launcher)
 
 if (WIN32)
-    prusaslicer_copy_dlls(slic3r-app-launcher)
+    X-SandSlicer_copy_dlls(slic3r-app-launcher)
 endif ()
 
 install(TARGETS slic3r-app-launcher RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")

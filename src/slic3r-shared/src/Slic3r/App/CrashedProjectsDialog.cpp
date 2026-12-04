@@ -72,7 +72,7 @@ public:
         switch_cell->set_flex_shrink(0);
         m_recover_switch = switch_cell->emplace_back<ToggleButton>(
             std::string{},
-            Biz::_u8L("If checked, PrusaSlicer will attempt to recover this project.")
+            Biz::_u8L("If checked, X-SandSlicer will attempt to recover this project.")
         );
         m_recover_switch->callbacks().checked_changed = [=](bool checked)
         { selection_changed_fn(); };
@@ -134,7 +134,7 @@ CrashedProjectsDialog::CrashedProjectsDialog(
     panel->set_warning(
         Biz::_u8L("Restore project files"),
         Biz::_u8L(
-            "PrusaSlicer was closed incorrectly and unsaved projects were found.\n"
+            "X-SandSlicer was closed incorrectly and unsaved projects were found.\n"
             "Choose whether to attempt a recovery or discard them."
         )
     );

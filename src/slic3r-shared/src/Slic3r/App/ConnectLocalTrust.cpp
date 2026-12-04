@@ -127,7 +127,7 @@ std::string certificate_file_trust(
         return Biz::_u8L("The file does not contain a certificate in PEM or DER format.");
     }
     if (!write_file(candidate_pem_path(), *pem)) {
-        return Biz::_u8L("The certificate could not be stored in the PrusaSlicer data folder.");
+        return Biz::_u8L("The certificate could not be stored in the X-SandSlicer data folder.");
     }
     trust            = ServerTrust{};
     trust.kind       = ServerTrustKind::Certificate;

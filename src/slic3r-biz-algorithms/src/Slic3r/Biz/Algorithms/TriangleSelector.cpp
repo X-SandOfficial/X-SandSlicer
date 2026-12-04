@@ -2258,7 +2258,7 @@ TriangleSplittingData TriangleSelector::serialize() const {
                 data.bitstream.push_back(tr.special_side() & 0b01);
                 data.bitstream.push_back(tr.special_side() & 0b10);
                 // Now save all children.
-                // Serialized in reverse order for compatibility with PrusaSlicer 2.3.1.
+                // Serialized in reverse order for compatibility with X-SandSlicer 2.3.1.
                 for (int child_idx = split_sides; child_idx >= 0; -- child_idx)
                     this->serialize(tr.children[child_idx]);
             } else {
@@ -2290,7 +2290,7 @@ TriangleSplittingData TriangleSelector::serialize() const {
                         }
                     }
                 } else {
-                    // Simple case, compatible with PrusaSlicer 2.3.1 and older for storing paint on supports and seams.
+                    // Simple case, compatible with X-SandSlicer 2.3.1 and older for storing paint on supports and seams.
                     // Store 2 bits of n.
                     data.bitstream.push_back(n & 0b01);
                     data.bitstream.push_back(n & 0b10);
