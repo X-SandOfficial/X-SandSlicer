@@ -425,6 +425,9 @@ set(SLIC3R_PUBLIC_HEADERS
 )
 
 add_library(libslic3r STATIC ${SLIC3R_SOURCES} ${SLIC3R_PUBLIC_HEADERS})
+if (NOT SLIC3R_ENABLE_ONLINE_FEATURES)
+    target_compile_definitions(libslic3r PUBLIC SLIC3R_OFFLINE_MODE)
+endif()
 
 set_target_properties(libslic3r PROPERTIES PREFIX "")
 

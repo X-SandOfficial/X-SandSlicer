@@ -24,9 +24,12 @@ Adapt it for your package manager and packages provided by your operating system
 ## 1. Build dependencies
 From the repository root:
 ```bash
-cmake -S deps -B deps/build
-cmake --build deps/build
+cmake -S deps -B deps/build -DX-SandSlicer_deps_MINIMAL=ON
+cmake --build deps/build --parallel
 ```
+
+The minimal bundle excludes Paho MQTT, Sentry, WebView2 and tracing dependencies.
+It keeps CURL/OpenSSL and the local print-host upload dependencies.
 
 ## 1.1 Ensure dependencies build succeeded
 After the dependencies build finishes, run `cmake --build deps/build` again. It should be close to instant, **complete successfully** and no additional work should be done. For example, using `make`, it should say something along the lines of:

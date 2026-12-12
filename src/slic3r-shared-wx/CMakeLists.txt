@@ -155,6 +155,9 @@ endif()
 
 add_library(slic3r-shared-wx STATIC ${SLIC3R_SHARED_WX_FILES})
 target_include_directories(slic3r-shared-wx PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+if (NOT SLIC3R_ENABLE_ONLINE_FEATURES)
+    target_compile_definitions(slic3r-shared-wx PUBLIC SLIC3R_OFFLINE_MODE)
+endif()
 target_link_libraries(slic3r-shared-wx PUBLIC
         slic3r-platform-wx
         Boost::boost

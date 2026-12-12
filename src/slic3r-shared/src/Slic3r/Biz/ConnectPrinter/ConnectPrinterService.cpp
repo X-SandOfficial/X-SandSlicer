@@ -216,12 +216,16 @@ std::unique_ptr<IConnectPrinterUpdates> ConnectPrinterService::create_updates()
     if (mqtt_url.empty()) {
         return std::make_unique<PollingConnectPrinterUpdates>(POLL_INTERVAL, std::move(sink));
     }
+#ifndef SLIC3R_OFFLINE_MODE
     return std::make_unique<MqttConnectPrinterUpdates>(
         mqtt_url,
         m_user_account_interactor.user_id(),
         m_updates_access_token,
         std::move(sink)
     );
+#else
+    return std::make_unique<PollingConnectPrinterUpdates>(POLL_INTERVAL, std::move(sink));
+#endif
 }
 
 void ConnectPrinterService::start_updates()

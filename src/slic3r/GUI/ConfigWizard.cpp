@@ -1496,8 +1496,13 @@ PageCustom::PageCustom(ConfigWizard *parent)
 
 PageUpdate::PageUpdate(ConfigWizard *parent)
     : ConfigWizardPage(parent, _L("Automatic updates"), _L("Updates"))
+#ifdef SLIC3R_OFFLINE_MODE
+    , version_check(false)
+    , preset_update(false)
+#else
     , version_check(true)
     , preset_update(true)
+#endif
 {
     const AppConfig *app_config = wxGetApp().app_config;
     auto boldfont = wxGetApp().bold_font();
@@ -3585,8 +3590,13 @@ bool ConfigWizard::priv::apply_config(AppConfig *app_config, PresetBundle *prese
 
     app_config->set_vendors(appconfig_new);
 
+#ifdef SLIC3R_OFFLINE_MODE
+    app_config->set("notify_release", "none");
+    app_config->set("preset_update", "0");
+#else
     app_config->set("notify_release", page_update->version_check ? "all" : "none");
     app_config->set("preset_update", page_update->preset_update ? "1" : "0");
+#endif
     app_config->set("export_sources_full_pathnames", page_reload_from_disk->full_pathnames ? "1" : "0");
 
 #ifdef _WIN32

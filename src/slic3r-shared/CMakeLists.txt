@@ -1120,7 +1120,6 @@ set(SLIC3R_SHARED_FILES
         include/Slic3r/Biz/Network/Tls.hpp
         include/Slic3r/Biz/Network/Url.hpp
         include/Slic3r/Biz/Network/Jwt.hpp
-        include/Slic3r/Biz/Network/MqttSubscriber.hpp
         src/Slic3r/Biz/Network/IHttp.cpp
         src/Slic3r/Biz/Network/HttpCurl.cpp
         src/Slic3r/Biz/Network/Bonjour.cpp
@@ -1133,7 +1132,6 @@ set(SLIC3R_SHARED_FILES
         src/Slic3r/Biz/Network/Url.cpp
         src/Slic3r/Biz/Network/Jwt.cpp
         src/Slic3r/Biz/Network/HttpCurlFactory.cpp
-        src/Slic3r/Biz/Network/MqttSubscriber.cpp
 
         include/Slic3r/Biz/SLAResultCache.hpp
         src/Slic3r/Biz/SLAResultCache.cpp
@@ -1534,10 +1532,10 @@ find_package(yoga CONFIG REQUIRED)
 find_package(nlohmann_json 3.11 REQUIRED)
 find_package(EXPAT CONFIG REQUIRED)
 find_package(pugixml CONFIG REQUIRED)
-find_package(PahoMqttCpp REQUIRED)
-# libcrypto parses and verifies the X.509 certificates of the Connect Local server for the web
-# views (Biz/Network/Tls.cpp). The deps build OpenSSL on every platform (Paho MQTT needs it too).
 find_package(OpenSSL REQUIRED)
+if (SLIC3R_ENABLE_ONLINE_FEATURES)
+    find_package(PahoMqttCpp REQUIRED)
+endif()
 
 if (APPLE)
     set(USE_NATIVE_MENU_DEFINE "-DUSE_NATIVE_MENU")
@@ -1587,7 +1585,12 @@ endif ()
 find_package(magic_enum REQUIRED)
 find_package(libdeflate CONFIG REQUIRED)
 
-slic3r_remap_configs("pugixml::static;yoga::yogacore;PahoMqttCpp::paho-mqttpp3-static;${YAML_LIB}" RelWithDebInfo Release)
+set(SLIC3R_SHARED_EXTRA_LINKS "")
+if (SLIC3R_ENABLE_ONLINE_FEATURES)
+    slic3r_remap_configs("PahoMqttCpp::paho-mqttpp3-static" RelWithDebInfo Release)
+    list(APPEND SLIC3R_SHARED_EXTRA_LINKS PahoMqttCpp::paho-mqttpp3-static)
+endif()
+slic3r_remap_configs("pugixml::static;yoga::yogacore;${YAML_LIB}" RelWithDebInfo Release)
 
 add_library(slic3r-shared STATIC ${SLIC3R_SHARED_FILES})
 
@@ -1621,10 +1624,13 @@ target_link_libraries(slic3r-shared PUBLIC
         range-v3::range-v3
         libcereal
         libdeflate::libdeflate_static
-        PahoMqttCpp::paho-mqttpp3-static
+        ${SLIC3R_SHARED_EXTRA_LINKS}
         OpenSSL::Crypto
 )
 target_compile_definitions(slic3r-shared PUBLIC ${SLIC3R_YAML_DEFINE} ${USE_NATIVE_MENU_DEFINE})
+if (NOT SLIC3R_ENABLE_ONLINE_FEATURES)
+    target_compile_definitions(slic3r-shared PUBLIC SLIC3R_OFFLINE_MODE)
+endif()
 if (SLIC3R_SENTRY_DSN)
     target_compile_definitions(slic3r-shared PUBLIC
             SLIC3R_SENTRY

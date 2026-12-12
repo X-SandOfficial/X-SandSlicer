@@ -46,6 +46,9 @@ public:
 };
 
 /** @brief Printer states and list changes pushed by the Prusa Connect MQTT broker. */
+#ifdef SLIC3R_OFFLINE_MODE
+class MqttConnectPrinterUpdates;
+#else
 class MqttConnectPrinterUpdates final : public IConnectPrinterUpdates
 {
 public:
@@ -72,6 +75,7 @@ private:
     Sink m_sink;
     std::unique_ptr<Network::Mqtt::Subscriber> m_subscriber;
 };
+#endif
 
 /** @brief Asks for the printer list again at a fixed interval (Prusa Connect Local has no MQTT). */
 class PollingConnectPrinterUpdates final : public IConnectPrinterUpdates

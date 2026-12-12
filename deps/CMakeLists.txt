@@ -33,6 +33,11 @@ option(BUILD_SHARED_LIBS "Build shared libraries instead of static (experimental
 
 # List libraries to be excluded from build
 set(${PROJECT_NAME}_PACKAGE_EXCLUDES "" CACHE STRING "Exclude packages matching this regex pattern")
+option(${PROJECT_NAME}_MINIMAL "Build only dependencies needed for the slicer and local print-host uploads" ON)
+if (${PROJECT_NAME}_MINIMAL)
+  set(${PROJECT_NAME}_PACKAGE_EXCLUDES "Paho|Pahocpp|sentry|webview2|WebView2|Tracy|SPNAV" CACHE STRING
+      "Exclude packages matching this regex pattern" FORCE)
+endif()
 
 # Support legacy parameter DESTDIR
 if (DESTDIR)
@@ -192,7 +197,9 @@ endforeach()
 # This ugly append ensures that WebView2 was appended no matter what EXCLUDE_FROM_ALL is.
 # (Webview2 is not added by add_cmake_project)
 if (MSVC)
-  list(APPEND DEPS_TO_BUILD WebView2)
+  if (NOT ${PROJECT_NAME}_MINIMAL)
+    list(APPEND DEPS_TO_BUILD WebView2)
+  endif()
 endif()
 
 # Establish dependency graph

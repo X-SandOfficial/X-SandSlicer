@@ -1,6 +1,8 @@
 #include "Slic3r/Biz/ConnectPrinter/ConnectPrinterUpdates.hpp"
 
+#ifndef SLIC3R_OFFLINE_MODE
 #include "Slic3r/Biz/Network/MqttSubscriber.hpp"
+#endif
 #include "Slic3r/Biz/Platform/PlatformServices.hpp"
 #include "Slic3r/Log.hpp"
 
@@ -46,6 +48,7 @@ bool is_mpi_changed_topic(std::string_view topic)
 }
 } // namespace
 
+#ifndef SLIC3R_OFFLINE_MODE
 MqttConnectPrinterUpdates::MqttConnectPrinterUpdates(
     const std::string& address,
     const std::string& user_id,
@@ -110,6 +113,7 @@ void MqttConnectPrinterUpdates::on_message(const std::string& topic, const std::
         m_sink.on_state(uuid, *state);
     }
 }
+#endif
 
 PollingConnectPrinterUpdates::PollingConnectPrinterUpdates(
     std::chrono::milliseconds interval,

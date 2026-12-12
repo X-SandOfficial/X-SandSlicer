@@ -475,7 +475,11 @@ bool DesktopApp::OnInit()
     PresetUpdater::ControllerEnvironment preset_updater_environment;
     preset_updater_environment.timer_queue = &platform_services.timer_queue();
     preset_updater_environment.online_allowed =
+#ifdef SLIC3R_OFFLINE_MODE
+        []() { return false; };
+#else
         []() { return AppServices::instance().app_config().get<bool>("enable_preset_update"); };
+#endif
     preset_updater_environment.request_render = []()
     {
         Biz::Platform::PlatformServices::instance().render_request_handler().request_render();

@@ -381,7 +381,11 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     );
     def->category     = Domain::ConfigItemDef::Category::AppConfig_Services;
     def->option_group = Domain::ConfigItemDef::OptionGroup::AppConfig_Services_ServicesSetup;
+#ifdef SLIC3R_OFFLINE_MODE
+    def->init_fn      = []() { return Domain::ConfigValue(false); };
+#else
     def->init_fn      = []() { return Domain::ConfigValue(true); };
+#endif
 
     def           = defs.add("account_service", typeid(Domain::EnumWrapper));
     def->location = Domain::AppConfigLocation{};
@@ -779,7 +783,13 @@ void AppConfig::handle_legacy_config(AppConfig& app_config)
         {
             app_config.set("account_service", AccountService::ConnectLocal);
         }
-        app_config.set("enable_connect_local", true);
+        app_config.set("enable_connect_local",
+#ifdef SLIC3R_OFFLINE_MODE
+            false
+#else
+            true
+#endif
+        );
         if (app_config.get<AccountService>("account_service") == AccountService::None) {
             app_config.set("account_service", AccountService::PrusaAccount);
         }
