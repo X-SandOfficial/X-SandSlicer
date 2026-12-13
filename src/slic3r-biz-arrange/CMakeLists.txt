@@ -67,6 +67,6 @@ if(SLIC3R_BUILD_TESTS)
     )
 
     if (WIN32)
-        X-SandSlicer_copy_dlls(slic3r-biz-arrange-tests)
+        X_SandSlicer_copy_dlls(slic3r-biz-arrange-tests)
     endif ()
 endif ()

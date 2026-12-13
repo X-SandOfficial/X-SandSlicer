@@ -130,6 +130,6 @@ if (SLIC3R_BUILD_TESTS)
     )
 
     if (WIN32)
-        X-SandSlicer_copy_dlls(slic3r-app-desktop-tests)
+        X_SandSlicer_copy_dlls(slic3r-app-desktop-tests)
     endif ()
 endif ()

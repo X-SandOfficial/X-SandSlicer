@@ -28,8 +28,9 @@ cmake -S deps -B deps/build -DX-SandSlicer_deps_MINIMAL=ON
 cmake --build deps/build --parallel
 ```
 
-The minimal bundle excludes Paho MQTT, Sentry, WebView2 and tracing dependencies.
-It keeps CURL/OpenSSL and the local print-host upload dependencies.
+The minimal bundle excludes Paho MQTT, Sentry, WebView2, tracing, STEP support,
+test-only dependencies and unused packages. It keeps CURL/OpenSSL and the local
+print-host upload dependencies.
 
 ## 1.1 Ensure dependencies build succeeded
 After the dependencies build finishes, run `cmake --build deps/build` again. It should be close to instant, **complete successfully** and no additional work should be done. For example, using `make`, it should say something along the lines of:

@@ -9,17 +9,12 @@ set(_extra_conf_flags -Wa,--noexecstack)
 set(_bld_cmd make depend && make "-j${NPROC}")
 set(_ins_cmd make install_sw)
 
-if (WIN32)
-    set(_exclude_from_all ON)
-else ()
-    set(_exclude_from_all OFF)
-endif ()
+set(_exclude_from_all OFF)
 
 set(_openssl_depends "")
 
 if (WIN32)
-    # OpenSSL is not needed by X-SandSlicer itself on Windows, but Paho MQTT links it on every
-    # platform, so the Windows build (Perl Configure + nmake) has to be available here.
+    # The Windows build uses OpenSSL directly for crypto support, and Paho MQTT links it too.
     #
     # OpenSSL's Configure needs a native Windows Perl. It is fetched as a pinned portable
     # Strawberry Perl by StrawberryPerl.cmake. It lives in a separate file on purpose: the

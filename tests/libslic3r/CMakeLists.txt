@@ -55,7 +55,7 @@ target_link_libraries(${_TEST_NAME}_tests test_common libslic3r slic3r-shared)
 set_property(TARGET ${_TEST_NAME}_tests PROPERTY FOLDER "tests")
 
 if (WIN32)
-    X-SandSlicer_copy_dlls(${_TEST_NAME}_tests)
+    X_SandSlicer_copy_dlls(${_TEST_NAME}_tests)
 endif()
 
 # catch_discover_tests(${_TEST_NAME}_tests TEST_PREFIX "${_TEST_NAME}: ")
