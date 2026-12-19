@@ -48,7 +48,6 @@ public:
     virtual std::vector<BrowserLogicCommand> on_user_account_id_success(bool is_refresh, const std::string& current_url) {return {};}
     virtual std::vector<BrowserLogicCommand> on_user_account_logged_out(const std::string& current_url) {return {};}
     virtual std::vector<BrowserLogicCommand> on_user_account_will_refresh() {return {};}
-    virtual std::vector<BrowserLogicCommand> on_printables_secret_token(const std::string& body) {return {};}
 
     /**
      * @brief A page failed to load. Commands returned replace the error page of the hosting view,

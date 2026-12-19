@@ -9,15 +9,10 @@
 #include <memory>
 #include <string>
 
-namespace Slic3r::Biz::Network::Mqtt {
-class Subscriber;
-} // namespace Slic3r::Biz::Network::Mqtt
-
 namespace Slic3r::Biz::ConnectPrinter {
 
 /**
- * @brief How ConnectPrinterService learns of changes after the initial printer list: pushed by
- * the server (MQTT) or by polling the list. One lives from login to logout.
+ * @brief How ConnectPrinterService learns of changes after the initial printer list: by polling.
  */
 class IConnectPrinterUpdates
 {
@@ -45,39 +40,7 @@ public:
     virtual bool pushes_states() const = 0;
 };
 
-/** @brief Printer states and list changes pushed by the Prusa Connect MQTT broker. */
-#ifdef SLIC3R_OFFLINE_MODE
-class MqttConnectPrinterUpdates;
-#else
-class MqttConnectPrinterUpdates final : public IConnectPrinterUpdates
-{
-public:
-    MqttConnectPrinterUpdates(
-        const std::string& address,
-        const std::string& user_id,
-        const std::string& access_token,
-        Sink sink
-    );
-    ~MqttConnectPrinterUpdates() override;
-
-    void watch(const std::string& uuid) override;
-    void unwatch(const std::string& uuid) override;
-    void set_credentials(const std::string& user_id, const std::string& access_token) override;
-
-    bool pushes_states() const override
-    {
-        return true;
-    }
-
-private:
-    void on_message(const std::string& topic, const std::string& payload);
-
-    Sink m_sink;
-    std::unique_ptr<Network::Mqtt::Subscriber> m_subscriber;
-};
-#endif
-
-/** @brief Asks for the printer list again at a fixed interval (Prusa Connect Local has no MQTT). */
+/** @brief Asks for the printer list again at a fixed interval. */
 class PollingConnectPrinterUpdates final : public IConnectPrinterUpdates
 {
 public:

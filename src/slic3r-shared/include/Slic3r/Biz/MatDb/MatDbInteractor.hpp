@@ -4,7 +4,6 @@
 #include "Slic3r/Domain/SelectionId.hpp"
 #include "Slic3r/Biz/ObservableList.hpp"
 
-#include "Slic3r/Biz/ConnectPrinter/ConnectFavoriteMaterialService.hpp"
 #include "Slic3r/Biz/MatDb/MatDbClient.hpp"
 #include "Slic3r/Biz/Preset/IPresetChangedListener.hpp"
 #include "Slic3r/Domain/Workbench.hpp"
@@ -40,7 +39,6 @@ struct MatDbInteractorProjectContexts;
 
 class MatDbInteractor final :
     public Preset::IPresetChangedListener,
-    public ConnectPrinter::IConnectFavoriteMaterialsListener,
     public IMdb
 {
 public:
@@ -53,8 +51,7 @@ public:
     void query(
         size_t material_index,
         const std::string& q,
-        const std::optional<std::string>& type,
-        bool only_favorites
+        const std::optional<std::string>& type
     );
 
     /**
@@ -96,7 +93,6 @@ public:
     ) override;
     void on_preset_bundles_reloaded() override;
 
-    void on_connect_favorite_materials_changed() override;
 
 private:
     const Domain::Preset::SelectedPreset& selected_preset() const;

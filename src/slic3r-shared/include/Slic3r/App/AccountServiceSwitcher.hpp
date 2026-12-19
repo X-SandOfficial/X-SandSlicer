@@ -99,7 +99,7 @@ public:
     /**
      * @brief Enables the services and makes one active, as one change.
      */
-    void enable_services(bool prusa_account, bool connect_local, AccountService active);
+    void enable_services(bool connect_local, AccountService active);
 
     /**
      * @brief Uses a Prusa Connect on-premise server (a normalized URL) and makes that service the
@@ -140,7 +140,6 @@ private:
     AppConfigInteractor& m_app_config_interactor;
     Backend m_backend;
     Applied m_applied;
-    bool m_prusa_account_enabled{false};
     bool m_connect_local_enabled{false};
     int m_open_changes{0};
     bool m_settings_written{false};

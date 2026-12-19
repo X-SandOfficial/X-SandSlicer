@@ -18,8 +18,8 @@ namespace Slic3r::App::Browser {
 /**
  * @brief What the Connect tab does whatever service it shows: it loads the Connect page when
  * signed in and a logged-out page otherwise, keeps the navigation on the service, and replaces a
- * page the web view engine cannot run. BrowserLogicConnectPage shows Prusa Connect,
- * BrowserLogicConnectLocalPage a Prusa Connect Local server.
+ * page the web view engine cannot run. BrowserLogicConnectLocalPage shows a Prusa Connect Local
+ * server.
  */
 class AbstractConnectPageLogic : public AbstractBrowserLogic, public AbstractConnectRequestHandler
 {

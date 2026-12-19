@@ -6,41 +6,9 @@
 
 namespace Slic3r::Biz::UserAccount::TokenStore {
 
-struct StoreData {
-    std::string access_token;
-    std::string refresh_token;
-    std::string shared_session_key;
-    std::string next_timeout;
-    std::string master_pid;
-    bool malformed{false};
-};
-
 /**
- * @brief Saves secret to store.
- * @return true if secret was saved successfully.
- */
-bool save_tokens(const StoreData& secrets);
-
-/**
- * @brief Loads secret from store.
- * @return true if the store could be read. A broken record still returns true, see StoreData::malformed.
- */
-bool load_tokens(StoreData& result);
-
-
-/**
- * @brief Saves empty secret to store. Used when App should load without using User Account by settings.
- */
-void reset();
-
-/**
- * @brief reset() and clear_connect_local_credential(): no account of either service mode is kept.
- */
-void reset_all_modes();
-
-/**
- * @brief The credential of a Connect Local app pairing (Connect Local). Kept in its own store as
- * token|credential_id|expires_at|server_url, apart from the Prusa Account tokens.
+ * @brief The credential of a Connect Local app pairing. Kept in its own store as
+ * token|credential_id|expires_at|server_url.
  */
 struct ConnectLocalCredential
 {

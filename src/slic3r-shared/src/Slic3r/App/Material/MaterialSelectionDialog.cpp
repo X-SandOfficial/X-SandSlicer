@@ -75,8 +75,7 @@ void MaterialSelectionDialog::update_material_filter()
         .query(
             m_material_index,
             m_input_text_search_materials->text(),
-            material,
-            m_only_favorite_materials_button->checked()
+            material
         );
 }
 
@@ -226,7 +225,6 @@ void MaterialSelectionDialog::close_action()
 
 void MaterialSelectionDialog::on_about_to_show()
 {
-    m_project_interactor.connect_favorite_material_service().request_refresh();
 }
 
 void MaterialSelectionDialog::on_tab_selected(int current_index)
@@ -468,32 +466,6 @@ void MaterialSelectionDialog::create_page_materials()
     m_input_text_search_materials->callbacks().text_changed = [this]()
     { update_material_filter(); };
 
-    m_only_favorite_materials_button = search_row->emplace_back<LayoutButton>(
-        std::string(),
-        Render::Icon::Star,
-        Biz::_u8L("Filter only favorited items")
-    );
-    m_only_favorite_materials_button->set_width(24_fpx);
-    m_only_favorite_materials_button->set_height(24_fpx);
-    m_only_favorite_materials_button->set_checkable(true);
-    m_only_favorite_materials_button->set_self_align(YGAlignCenter);
-    m_only_favorite_materials_button->callbacks().checked_changed = [this](bool checked)
-    {
-        m_only_favorite_materials_button->set_icon(
-            checked ? Render::Icon::StarSolid : Render::Icon::Star
-        );
-        m_only_favorite_materials_button->set_tooltip(
-            checked ? Biz::_u8L("Show all items") : Biz::_u8L("Filter only favorited items")
-        );
-        update_material_filter();
-        AppServices::instance().app_config_interactor().set_item_value(
-            "matdb_materials_only_favorites",
-            Domain::ConfigValue{checked}
-        );
-    };
-
-    on_app_config_changed("matdb_materials_only_favorites");
-
     m_page_materials->emplace_back<Separator>(Orientation::Horizontal)->set_flex_shrink(0);
 
     Item* scroll_area = m_page_materials->emplace_back<Item>();
@@ -550,15 +522,6 @@ void MaterialSelectionDialog::on_app_config_changed(const std::string& key)
                 .app_config()
                 .get_config_box()
                 .items.find("materials_only_favorites")
-                ->value()
-                .get<bool>()
-        );
-    } else if (key == "matdb_materials_only_favorites") {
-        m_only_favorite_materials_button->set_checked(
-            AppServices::instance()
-                .app_config()
-                .get_config_box()
-                .items.find("matdb_materials_only_favorites")
                 ->value()
                 .get<bool>()
         );

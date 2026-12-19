@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Slic3r/Biz/ConnectPrinter/ConnectFavoriteMaterialService.hpp"
 #include "Slic3r/Biz/ConnectPrinter/ConnectPrinter.hpp"
 #include "Slic3r/Biz/ConnectPrinter/ConnectPrinterUpdates.hpp"
 #include "Slic3r/Biz/Platform/IMainThreadDispatcher.hpp"
@@ -24,8 +23,7 @@ namespace Slic3r::Biz::ConnectPrinter {
 
 /**
  * @brief Owns the current Prusa Connect printers, kept up to date from the printer list endpoint
- * and an IConnectPrinterUpdates: MQTT where the server offers it, polling otherwise (Prusa
- * Connect Local). Main thread only.
+ * and an IConnectPrinterUpdates that polls the local server. Main thread only.
  */
 class ConnectPrinterService final :
     public UserAccount::IUserAccountListener,
@@ -50,8 +48,6 @@ public:
 
     const ConnectPrinter* find(const std::string& uuid) const;
 
-    ConnectFavoriteMaterialService& favorite_material_service();
-    const ConnectFavoriteMaterialService& favorite_material_service() const;
 
     /// Fetches the printer list and applies it to the service. All callbacks run on a worker thread.
     void fetch_printer_list(
@@ -74,7 +70,7 @@ public:
     void on_user_account_logged_out() override;
 
 private:
-    /** @brief MQTT when the service config has a broker, polling otherwise. */
+    /** @brief Polls the local server for printer updates. */
     std::unique_ptr<IConnectPrinterUpdates> create_updates();
     void start_updates();
     void stop_updates();
@@ -89,7 +85,6 @@ private:
     UserAccount::UserAccountInteractor& m_user_account_interactor;
 
     std::vector<ConnectPrinter> m_printers;
-    ConnectFavoriteMaterialService m_favorite_material_service;
     std::unique_ptr<IConnectPrinterUpdates> m_updates;
     std::string m_updates_access_token;
     size_t m_session_generation{0};

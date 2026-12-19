@@ -186,15 +186,6 @@ void WebViewPanel::on_user_account_will_refresh()
     DEBUG_ASSERT(b, "False return value signals Veto which cannot be done here.");
 }
 
-void WebViewPanel::on_printables_secret_token(const std::string& body)
-{
-    if (!m_host) {
-        return;
-    }
-    [[maybe_unused]] bool b = process_logic_command_vector(m_logic->on_printables_secret_token(body));
-    DEBUG_ASSERT(b, "False return value signals Veto which cannot be done here.");
-}
-
 void WebViewPanel::load_url(const wxString& url)
 {
     wxWebView* web_view = m_host.get();
@@ -426,7 +417,7 @@ void WebViewPanel::on_idle(wxIdleEvent& evt)
     bool is_busy = web_view->IsBusy();
 
     // The busy cursor on webview is switched off on Linux.
-    // Because m_browser->IsBusy() is almost always true on Printables / Connect.
+    // Because m_browser->IsBusy() is almost always true on Connect.
 #ifndef __linux__
     if (m_shown) {
         // Use window-specific SetCursor instead of global wxSetCursor to allow parent frame resizing

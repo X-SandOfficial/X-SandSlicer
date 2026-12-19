@@ -3,7 +3,6 @@
 #include "Slic3r/App/AccountServiceSwitcher.hpp"
 #include "Slic3r/App/AppConfig.hpp"
 #include "Slic3r/App/AppConfigInteractor.hpp"
-#include "Slic3r/App/Browser/BrowserLogicLogInRedirect.hpp"
 #include "Slic3r/App/IDialogManager.hpp"
 #include "Slic3r/App/Yoga/ButtonGroup.hpp"
 #include "Slic3r/App/Yoga/Circle.hpp"
@@ -459,7 +458,7 @@ ItemPtr create_online_button_content()
     title->set_font_size(18_fpx);
 
     result->emplace_back<Paragraph>(
-        Biz::_u8L("All online features, automatic updates, and remote printer control."));
+        Biz::_u8L("Automatic updates and online preset sources."));
 
     auto profile_updates_row{result->emplace_back<Item>()};
     profile_updates_row->set_flex_shrink(0);
@@ -469,24 +468,6 @@ ItemPtr create_online_button_content()
     profile_updates_icon->set_width(16_fpx);
     profile_updates_icon->set_height(16_fpx);
     profile_updates_row->emplace_back<Text>(Biz::_u8L("Automatic profile updates"));
-
-    auto printables_row{result->emplace_back<Item>()};
-    printables_row->set_flex_shrink(0);
-    printables_row->set_gap(5_fpx);
-    printables_row->set_align_items(YGAlignCenter);
-    auto printables_icon{printables_row->emplace_back<Icon>(Render::Icon::Printables)};
-    printables_icon->set_width(16_fpx);
-    printables_icon->set_height(16_fpx);
-    printables_row->emplace_back<Text>(Biz::_u8L("Printables database integration"));
-
-    auto connect_row{result->emplace_back<Item>()};
-    connect_row->set_flex_shrink(0);
-    connect_row->set_gap(5_fpx);
-    connect_row->set_align_items(YGAlignCenter);
-    auto connect_icon{connect_row->emplace_back<Icon>(Render::Icon::Connect)};
-    connect_icon->set_width(16_fpx);
-    connect_icon->set_height(16_fpx);
-    connect_row->emplace_back<Text>(Biz::_u8L("Prusa Connect cloud printing"));
 
     return result;
 }
@@ -1195,175 +1176,6 @@ ItemPtr create_sentry_screen(const Theme& theme,
     return result;
 }
 
-class LogInScreen : public Yoga::Item, public Biz::UserAccount::IUserAccountListener
-{
-public:
-    LogInScreen(Biz::ProjectInteractor& project_interactor,
-                std::function<void()> go_to_prev,
-                std::function<void()> go_to_next) :
-        m_project_interactor{project_interactor},
-        m_go_to_prev{go_to_prev},
-        m_go_to_next{go_to_next}
-    {
-        m_project_interactor.user_account_interactor()
-            .add_listener<Biz::UserAccount::IUserAccountListener>(this);
-
-        m_logged_in_layout  = append_item(this, logged_in_layout());
-        m_logged_out_layout = append_item(this, logged_out_layout());
-
-        reload_layout();
-    }
-
-    ~LogInScreen()
-    {
-        m_project_interactor.user_account_interactor()
-            .remove_listener<Biz::UserAccount::IUserAccountListener>(this);
-    }
-
-    void on_user_account_id_success(bool is_refresh, const std::string& username) override
-    {
-        if (!is_refresh) {
-            reload_layout();
-        }
-    };
-
-    void on_user_account_logged_out() override
-    {
-        reload_layout();
-    };
-
-    void on_avatar_downloaded() override
-    {
-        reload_layout(true);
-    };
-
-    void reload_layout(bool reload_image = false)
-    {
-        if (m_project_interactor.user_account_interactor().is_logged_in()) {
-            m_logged_in_layout->set_visible(true);
-            m_logged_out_layout->set_visible(false);
-        } else {
-            m_logged_in_layout->set_visible(false);
-            m_logged_out_layout->set_visible(true);
-        }
-
-        const boost::filesystem::path avatar_image{
-            m_project_interactor.user_account_interactor().avatar()};
-
-        if (boost::filesystem::exists(avatar_image)) {
-            m_logged_out_avatar->set_image(avatar_image.string(), reload_image);
-            m_logged_in_avatar->set_image(avatar_image.string(), reload_image);
-        } else {
-            m_logged_out_avatar->set_image("");
-            m_logged_in_avatar->set_image("");
-        }
-
-        const std::string username{m_project_interactor.user_account_interactor().username()};
-        // TRN {} is a username
-        m_title->set_title(fmt::format(fmt::runtime(Biz::_u8L("Welcome, {}")), username));
-
-        const std::string email{m_project_interactor.user_account_interactor().email()};
-        m_title->set_sub_title(email);
-    }
-
-    ItemPtr logged_out_layout()
-    {
-        auto login{
-            [this]()
-            {
-                AppServices::instance().dialog_manager().show_webview_dialog(
-                    Browser::make_log_in_logic(m_project_interactor.user_account_interactor()),
-                    &m_project_interactor
-                );
-            }
-        };
-
-        const NavigationSetup navigation_setup{
-            .left_button_text     = Biz::_u8L("Back"),
-            .left_button_action   = m_go_to_prev,
-            .center_button_text   = Biz::_u8L("Sign in"),
-            .center_button_action = login,
-            .rigth_button_text    = Biz::_u8L("Skip"),
-            .rigth_button_action  = m_go_to_next,
-        };
-        auto result{std::make_unique<Screen>(navigation_setup)};
-
-        m_logged_out_avatar = result->content()->emplace_back<Icon>(Render::Icon::None);
-        m_logged_out_avatar->set_width(50_fpx);
-        m_logged_out_avatar->set_height(50_fpx);
-        m_logged_out_avatar->set_rounding(25_fpx);
-
-        result->content()->emplace_back<Title>(
-            Biz::_u8L("Sign in to your Prusa Account"),
-            Biz::_u8L(
-                "Click the Sign in button to open an external browser, where you can safely sign in to your Prusa Account."));
-
-        auto note_section{result->content()->emplace_back<Rectangle>()};
-        note_section->set_flex_shrink(0);
-        note_section->set_rounding(10);
-        note_section->set_padding(15_fpx);
-        note_section->set_fill(m_theme->color_imgui(Platform::Color::WindowBgAlternate));
-        note_section->set_gap(15_fpx);
-        note_section->set_width(340_fpx);
-
-        auto label_section{note_section->emplace_back<Item>()};
-        label_section->set_flex_grow(1);
-        label_section->set_orientation(Orientation::Vertical);
-        label_section->set_gap(5_fpx);
-        auto label_title{label_section->emplace_back<Text>(
-            Biz::_u8L("Use Prusa Connect to its full potential"))};
-        label_title->set_font_type(Render::ImguiFontType::Bold);
-        label_section->emplace_back<Paragraph>(
-            Biz::_u8L("Once you sign in, your printers will be automatically synchronized."),
-            std::nullopt,
-            m_theme->color_imgui(Platform::Color::Text, Platform::ColorGroup::Disabled));
-
-        auto icon_area{note_section->emplace_back<Item>()};
-        icon_area->set_flex_shrink(0);
-        icon_area->set_padding({0, 0, 10_fpx, 0});
-        icon_area->set_align_items(YGAlignCenter);
-        icon_area->set_flex_shrink(0);
-        auto connect_icon{icon_area->emplace_back<Icon>(Render::Icon::Connect)};
-        connect_icon->set_width(16_fpx);
-        connect_icon->set_height(16_fpx);
-
-        return result;
-    }
-
-    ItemPtr logged_in_layout()
-    {
-        auto logout{[this]() { m_project_interactor.user_account_interactor().do_log_out(); }};
-        const NavigationSetup navigation_setup{
-            .left_button_text     = Biz::_u8L("Back"),
-            .left_button_action   = m_go_to_prev,
-            .center_button_text   = Biz::_u8L("Continue"),
-            .center_button_action = m_go_to_next,
-            .rigth_button_text    = Biz::_u8L("Sign out"),
-            .rigth_button_action  = logout,
-        };
-        auto result{std::make_unique<Screen>(navigation_setup)};
-
-        m_logged_in_avatar = result->content()->emplace_back<Icon>(Render::Icon::None);
-        m_logged_in_avatar->set_width(50_fpx);
-        m_logged_in_avatar->set_height(50_fpx);
-        m_logged_in_avatar->set_rounding(25_fpx);
-
-        m_title = result->content()->emplace_back<Title>("");
-
-        return result;
-    }
-
-private:
-    Biz::ProjectInteractor& m_project_interactor;
-    Item* m_logged_in_layout{nullptr};
-    Item* m_logged_out_layout{nullptr};
-    Icon* m_logged_in_avatar{nullptr};
-    Icon* m_logged_out_avatar{nullptr};
-    Title* m_title{nullptr};
-    std::function<void()> m_go_to_prev;
-    std::function<void()> m_go_to_next;
-};
-
 WelcomeDialog::WelcomeDialog(Biz::ProjectInteractor& project_interactor, Navigator& navigator) :
     m_project_interactor{project_interactor}, m_navigator(navigator)
 {
@@ -1409,14 +1221,12 @@ WelcomeDialog::WelcomeDialog(Biz::ProjectInteractor& project_interactor, Navigat
                 if (app_config.is_sentry_available()) {
                     go_to_screen(ASSERT_VAL(m_sentry_screen));
                 } else {
-                    go_to_screen(ASSERT_VAL(m_login_screen));
+                    go_to_screen(ASSERT_VAL(m_printer_screen));
                 }
 
             } else {
                 ASSERT(button == m_offline_button);
                 m_online = false;
-                m_project_interactor.user_account_interactor().do_log_out();
-                m_login_screen->reload_layout();
                 m_printer_screen->disable_printer_sync();
                 go_to_screen(ASSERT_VAL(m_printer_screen));
             }
@@ -1443,35 +1253,14 @@ WelcomeDialog::WelcomeDialog(Biz::ProjectInteractor& project_interactor, Navigat
                         *m_theme,
                         [this](bool sentry_enabled) { m_sentry_enabled = sentry_enabled; },
                         [this]() { go_to_screen(ASSERT_VAL(m_online_decision_screen)); },
-                        [this]() { go_to_screen(ASSERT_VAL(m_login_screen)); }));
-
-    m_login_screen = m_content->emplace_back<LogInScreen>(
-        m_project_interactor,
-        [this]()
-        {
-            auto& app_config{AppServices::instance().app_config()};
-            if (app_config.is_sentry_available()) {
-                go_to_screen(ASSERT_VAL(m_sentry_screen));
-            } else {
-                go_to_screen(ASSERT_VAL(m_online_decision_screen));
-            }
-        },
-        [this]()
-        {
-            m_printer_screen->sync_printers();
-            go_to_screen(ASSERT_VAL(m_printer_screen));
-        });
+                        [this]() { go_to_screen(ASSERT_VAL(m_printer_screen)); }));
 
     m_printer_screen = m_content->emplace_back<PrinterScreen>(
         project_interactor,
         *m_theme,
         [this]()
         {
-            if (m_online) {
-                go_to_screen(ASSERT_VAL(m_login_screen));
-            } else {
-                go_to_screen(ASSERT_VAL(m_online_decision_screen));
-            }
+            go_to_screen(ASSERT_VAL(m_online_decision_screen));
         },
         [this](const std::vector<PrinterToAdd>& printers) { finalize(printers); },
         [this](bool hide) { m_top_bar->set_visible(!hide); });
@@ -1552,7 +1341,7 @@ void WelcomeDialog::reload_top_bar()
         const Item* screen{m_content->items().at(i)};
 
         if (!m_online) {
-            if (screen == m_sentry_screen || screen == m_login_screen) {
+            if (screen == m_sentry_screen) {
                 continue;
             }
         }
@@ -1597,10 +1386,9 @@ void WelcomeDialog::sync_config() const
     auto& app_config{AppServices::instance().app_config()};
     auto& app_config_interactor{AppServices::instance().app_config_interactor()};
     if (app_config.is_webkit_available()) {
-        app_config_interactor.set_item_value("enable_printables", Domain::ConfigValue{m_online});
         AppServices::instance()
             .account_service_switcher()
-            .enable_services(m_online, true, AccountService::PrusaAccount);
+            .enable_services(m_online, AccountService::ConnectLocal);
     }
 
     if (app_config.is_sentry_available()) {

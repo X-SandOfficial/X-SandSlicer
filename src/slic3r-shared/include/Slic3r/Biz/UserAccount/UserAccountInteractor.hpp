@@ -61,22 +61,6 @@ public:
     void do_log_out();
 
     /**
-     * @brief Returns url to be displayed in browser for logging in.
-     * @param lang_code Language code for localization. 2 letters.
-     * @param generate_code_verifier If true, code verifier is generated and stored for later use. If false, older verifier is used. Should be false if service is not Prusa Account.
-     * @param service Service that user selected to log in with. Returned url will be redirecting to the service. Default empty service is Prusa Account log in.
-     * Use case: User selects "log in" - this function is called to get url to be displayed in dialog.
-     * There user selects "Google" - This function is called with "Google" as service and returns url to be displayed in external browser.
-     */
-    std::string
-    on_log_in_request(const std::string& lang_code, bool generate_code_verifier, const std::string& service = std::string());
-
-    /**
-     * @brief Passes code from browser to finish logging in.
-     */
-    void on_log_in_code_response(const std::string& url_message);
-
-    /**
      * @brief Returns true if logging in is finalized.
      */
     bool is_logged_in() const;
@@ -126,10 +110,7 @@ public:
     void on_action_success(ActionSuccessType success_type, std::string body) override;
     void on_action_fail(ActionFailType fail_type, std::string body) override;
     void on_enqueued_refresh() override;
-    void on_new_refresh_time(long long exp) override;
-    void on_race_lost(const std::string& body) override;
     void on_logged_out(bool notify_owner, bool was_logged_in) override;
-    void on_printables_secret_token(const std::string& body) override;
 
     std::string access_token() const;
 
@@ -147,13 +128,6 @@ public:
 
     std::string user_id() const;
 
-    void request_printables_secret_token();
-
-    /**
-     * @brief Whether the account is a Prusa Account (see
-     * IUserAccountCommunication::is_prusa_account()). False when disabled or with Connect Local.
-     */
-    bool has_prusa_account() const;
 
     /**
      * @brief Whether the account is a Prusa Connect Local one: it signs in by app pairing and its

@@ -14,7 +14,7 @@ struct FileDownloadFailed : std::runtime_error
 };
 
 /**
- * @brief Turns an untrusted name (from URL, HTTP headers or Printables) into a plain file name
+ * @brief Turns an untrusted name (from URL or HTTP headers) into a plain file name
  * without any path components. Returns an empty string if no usable name remains.
  */
 std::string sanitize_filename(const std::string& filename);

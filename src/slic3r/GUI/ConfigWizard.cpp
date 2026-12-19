@@ -10,7 +10,6 @@
 // FIXME: extract absolute units -> em
 
 #include "ConfigWizard_private.hpp"
-#include "ConfigWizardWebViewPage.hpp"
 
 #include <algorithm>
 #include <numeric>
@@ -1537,269 +1536,6 @@ PageUpdate::PageUpdate(ConfigWizard *parent)
 
 
 
-namespace DownloaderUtils
-{
-namespace {
-#ifdef _WIN32
-    wxString get_downloads_path()
-    {
-        wxString ret;
-        PWSTR path = NULL;
-        HRESULT hr = SHGetKnownFolderPath(FOLDERID_Downloads, 0, NULL, &path);
-        if (SUCCEEDED(hr)) {
-            ret = wxString(path);
-        }
-        CoTaskMemFree(path);
-        return ret;
-    }
-#elif  __APPLE__
-    wxString get_downloads_path()
-    {
-        // call objective-c implementation
-        return wxString::FromUTF8(get_downloads_path_mac());
-    }
-#else
-    wxString get_downloads_path()
-    {
-        wxString command = "xdg-user-dir DOWNLOAD";
-        wxArrayString output;
-        GUI::desktop_execute_get_result(command, output);
-        if (output.GetCount() > 0) {
-            return output[0];
-        }
-        return wxString();
-    }
-#endif
- }
-Worker::Worker(wxWindow* parent)
-: wxBoxSizer(wxHORIZONTAL)
-, m_parent(parent)
-{
-    m_input_path = new wxTextCtrl(m_parent, wxID_ANY);
-    set_path_name(get_app_config()->get("url_downloader_dest"));
-
-    auto* path_label = new wxStaticText(m_parent, wxID_ANY, _L("Download path") + ":");
-
-    this->Add(path_label, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
-    this->Add(m_input_path, 1, wxEXPAND | wxTOP | wxLEFT | wxRIGHT, 5);
-
-    auto* button_path = new wxButton(m_parent, wxID_ANY, _L("Browse"));
-    wxGetApp().SetWindowVariantForButton(button_path);
-    this->Add(button_path, 0, wxEXPAND | wxTOP | wxLEFT, 5);
-    button_path->Bind(wxEVT_BUTTON, [this](wxCommandEvent& event) {
-        boost::filesystem::path chosen_dest(into_u8(m_input_path->GetValue()));
-
-        wxDirDialog dialog(m_parent, _L("Choose folder") + ":", chosen_dest.string() );
-        if (dialog.ShowModal() == wxID_OK)
-            this->m_input_path->SetValue(dialog.GetPath());
-    });
-
-    for (wxSizerItem* item : this->GetChildren())
-        if (item->IsWindow()) {
-            wxWindow* win = item->GetWindow();
-            wxGetApp().UpdateDarkUI(win);
-        }
-}
-
-void Worker::set_path_name(wxString path)
-{
-    if (path.empty())
-        path = boost::nowide::widen(get_app_config()->get("url_downloader_dest"));
-
-    if (path.empty()) {
-        // What should be default path? Each system has Downloads folder, that could be good one.
-        // Other would be program location folder - not so good: access rights, apple bin is inside bundle...
-        // default_path = boost::dll::program_location().parent_path().string();
-        path = get_downloads_path();
-    }
-
-    m_input_path->SetValue(path);
-}
-
-void Worker::set_path_name(const std::string& name)
-{
-    if (!m_input_path)
-        return;
-
-    set_path_name(boost::nowide::widen(name));
-}
-
-} // DownLoader
-
-PageDownloader::PageDownloader(ConfigWizard* parent)
-    : ConfigWizardPage(parent, _L("Downloads from URL"), _L("Downloads"))
-{
-    const AppConfig* app_config = wxGetApp().app_config;
-    auto boldfont = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
-    boldfont.SetWeight(wxFONTWEIGHT_BOLD);
-
-    append_spacer(VERTICAL_SPACING);
-
-    auto* box_allow_downloads = new wxCheckBox(this, wxID_ANY, _L("Allow built-in downloader"));
-    // TODO: Do we want it like this? The downloader is allowed for very first time the wizard is run. 
-    bool box_allow_value = (app_config->has("downloader_url_registered") ? app_config->get_bool("downloader_url_registered") : true);
-    box_allow_downloads->SetValue(box_allow_value);
-    append(box_allow_downloads);
-
-    // append info line with link on printables.com
-    {
-        const int em = parent->em_unit();
-        wxHtmlWindow* html_window = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(60 * em, 5 * em), wxHW_SCROLLBAR_NEVER);
-
-        html_window->Bind(wxEVT_HTML_LINK_CLICKED, [](wxHtmlLinkEvent& event) {
-            wxGetApp().open_browser_with_warning_dialog(event.GetLinkInfo().GetHref());
-            event.Skip(false);
-            });
-
-        append(html_window);
-
-        const auto text_clr = wxGetApp().get_label_clr_default();
-        const auto bgr_clr_str = wxGetApp().get_html_bg_color(parent);
-        const auto text_clr_str = encode_color(ColorRGB(text_clr.Red(), text_clr.Green(), text_clr.Blue()));
-
-        const wxString link = format_wxstr("<a href = \"%1%\">%1%</a>", "printables.com");
-
-        // TRN ConfigWizard : Downloader : %1% = "printables.com", %2% = "X-SandSlicer"
-        const wxString main_text = format_wxstr(_L("If enabled, you will be able to open models from the %1% "
-                                                   "online database with a single click (using a %2% logo button)."
-        ), link, SLIC3R_APP_NAME);
-
-        const wxFont& font = this->GetFont();
-        const int fs = font.GetPointSize();
-        int size[] = { fs,fs,fs,fs,fs,fs,fs };
-        html_window->SetFonts(font.GetFaceName(), font.GetFaceName(), size);
-
-        html_window->SetPage(format_wxstr(
-            "<html><body bgcolor=%1% link=%2%>"
-            "<font color=%2% size=\"3\">%3%</font>"
-            "</body></html>"
-            , bgr_clr_str
-            , text_clr_str
-            , main_text
-        ));
-    }
-
-#if defined(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION) 
-    append_text(wxString::Format(_L(
-        "On Linux systems the process of registration also creates desktop integration files for this version of application."
-    )));
-#endif //(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION)
-
-    box_allow_downloads->Bind(wxEVT_CHECKBOX, [this](wxCommandEvent& event) { this->m_downloader->allow(event.IsChecked()); });
-
-    m_downloader = new DownloaderUtils::Worker(this);
-    append(m_downloader);
-    m_downloader->allow(box_allow_value);
-}
-
-bool PageDownloader::on_finish_downloader() const
-{
-    return m_downloader->on_finish();
-}
-
-#ifdef __linux__
-bool DownloaderUtils::Worker::perform_registration_linux = false;
-#endif // __linux__
-
-bool DownloaderUtils::Worker::perform_download_register(const std::string& path)
-{
-    boost::filesystem::path aux_dest (path);
-    boost::system::error_code ec;
-    boost::filesystem::path chosen_dest = boost::filesystem::absolute(aux_dest, ec);
-    if(ec)
-        chosen_dest = aux_dest;
-    ec.clear();
-    if (chosen_dest.empty() || !boost::filesystem::is_directory(chosen_dest, ec) || ec) {
-        std::string err_msg = GUI::format("%1%\n\n%2%",_L("Chosen directory for downloads does not exist.") ,chosen_dest.string());
-        BOOST_LOG_TRIVIAL(error) << err_msg;
-        show_error(/*m_parent*/ nullptr, err_msg);
-        return false;
-    }
-    BOOST_LOG_TRIVIAL(info) << "Downloader registration: Directory for downloads: " << chosen_dest.string();
-    wxGetApp().app_config->set("url_downloader_dest", chosen_dest.string());
-    return perform_url_register();
-}
-bool DownloaderUtils::Worker::perform_url_register()
-{
-#ifdef _WIN32
-    // Registry key creation for "X-SandSlicer://" URL
-
-    boost::filesystem::path binary_path(boost::filesystem::canonical(boost::dll::program_location()));
-    // the path to binary needs to be correctly saved in string with respect to localized characters
-    wxString wbinary = wxString::FromUTF8(binary_path.string());
-    std::string binary_string = (boost::format("%1%") % wbinary).str();
-    BOOST_LOG_TRIVIAL(info) << "Downloader registration: Path of binary: " << binary_string;
-
-    //std::string key_string = "\"" + binary_string + "\" \"-u\" \"%1\"";
-    //std::string key_string = "\"" + binary_string + "\" \"%1\"";
-    std::string key_string = "\"" + binary_string + "\" \"--single-instance\" \"%1\"";
-
-    wxRegKey key_first(wxRegKey::HKCU, "Software\\Classes\\X-SandSlicer");
-    wxRegKey key_full(wxRegKey::HKCU, "Software\\Classes\\X-SandSlicer\\shell\\open\\command");
-    if (!key_first.Exists()) {
-        key_first.Create(false);
-    }
-    key_first.SetValue("URL Protocol", "");
-
-    if (!key_full.Exists()) {
-        key_full.Create(false);
-    }
-    //key_full = "\"C:\\Program Files\\Prusa3D\\X-SandSlicer\\prusa-slicer-console.exe\" \"%1\"";
-    key_full = key_string;
-#elif __APPLE__
-    // Apple registers for custom url in info.plist thus it has to be already registered since build.
-    // The url will always trigger opening of X-SandSlicer and we have to check that user has allowed it. (GUI_App::MacOpenURL is the triggered method)
-#elif defined(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION) 
-    // the performation should be called later during desktop integration
-    perform_registration_linux = true;
-#endif
-    return true;
-}
-
-void DownloaderUtils::Worker::deregister()
-{
-#ifdef _WIN32
-    std::string key_string = "";
-    wxRegKey key_full(wxRegKey::HKCU, "Software\\Classes\\X-SandSlicer\\shell\\open\\command");
-    if (!key_full.Exists()) {
-        return;
-    }
-    key_full = key_string;
-#elif __APPLE__
-    // TODO
-#elif defined(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION) 
-    BOOST_LOG_TRIVIAL(debug) << "DesktopIntegrationDialog::undo_downloader_registration";
-    DesktopIntegrationDialog::undo_downloader_registration();
-    perform_registration_linux = false;
-#endif
-}
-
-bool DownloaderUtils::Worker::on_finish() {
-    AppConfig* app_config = wxGetApp().app_config;
-    bool ac_value = app_config->get_bool("downloader_url_registered");
-    BOOST_LOG_TRIVIAL(debug) << "PageDownloader::on_finish_downloader ac_value " << ac_value << " downloader_checked " << downloader_checked;
-    if (ac_value && downloader_checked) {
-        // already registered but we need to do it again
-        if (!perform_download_register(GUI::into_u8(path_name())))
-            return false;
-        app_config->set("downloader_url_registered", "1");
-    } else if (!ac_value && downloader_checked) {
-        // register
-        if (!perform_download_register(GUI::into_u8(path_name())))
-            return false;
-        app_config->set("downloader_url_registered", "1");
-    } else if (ac_value && !downloader_checked) {
-        // deregister, downloads are banned now  
-        deregister();
-        app_config->set("downloader_url_registered", "0");
-    } /*else if (!ac_value && !downloader_checked) {
-        // not registered and we dont want to do it
-        // do not deregister as other instance might be registered
-    } */
-    return true;
-}
-
-
 PageReloadFromDisk::PageReloadFromDisk(ConfigWizard* parent)
     : ConfigWizardPage(parent, _L("Reload from disk"), _L("Reload from disk"))
     , full_pathnames(false)
@@ -2636,7 +2372,6 @@ void ConfigWizard::priv::load_pages()
             index->add_page(page_sla_materials);
 
         index->add_page(page_update);
-        index->add_page(page_downloader);
         index->add_page(page_reload_from_disk);
     #ifdef _WIN32
         index->add_page(page_files_association);
@@ -3118,11 +2853,6 @@ bool ConfigWizard::priv::on_bnt_finish()
 {
     wxBusyCursor wait;
 
-    if (!page_downloader->on_finish_downloader()) {
-        index->go_to(page_downloader);
-        return false;
-    }
-
     /* If some printers were added/deleted, but related MaterialPage wasn't activated,
      * than last changes wouldn't be updated for filaments/materials.
      * SO, do that before check_and_install_missing_materials()
@@ -3412,11 +3142,9 @@ bool ConfigWizard::priv::apply_config(AppConfig *app_config, PresetBundle *prese
 
 #if defined(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION)
     // Desktop integration on Linux
-    BOOST_LOG_TRIVIAL(debug) << "ConfigWizard::priv::apply_config integrate_desktop" << page_welcome->integrate_desktop()  << " perform_registration_linux " << DownloaderUtils::Worker::perform_registration_linux;
+    BOOST_LOG_TRIVIAL(debug) << "ConfigWizard::priv::apply_config integrate_desktop" << page_welcome->integrate_desktop();
     if (page_welcome->integrate_desktop())
         DesktopIntegrationDialog::perform_desktop_integration();
-    if (DownloaderUtils::Worker::perform_registration_linux)
-        DesktopIntegrationDialog::perform_downloader_desktop_integration();
 #endif //(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION)
 
     // Decide whether to create snapshot based on run_reason and the reset profile checkbox
@@ -3994,7 +3722,6 @@ ConfigWizard::ConfigWizard(wxWindow *parent)
     wxGetApp().SetWindowVariantForButton(p->btn_cancel);
 
     p->add_page(p->page_welcome = new PageWelcome(this));
-    p->add_page(p->page_login = new ConfigWizardWebViewPage(this));
     p->add_page(p->page_update_manager = new PageUpdateManager(this));
 
     // other pages will be loaded later after confirm repositories selection
@@ -4003,7 +3730,6 @@ ConfigWizard::ConfigWizard(wxWindow *parent)
     p->index->go_to(size_t{ 0 });
     
     p->add_page(p->page_update   = new PageUpdate(this));
-    p->add_page(p->page_downloader = new PageDownloader(this));
     p->add_page(p->page_reload_from_disk = new PageReloadFromDisk(this));
 #ifdef _WIN32
     p->add_page(p->page_files_association = new PageFilesAssociation(this));

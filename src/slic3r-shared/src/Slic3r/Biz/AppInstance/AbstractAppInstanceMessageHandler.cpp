@@ -42,8 +42,6 @@ AbstractAppInstanceMessageHandler::AbstractAppInstanceMessageHandler(
 {
     m_message_handlers["CLI"] = [this](const std::string& data) //
     { handle_message_type_cli(data); };
-    m_message_handlers["LOGIN"] = [this](const std::string& data)
-    { handle_message_type_login(data); };
     m_message_handlers["STORE_READ"] = [this](const std::string& data)
     { handle_message_type_store_read(data); };
     m_message_handlers["OTHER_CLOSING"] = [this](const std::string& data)
@@ -101,9 +99,6 @@ void AbstractAppInstanceMessageHandler::handle_message_type_cli(const std::strin
     SPDLOG_INFO(__FUNCTION__);
     const bool is_primary =
         Biz::Platform::PlatformServices::instance().single_instance_checker().is_primary_instance();
-    // Note: login URLs (X-SandSlicer://login) are handled on EVERY instance, because the login code
-    // must reach the instance that initiated the login (which may not be the primary). File paths
-    // and X-SandSlicer://open are single-instance actions and are handled only on the primary.
     std::vector<std::string> args;
     bool parsed = Algorithms::unescape_strings_cstyle(data, args);
     assert(parsed);
@@ -115,14 +110,7 @@ void AbstractAppInstanceMessageHandler::handle_message_type_cli(const std::strin
     }
 
     std::vector<boost::filesystem::path> paths;
-    std::vector<std::string> downloads;
-    bool has_login_arg = false;
     for (auto it = args.begin(); it != args.end(); ++it) {
-        if (it->rfind("X-SandSlicer://login", 0) == 0) {
-            has_login_arg = true;
-            dispatch_login(*it);
-            continue;
-        }
         // Everything below is a single-instance action - only the primary instance acts on it.
         if (!is_primary) {
             continue;
@@ -130,13 +118,7 @@ void AbstractAppInstanceMessageHandler::handle_message_type_cli(const std::strin
         boost::filesystem::path p = get_path(*it);
         if (!p.string().empty()) {
             paths.emplace_back(p);
-        } else if (it->rfind("X-SandSlicer://open", 0) == 0) {
-            downloads.emplace_back(*it);
         }
-    }
-
-    if (is_primary && has_login_arg) {
-        multicast_message("LOGIN", data);
     }
 
     if (!paths.empty()) {
@@ -150,50 +132,6 @@ void AbstractAppInstanceMessageHandler::handle_message_type_cli(const std::strin
             }
         );
     }
-    if (!downloads.empty()) {
-        std::lock_guard<std::mutex> lock(m_dispatcher_mutex);
-        m_dispatcher.dispatch_on_main_thread(
-            [this, downloads = std::move(downloads)]()
-            {
-                invoke_listeners<Platform::IAppInstanceMessageContentListener>(
-                    [&downloads](auto* listener) { listener->on_download_models(downloads); }
-                );
-            }
-        );
-    }
-}
-
-void AbstractAppInstanceMessageHandler::handle_message_type_login(const std::string& data)
-{
-    std::vector<std::string> args;
-    bool parsed = Algorithms::unescape_strings_cstyle(data, args);
-    assert(parsed);
-    if (!parsed) {
-        SPDLOG_ERROR(
-            "login message from other instance is incorrectly formatted: {}",
-            redact_app_urls(data)
-        );
-        return;
-    }
-    for (const std::string& arg : args) {
-        if (arg.rfind("X-SandSlicer://login", 0) == 0) {
-            dispatch_login(arg);
-            break;
-        }
-    }
-}
-
-void AbstractAppInstanceMessageHandler::dispatch_login(const std::string& url)
-{
-    std::lock_guard<std::mutex> lock(m_dispatcher_mutex);
-    m_dispatcher.dispatch_on_main_thread(
-        [this, url]()
-        {
-            invoke_listeners<Platform::IAppInstanceMessageContentListener>(
-                [url](auto* listener) { listener->on_login_data(url); }
-            );
-        }
-    );
 }
 
 void AbstractAppInstanceMessageHandler::handle_message_type_store_read(const std::string& data)

@@ -19,8 +19,7 @@ constexpr const char* CONFIRM_SETTING = "confirm_account_service_switch";
 
 bool is_account_service_setting(const std::string& key)
 {
-    return key == "enable_prusa_account"
-        || key == "enable_connect_local"
+    return key == "enable_connect_local"
         || key == "account_service"
         || key == "connect_local_url";
 }
@@ -38,9 +37,9 @@ bool ask_to_sign_out()
         // TRN Title of the question shown before the account service is changed.
         Biz::_u8L("Change account service"),
         fmt::format(
-            // TRN {} is the service the person is signed in to, e.g. Prusa Account.
+            // TRN {} is the local Connect service the person is signed in to.
             fmt::runtime(Biz::_u8L("You are signed in to {}. Continuing signs you out. Continue?")),
-            account_service_name()
+            connect_service_name()
         ),
         Biz::_u8L("Don't ask again"),
         [&confirmed](bool answer) { confirmed = answer; },
@@ -64,7 +63,6 @@ AccountServiceSwitcher::AccountServiceSwitcher(
     m_app_config_interactor(app_config_interactor),
     m_backend(std::move(backend)),
     m_applied(configured()),
-    m_prusa_account_enabled(app_config.get<bool>("enable_prusa_account")),
     m_connect_local_enabled(app_config.get<bool>("enable_connect_local"))
 {
     m_app_config_interactor.add_listener<IAppConfigChangedListener>(this);
@@ -99,13 +97,11 @@ bool AccountServiceSwitcher::choose(AccountService service)
 }
 
 void AccountServiceSwitcher::
-    enable_services(bool prusa_account, bool connect_local, AccountService active)
+    enable_services(bool connect_local, AccountService active)
 {
     as_one_change(
         [&]()
         {
-            m_app_config_interactor
-                .set_item_value("enable_prusa_account", Domain::ConfigValue(prusa_account));
             m_app_config_interactor.set_item_value(
                 "enable_connect_local",
                 Domain::ConfigValue(connect_local)
@@ -160,14 +156,11 @@ void AccountServiceSwitcher::apply()
 
     const Applied target       = configured();
     const bool usable          = m_app_config.is_account_usable();
-    const bool prusa_account   = m_app_config.get<bool>("enable_prusa_account");
     const bool connect_local   = m_app_config.get<bool>("enable_connect_local");
 
     AccountServiceChange change;
     change.service_changed          = !(target == m_applied);
-    change.enabled_services_changed = prusa_account != m_prusa_account_enabled
-        || connect_local != m_connect_local_enabled;
-    m_prusa_account_enabled = prusa_account;
+    change.enabled_services_changed = connect_local != m_connect_local_enabled;
     m_connect_local_enabled = connect_local;
     const bool service_changed = change.service_changed;
 

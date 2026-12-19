@@ -92,36 +92,6 @@ void UserAccountSessionDispatchBase::dispatch_enqueued_refresh()
     );
 }
 
-void UserAccountSessionDispatchBase::dispatch_new_refresh_time(long long exp)
-{
-    // User Account could be turned off during runtime, which destroys most of its objects including this one.
-    std::weak_ptr<bool> weak_token = m_lifetime_token;
-    m_dispatcher.dispatch_on_main_thread(
-        [this, weak_token, exp]()
-        {
-            if (!weak_token.lock()) return;
-            this->invoke_listeners<IUserAccountSessionListener>(
-                [exp](auto* listener) { listener->on_new_refresh_time(exp); }
-            );
-        }
-    );
-}
-
-void UserAccountSessionDispatchBase::dispatch_race_lost(const std::string& body)
-{
-    // User Account could be turned off during runtime, which destroys most of its objects including this one.
-    std::weak_ptr<bool> weak_token = m_lifetime_token;
-    m_dispatcher.dispatch_on_main_thread(
-        [this, weak_token, body]()
-        {
-            if (!weak_token.lock()) return;
-            this->invoke_listeners<IUserAccountSessionListener>(
-                [body](auto* listener) { listener->on_race_lost(body); }
-            );
-        }
-    );
-}
-
 void UserAccountSessionDispatchBase::dispatch_logged_out(bool notify_owner, bool was_logged_in)
 {
     // User Account could be turned off during runtime, which destroys most of its objects including this one.
@@ -133,21 +103,6 @@ void UserAccountSessionDispatchBase::dispatch_logged_out(bool notify_owner, bool
             this->invoke_listeners<IUserAccountSessionListener>(
                 [notify_owner, was_logged_in](auto* listener)
                 { listener->on_logged_out(notify_owner, was_logged_in); }
-            );
-        }
-    );
-}
-
-void UserAccountSessionDispatchBase::dispatch_printables_secret_token(const std::string& body)
-{
-    // User Account could be turned off during runtime, which destroys most of its objects including this one.
-    std::weak_ptr<bool> weak_token = m_lifetime_token;
-    m_dispatcher.dispatch_on_main_thread(
-        [this, weak_token, body]()
-        {
-            if (!weak_token.lock()) return;
-            this->invoke_listeners<IUserAccountSessionListener>(
-                [body](auto* listener) { listener->on_printables_secret_token(body); }
             );
         }
     );

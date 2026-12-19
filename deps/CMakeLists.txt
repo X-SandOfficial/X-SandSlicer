@@ -35,7 +35,7 @@ option(BUILD_SHARED_LIBS "Build shared libraries instead of static (experimental
 set(${PROJECT_NAME}_PACKAGE_EXCLUDES "" CACHE STRING "Exclude packages matching this regex pattern")
 option(${PROJECT_NAME}_MINIMAL "Build only dependencies needed for the slicer and local print-host uploads" ON)
 if (${PROJECT_NAME}_MINIMAL)
-  set(${PROJECT_NAME}_PACKAGE_EXCLUDES "Paho|Pahocpp|sentry|webview2|WebView2|Tracy|SPNAV|OCCT|Catch2|Trumpeloeil|z3|yamlCpp" CACHE STRING
+  set(${PROJECT_NAME}_PACKAGE_EXCLUDES "sentry|webview2|WebView2|Tracy|SPNAV|OCCT|Catch2|Trumpeloeil|z3|yamlCpp" CACHE STRING
       "Exclude packages matching this regex pattern" FORCE)
 endif()
 

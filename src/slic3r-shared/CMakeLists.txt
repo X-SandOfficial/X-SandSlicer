@@ -454,8 +454,6 @@ set(SLIC3R_SHARED_FILES
         include/Slic3r/App/Browser/AbstractBrowserLogicCommandHandler.hpp
         include/Slic3r/App/Browser/AbstractBrowserLogic.hpp
         include/Slic3r/App/Browser/AbstractUploadBrowserLogic.hpp
-        include/Slic3r/App/Browser/BrowserLogicLogIn.hpp
-        src/Slic3r/App/Browser/BrowserLogicLogIn.cpp
         include/Slic3r/App/Browser/BrowserLogicConnectSelect.hpp
         src/Slic3r/App/Browser/BrowserLogicConnectSelect.cpp
         include/Slic3r/App/Browser/AbstractConnectRequestHandler.hpp
@@ -467,22 +465,12 @@ set(SLIC3R_SHARED_FILES
         src/Slic3r/App/Browser/ConnectNavigationLock.cpp
         include/Slic3r/App/Browser/AbstractConnectPageLogic.hpp
         src/Slic3r/App/Browser/AbstractConnectPageLogic.cpp
-        include/Slic3r/App/Browser/BrowserLogicConnectPage.hpp
-        src/Slic3r/App/Browser/BrowserLogicConnectPage.cpp
         include/Slic3r/App/Browser/BrowserLogicConnectLocalPage.hpp
         src/Slic3r/App/Browser/BrowserLogicConnectLocalPage.cpp
-        include/Slic3r/App/Browser/ConnectServiceSwitch.hpp
-        src/Slic3r/App/Browser/ConnectServiceSwitch.cpp
-        include/Slic3r/App/Browser/BrowserLogicPrintables.hpp
-        src/Slic3r/App/Browser/BrowserLogicPrintables.cpp
-        include/Slic3r/App/Browser/BrowserLogicLogInRedirect.hpp
-        src/Slic3r/App/Browser/BrowserLogicLogInRedirect.cpp
         include/Slic3r/App/Browser/BrowserLogicConnectLocalLogIn.hpp
         src/Slic3r/App/Browser/BrowserLogicConnectLocalLogIn.cpp
         include/Slic3r/App/Browser/ConnectLocalSetupLogic.hpp
         src/Slic3r/App/Browser/ConnectLocalSetupLogic.cpp
-        include/Slic3r/App/Browser/BrowserLogicPrintablesToConnect.hpp
-        src/Slic3r/App/Browser/BrowserLogicPrintablesToConnect.cpp
         include/Slic3r/App/Browser/BrowserLogicPhysicalPrinter.hpp
         src/Slic3r/App/Browser/BrowserLogicPhysicalPrinter.cpp
         include/Slic3r/App/Browser/BrowserLogicPluginMarketplace.hpp
@@ -1056,7 +1044,6 @@ set(SLIC3R_SHARED_FILES
         include/Slic3r/Biz/PrintHost/PrintHostOctoPrint.hpp
         include/Slic3r/Biz/PrintHost/PrintHostPrusaLink.hpp
         include/Slic3r/Biz/PrintHost/PrintHostPrusaLinkStorage.hpp
-        include/Slic3r/Biz/PrintHost/PrintHostPrusaConnect.hpp
         include/Slic3r/Biz/PrintHost/PrintHostPrusaConnectLocal.hpp
         include/Slic3r/Biz/PrintHost/PrintHostSL1Host.hpp
         include/Slic3r/Biz/PrintHost/PrintHostMoonraker.hpp
@@ -1073,7 +1060,6 @@ set(SLIC3R_SHARED_FILES
         src/Slic3r/Biz/PrintHost/PrintHostOctoPrint.cpp
         src/Slic3r/Biz/PrintHost/PrintHostPrusaLink.cpp
         src/Slic3r/Biz/PrintHost/PrintHostPrusaLinkStorage.cpp
-        src/Slic3r/Biz/PrintHost/PrintHostPrusaConnect.cpp
         src/Slic3r/Biz/PrintHost/PrintHostPrusaConnectLocal.cpp
         src/Slic3r/Biz/PrintHost/PrintHostSL1Host.cpp
         src/Slic3r/Biz/PrintHost/PrintHostMoonraker.cpp
@@ -1146,7 +1132,6 @@ set(SLIC3R_SHARED_FILES
         include/Slic3r/Biz/UserAccount/IUserAccountActionCallbacks.hpp
         include/Slic3r/Biz/UserAccount/UserAccountInteractor.hpp
         include/Slic3r/Biz/UserAccount/IUserAccountCommunication.hpp
-        include/Slic3r/Biz/UserAccount/UserAccountCommunication.hpp
         include/Slic3r/Biz/UserAccount/UserAccountCommunicationDummy.hpp
         include/Slic3r/Biz/UserAccount/UserAccountCommunicationPairing.hpp
         include/Slic3r/Biz/UserAccount/UserAccountPairing.hpp
@@ -1157,22 +1142,17 @@ set(SLIC3R_SHARED_FILES
         include/Slic3r/Biz/UserAccount/UserAccountActionStore.hpp
         include/Slic3r/Biz/UserAccount/UserAccountActionData.hpp
         include/Slic3r/Biz/UserAccount/UserAccountCommunicationBase.hpp
-        include/Slic3r/Biz/UserAccount/UserAccountCommunicationTokenBase.hpp
         include/Slic3r/Biz/UserAccount/UserAccountTokenStore.hpp
         include/Slic3r/Biz/UserAccount/UserAccountTokenLog.hpp
-        include/Slic3r/Biz/UserAccount/UserAccountCodeChallengeGenerator.hpp
         include/Slic3r/Biz/UserAccount/ConnectUtils.hpp
         src/Slic3r/Biz/UserAccount/UserAccountInteractor.cpp
-        src/Slic3r/Biz/UserAccount/UserAccountCommunication.cpp
         src/Slic3r/Biz/UserAccount/UserAccountCommunicationPairing.cpp
         src/Slic3r/Biz/UserAccount/UserAccountPairing.cpp
         src/Slic3r/Biz/UserAccount/UserAccountSession.cpp
         src/Slic3r/Biz/UserAccount/UserAccountSessionDispatchBase.cpp
         src/Slic3r/Biz/UserAccount/UserAccountAction.cpp
         src/Slic3r/Biz/UserAccount/UserAccountCommunicationBase.cpp
-        src/Slic3r/Biz/UserAccount/UserAccountCommunicationTokenBase.cpp
         src/Slic3r/Biz/UserAccount/UserAccountTokenStore.cpp
-        src/Slic3r/Biz/UserAccount/UserAccountCodeChallengeGenerator.cpp
         src/Slic3r/Biz/UserAccount/ConnectUtils.cpp
 
         include/Slic3r/Biz/Connect/IConnectHandlerListener.hpp
@@ -1185,10 +1165,6 @@ set(SLIC3R_SHARED_FILES
         src/Slic3r/Biz/ConnectPrinter/ConnectPrinterService.cpp
         include/Slic3r/Biz/ConnectPrinter/ConnectPrinterUpdates.hpp
         src/Slic3r/Biz/ConnectPrinter/ConnectPrinterUpdates.cpp
-        include/Slic3r/Biz/ConnectPrinter/ConnectFavoriteMaterials.hpp
-        src/Slic3r/Biz/ConnectPrinter/ConnectFavoriteMaterials.cpp
-        include/Slic3r/Biz/ConnectPrinter/ConnectFavoriteMaterialService.hpp
-        src/Slic3r/Biz/ConnectPrinter/ConnectFavoriteMaterialService.cpp
 
         include/Slic3r/Biz/SHA256.hpp
 
@@ -1533,9 +1509,6 @@ find_package(nlohmann_json 3.11 REQUIRED)
 find_package(EXPAT CONFIG REQUIRED)
 find_package(pugixml CONFIG REQUIRED)
 find_package(OpenSSL REQUIRED)
-if (SLIC3R_ENABLE_ONLINE_FEATURES)
-    find_package(PahoMqttCpp REQUIRED)
-endif()
 
 if (APPLE)
     set(USE_NATIVE_MENU_DEFINE "-DUSE_NATIVE_MENU")
@@ -1586,10 +1559,6 @@ find_package(magic_enum REQUIRED)
 find_package(libdeflate CONFIG REQUIRED)
 
 set(SLIC3R_SHARED_EXTRA_LINKS "")
-if (SLIC3R_ENABLE_ONLINE_FEATURES)
-    slic3r_remap_configs("PahoMqttCpp::paho-mqttpp3-static" RelWithDebInfo Release)
-    list(APPEND SLIC3R_SHARED_EXTRA_LINKS PahoMqttCpp::paho-mqttpp3-static)
-endif()
 slic3r_remap_configs("pugixml::static;yoga::yogacore;${YAML_LIB}" RelWithDebInfo Release)
 
 add_library(slic3r-shared STATIC ${SLIC3R_SHARED_FILES})
@@ -1739,8 +1708,6 @@ if(SLIC3R_BUILD_TESTS)
     add_executable(slic3r-shared-tests
             test/main.cpp
 
-            test/Slic3r/App/AppConfigTests.cpp
-            test/Slic3r/App/AccountServiceSwitcherTests.cpp
             test/Slic3r/App/DialogNavigationTests.cpp
             test/Slic3r/App/LoadingProgressDialogTests.cpp
             test/Slic3r/App/AppSettingsAdvancedTests.cpp
@@ -1797,10 +1764,8 @@ if(SLIC3R_BUILD_TESTS)
 
             test/Slic3r/Biz/ProjectInteractorTests.cpp
             test/Slic3r/Biz/ExportGcodeTests.cpp
-            test/Slic3r/Biz/PrintHost/PrintHostPrusaConnectTests.cpp
             test/Slic3r/Biz/PrintHost/PrintHostPrusaConnectLocalTests.cpp
             test/Slic3r/Biz/ConnectPrinter/ConnectPrinterTests.cpp
-            test/Slic3r/Biz/UserAccount/ConnectUtilsTests.cpp
             test/Slic3r/Biz/Scene/SceneInteractorTests.cpp
             test/Slic3r/Biz/SlaPointsOperationsTests.cpp
             test/Slic3r/Biz/Scene/VirtualBedPreviewTests.cpp
@@ -1875,10 +1840,7 @@ if(SLIC3R_BUILD_TESTS)
 
             test/Slic3r/Biz/MainThreadDialogProviderTests.cpp
 
-        test/Slic3r/Biz/UserAccount/UserAccountSessionTests.cpp
         test/Slic3r/Biz/UserAccount/UserAccountPairingTests.cpp
-        test/Slic3r/Biz/UserAccount/UserAccountTokenStoreTests.cpp
-        test/Slic3r/Biz/Network/ServiceConfigTests.cpp
         test/Slic3r/Biz/Network/ServerTrustTests.cpp
         test/Slic3r/Biz/Network/UrlTests.cpp
         test/Slic3r/Biz/ConnectLocal/ConnectLocalDiscoveryTests.cpp

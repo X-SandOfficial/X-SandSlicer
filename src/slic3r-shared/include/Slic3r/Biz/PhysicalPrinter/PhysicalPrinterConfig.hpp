@@ -9,44 +9,11 @@
 
 namespace Slic3r::Biz::PhysicalPrinter {
 
-/**
- * @brief Which Prusa Connect upload API the print host speaks.
- *
- * SlicerRest is the cloud: file records of an organization and the printer queue. Legacy is
- * the team uploads API, the only one Prusa Connect Local serves.
- */
-enum class ConnectUploadApi
-{
-    SlicerRest,
-    Legacy
-};
-
 struct ConnectUpload
 {
-    ConnectUploadApi api{ConnectUploadApi::SlicerRest};
-    /** @brief Required by ConnectUploadApi::SlicerRest. */
-    std::string organization_id;
-    /** @brief Required by ConnectUploadApi::Legacy. */
     std::string team_id;
     std::string printer_uuid;
     std::string access_token; // needs to be filled before upload
-    /**
-     * @brief The account's token at the time of a request, called on the upload thread. An
-     * upload can outlast the token it started with. Without it, or when it has none,
-     * access_token is used.
-     */
-    std::function<std::string()> current_access_token;
-    /**
-     * @brief Where a file record is created (POST) and, with its id appended, finished (PATCH).
-     * Required by ConnectUploadApi::SlicerRest. The URLs are those of the service the upload
-     * was started with, whatever the app switches to meanwhile.
-     */
-    std::string files_url;
-    /**
-     * @brief Where an uploaded file is sent to the printer or its queue (POST). Required by
-     * ConnectUploadApi::SlicerRest.
-     */
-    std::string queue_url;
     /** @brief The page of the printer in the Connect web app, empty when there is none. */
     std::string printer_page_url;
     /**
@@ -57,12 +24,6 @@ struct ConnectUpload
 
     std::string bearer_token() const
     {
-        if (current_access_token) {
-            std::string token = current_access_token();
-            if (!token.empty()) {
-                return token;
-            }
-        }
         return access_token;
     }
 

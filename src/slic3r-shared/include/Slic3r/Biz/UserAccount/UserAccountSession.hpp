@@ -49,22 +49,12 @@ public:
      */
     void process_action_queue();
 
-    /**
-     * @brief Enqueues CodeForToken action with callbacks.
-     */
-    void on_log_in_code_response(const std::string& code, const std::string& code_verifier);
     void enqueue_action(ActionQueueData&& action);
     /**
      * @brief Enqueues an action that runs even without a token (e.g. starting an app pairing,
      * testing a token), before the regular queue.
      */
     void enqueue_priority_action(ActionQueueData&& action);
-    void enqueue_test_with_refresh();
-    void enqueue_refresh(const std::string& body);
-    void enqueue_refresh_race(const std::string& refresh_token_from_store);
-
-    bool is_enqueued(UserAccountActionID action_id) const;
-
     bool is_initialized() const
     {
         std::lock_guard<std::mutex> lock(m_credentials_mutex);
@@ -129,7 +119,7 @@ private:
     std::deque<ActionQueueData> m_priority_action_queue;
     /**
      * @brief Prevents action queue to be processed if false - no communication is done
-     *  sets to true by on_log_in_code_response or enqueue_action call
+     *  sets to true by an enqueue_action call
      */
     bool m_processing_enabled{false};
     /**
@@ -177,12 +167,7 @@ private:
      * Called to pass data from Session thread to UI thread.
      */
 
-    void refresh_fail_callback(const std::string& body, uint64_t epoch);
-    void refresh_fail_soft_callback(const std::string& body, uint64_t epoch);
     void cancel_queue();
-    void code_exchange_fail_callback(const std::string& body, uint64_t epoch);
-    void token_success_callback(const std::string& body, uint64_t epoch);
     void process_action_queue_inner();
-    void remove_from_queue(UserAccountActionID action_id);
 };
 } // namespace Slic3r::Biz::UserAccount

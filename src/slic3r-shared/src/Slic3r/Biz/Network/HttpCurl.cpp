@@ -919,7 +919,6 @@ std::string HttpCurl::unescape_string(const std::string& str)
 
 bool HttpCurl::is_subdomain(const std::string& url, const std::string& domain)
 {
-    // domain should be f.e. printables.com (.com including)
 	char* host;
 	std::string host_string;
 	CURLUcode rc;

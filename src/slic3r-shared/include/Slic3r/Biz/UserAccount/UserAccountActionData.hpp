@@ -15,16 +15,10 @@ typedef std::function<void(const std::string& body, unsigned status)> ActionFail
 
 enum class UserAccountActionID {
     Dummy,
-    RefreshToken,
-    CodeForToken,
-    UserId,
-    UserIdAfterTokenSuccess,
     TestAccessToken,
-    TestConnection,
     ConnectPrinterModels, // status of all printers by UUID with printer_model. Should be called once to save printer models.
     Avatar,
     ConnectDataFromUuid,
-    PrintablesSecretToken,
     PairingRequest,
     PairingPoll,
     PageSession

@@ -168,7 +168,7 @@ void Downloader::start_download(const std::string& full_url)
     
     size_t id = get_next_id();
 
-    if (!boost::starts_with(escaped_url, "https://") || !is_any_subdomain(escaped_url, {"printables.com", "thingiverse.com"})) {
+    if (!boost::starts_with(escaped_url, "https://") || !is_any_subdomain(escaped_url, {"thingiverse.com"})) {
 		std::string msg = format(_L("Download won't start. Download URL doesn't point to allowed subdomains : %1%"), escaped_url);
 		BOOST_LOG_TRIVIAL(error) << msg;
 		NotificationManager* ntf_mngr = wxGetApp().notification_manager();
@@ -181,31 +181,6 @@ void Downloader::start_download(const std::string& full_url)
 	ntf_mngr->push_download_URL_progress_notification(id, m_downloads.back()->get_filename(), std::bind(&Downloader::user_action_callback, this, std::placeholders::_1, std::placeholders::_2));
 	m_downloads.back()->start();
 	BOOST_LOG_TRIVIAL(debug) << "started download";
-}
-
-void Downloader::start_download_printables(const std::string& url, bool load_after, const std::string& printables_url, GUI_App* app)
-{
-    assert(m_initialized);
-    
-    size_t id = get_next_id();
-
-	if (!boost::starts_with(url, "https://") || !FileGet::is_subdomain(url, "printables.com")) {
-		std::string msg = format(_L("Download won't start. Download URL doesn't point to https://printables.com : %1%"), url);
-		BOOST_LOG_TRIVIAL(error) << msg;
-		NotificationManager* ntf_mngr = wxGetApp().notification_manager();
-		ntf_mngr->push_notification(NotificationType::CustomNotification, NotificationManager::NotificationLevel::RegularNotificationLevel, msg);
-		return;
-	}
-	
-    m_downloads.emplace_back(std::make_unique<Download>(id, url, this, m_dest_folder, load_after));
-	NotificationManager* ntf_mngr = wxGetApp().notification_manager();
-	ntf_mngr->push_download_URL_progress_notification_with_printables_link( id
-        , m_downloads.back()->get_filename()
-        , printables_url
-        , std::bind(&Downloader::user_action_callback, this, std::placeholders::_1, std::placeholders::_2)
-        , std::bind(&GUI_App::open_link_in_printables, app, std::placeholders::_1)
-    );
-	m_downloads.back()->start();
 }
 
 void Downloader::on_progress(wxCommandEvent& event)

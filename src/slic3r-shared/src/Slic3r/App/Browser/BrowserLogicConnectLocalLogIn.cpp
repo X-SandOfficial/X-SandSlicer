@@ -8,6 +8,7 @@
 #include "Slic3r/Biz/Network/ServiceConfig.hpp"
 #include "Slic3r/Biz/Platform/PlatformServices.hpp"
 #include "Slic3r/Biz/UserAccount/UserAccountInteractor.hpp"
+#include "Slic3r/Biz/ProjectInteractor.hpp"
 #include "Slic3r/Log.hpp"
 
 #include <fmt/format.h>
@@ -16,6 +17,22 @@
 #include <chrono>
 
 namespace Slic3r::App::Browser {
+
+std::unique_ptr<AbstractBrowserLogic>
+make_log_in_logic(Biz::UserAccount::UserAccountInteractor& user_account)
+{
+    return std::make_unique<BrowserLogicConnectLocalLogIn>(user_account);
+}
+
+void show_log_in_dialog(Biz::ProjectInteractor& project_interactor)
+{
+    Biz::UserAccount::UserAccountInteractor& user_account =
+        project_interactor.user_account_interactor();
+    AppServices::instance().dialog_manager().show_webview_dialog(
+        make_log_in_logic(user_account),
+        &project_interactor
+    );
+}
 
 namespace {
 /** @brief Local page of the dialog: starting, waiting for approval and errors. */

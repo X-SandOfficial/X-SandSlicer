@@ -68,7 +68,6 @@ bool validate_and_complete_input(FileDownloaderJobInput& input)
                 "prusa.cz",
                 "prusa3d.cz",
                 "prusa3d.dev",
-                "printables.com",
                 "testprusaverse.com",
                 "thingiverse.com",
                 "cults3d.com",
@@ -95,32 +94,6 @@ bool validate_and_complete_input(FileDownloaderJobInput& input)
 }
 
 } // namespace
-
-void FileDownloaderInteractor::download_files_X-SandSlicer_url(
-    const std::vector<std::string>& files_url, const FileDownloaderTagPtr& tag
-)
-{
-    FileDownloaderMultiTicket ticket;
-
-    for (const std::string& full_url : files_url) {
-        std::string escaped_url            = Network::IHttp::unescape_string(full_url);
-        constexpr std::string_view prefix1 = "X-SandSlicer://open?file=";
-        constexpr std::string_view prefix2 = "X-SandSlicer://open/?file=";
-
-        if (escaped_url.starts_with(prefix1)) {
-            escaped_url = escaped_url.substr(prefix1.length());
-        } else if (escaped_url.starts_with(prefix2)) {
-            escaped_url = escaped_url.substr(prefix2.length());
-        } else {
-            SPDLOG_ERROR("Could not start download due to wrong URL: {}", AppInstance::redact_app_urls(full_url));
-            return;
-        }
-        FileDownloaderJobInput input;
-        input.file_url = escaped_url;
-        input.load_count = 0;
-        init_download_job(std::move(input), tag);
-    }
-}
 
 void FileDownloaderInteractor::
     init_download_job(FileDownloaderJobInput input_data, FileDownloaderTagPtr tag)

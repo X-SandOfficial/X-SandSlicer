@@ -27,14 +27,11 @@ public:
     UserAccountSessionDispatchBase& operator=(const UserAccountSessionDispatchBase&)  = delete;
     UserAccountSessionDispatchBase& operator=(UserAccountSessionDispatchBase&& other) = delete;
 
-    void dispatch_printables_secret_token(const std::string& body);
 protected:
     void dispatch_action_retry(const Network::IHttp::Retry& retry);
     void dispatch_action_success(ActionSuccessType success_type, std::string body);
     void dispatch_action_fail(ActionFailType fail_type, std::string body);
     void dispatch_enqueued_refresh();
-    void dispatch_new_refresh_time(long long exp);
-    void dispatch_race_lost(const std::string& body);
     void dispatch_logged_out(bool notify_owner, bool was_logged_in);
 
 private:

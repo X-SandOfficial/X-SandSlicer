@@ -690,11 +690,6 @@ void UserAccountCommunicationPairing::notify_pairing_failed(PairingFailure failu
 }
 
 
-void UserAccountCommunicationPairing::request_printables_secret_token()
-{
-    m_session.dispatch_printables_secret_token({});
-}
-
 void UserAccountCommunicationPairing::enqueue_connect_printers_data_action(
     std::function<void(const std::string&)> succ_fn
 )

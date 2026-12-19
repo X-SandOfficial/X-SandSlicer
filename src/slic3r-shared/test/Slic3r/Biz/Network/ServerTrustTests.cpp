@@ -39,7 +39,7 @@ struct ModeGuard
 {
     ~ModeGuard()
     {
-        ServiceConfig::instance().set_mode(ServiceMode::Cloud);
+        ServiceConfig::instance().set_mode(ServiceMode::ConnectLocal, "http://localhost");
         Slic3r::App::AppServices::instance().server_trust_store().apply({});
     }
 };
@@ -266,7 +266,7 @@ TEST_CASE("The custom trust applies to the Connect Local server only", "[connect
     store.apply(trust);
 
     // Online nothing is touched.
-    sc.set_mode(ServiceMode::Cloud);
+    sc.set_mode(ServiceMode::ConnectLocal, "http://localhost");
     CHECK_FALSE(store.trust_for_url("https://connect.prusa3d.com/app").has_value());
     CHECK_FALSE(store.trust_for_url("https://192.168.1.10:8443/").has_value());
     CHECK_FALSE(store.trust_for_host("192.168.1.10", 8443).has_value());
@@ -279,7 +279,6 @@ TEST_CASE("The custom trust applies to the Connect Local server only", "[connect
     CHECK(store.trust_for_url(sc.connect_local_pairing_page_url("BCDF-GHJK")) == trust);
     CHECK_FALSE(store.trust_for_url("https://connect.prusa3d.com/").has_value());
     CHECK_FALSE(store.trust_for_url("https://192.168.1.10:9443/").has_value());
-    CHECK_FALSE(store.trust_for_url(sc.printables_url()).has_value());
     CHECK(store.trust_for_host("192.168.1.10", 8443) == trust);
     CHECK_FALSE(store.trust_for_host("192.168.1.10", 443).has_value());
     CHECK_FALSE(store.trust_for_host("192.168.1.11", 8443).has_value());
@@ -351,7 +350,7 @@ TEST_CASE(
     Slic3r::App::AppConfig app_config;
     if (!app_config.is_webkit_available()) {
         CHECK_FALSE(app_config.connect_local_trust().is_custom());
-        SKIP("Prusa Account needs WebKit.");
+        SKIP("Connect Local needs WebKit.");
     }
 
     // Nothing stored.

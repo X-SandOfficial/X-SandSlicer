@@ -313,16 +313,13 @@ public:
 
     void on_enqueued_refresh() override {}
 
-    void on_new_refresh_time(long long) override {}
 
-    void on_race_lost(const std::string&) override {}
 
     void on_logged_out(bool, bool) override
     {
         ++logged_out;
     }
 
-    void on_printables_secret_token(const std::string&) override {}
 
     void on_pairing_ready(const std::string& page_url, const std::string& user_code) override
     {
@@ -422,7 +419,7 @@ struct PairingFixture
     {
         communication.reset();
         dispatcher.dispatch_enqueued();
-        Network::ServiceConfig::instance().set_mode(Network::ServiceMode::Cloud);
+        Network::ServiceConfig::instance().set_mode(Network::ServiceMode::ConnectLocal, SERVER);
     }
 
     void create()
@@ -1136,7 +1133,7 @@ TEST_CASE_METHOD(
 
     set_respond(all([](Network::MockHttp& http) { http.invoke_complete("", 204); }));
     communication->do_log_out(true);
-    Network::ServiceConfig::instance().set_mode(Network::ServiceMode::Cloud);
+    Network::ServiceConfig::instance().set_mode(Network::ServiceMode::ConnectLocal, SERVER);
 
     REQUIRE(answered(2));
     CHECK_FALSE(stored());

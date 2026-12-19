@@ -625,7 +625,6 @@ namespace GUI {
 
 wxDEFINE_EVENT(EVT_LOAD_MODEL_OTHER_INSTANCE, LoadFromOtherInstanceEvent);
 wxDEFINE_EVENT(EVT_START_DOWNLOAD_OTHER_INSTANCE, StartDownloadOtherInstanceEvent);
-wxDEFINE_EVENT(EVT_LOGIN_OTHER_INSTANCE, LoginOtherInstanceEvent);
 wxDEFINE_EVENT(EVT_INSTANCE_GO_TO_FRONT, InstanceGoToFrontEvent);
 wxDEFINE_EVENT(EVT_STORE_READ_REQUEST, SimpleEvent);
 
@@ -805,9 +804,6 @@ void OtherInstanceMessageHandler::handle_message_type_cli(const std::string& dat
 	    else if (it->rfind("X-SandSlicer://open?file=", 0) == 0)
 #endif
 			downloads.emplace_back(*it);
-		else if (it->rfind("X-SandSlicer://login", 0) == 0) {
-			wxPostEvent(m_callback_evt_handler, LoginOtherInstanceEvent(GUI::EVT_LOGIN_OTHER_INSTANCE, std::string(*it)));
-		}
 	}
 	if (! paths.empty()) {
 		wxPostEvent(m_callback_evt_handler, LoadFromOtherInstanceEvent(GUI::EVT_LOAD_MODEL_OTHER_INSTANCE, std::vector<boost::filesystem::path>(std::move(paths))));

@@ -163,7 +163,6 @@ private:
     // ----------- Page materials ----------
     Yoga::Item* m_page_materials                               = nullptr;
     Yoga::InputText* m_input_text_search_materials             = nullptr;
-    Yoga::LayoutButton* m_only_favorite_materials_button       = nullptr;
     SpoolSelectionRowListView* m_spool_selection_row_list_view = nullptr;
     Yoga::ComboBox* m_combobox_material_type                   = nullptr;
     bool m_materials_tab_enabled                               = true;

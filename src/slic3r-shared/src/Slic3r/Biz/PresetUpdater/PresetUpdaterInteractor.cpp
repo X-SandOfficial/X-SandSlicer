@@ -18,7 +18,6 @@ namespace Slic3r::Biz::PresetUpdater {
 
 namespace {
 
-constexpr std::chrono::seconds k_access_token_wait{5};
 
 Platform::JobManager::JobManager* job_manager_or_null()
 {
@@ -39,12 +38,8 @@ std::string exception_message(const std::exception_ptr& exception)
 
 } // namespace
 
-PresetUpdaterInteractor::PresetUpdaterInteractor(
-    Platform::IMainThreadDispatcher& dispatcher,
-    UserAccount::UserAccountInteractor& user_account_interactor
-) :
-    m_dispatcher(dispatcher),
-    m_user_account_interactor(user_account_interactor)
+PresetUpdaterInteractor::PresetUpdaterInteractor(Platform::IMainThreadDispatcher& dispatcher) :
+    m_dispatcher(dispatcher)
 {}
 
 PresetUpdaterInteractor::~PresetUpdaterInteractor()
@@ -219,11 +214,7 @@ PresetUpdaterInteractor::make_status_callback(
 std::function<std::string(JThread::StopToken)>
 PresetUpdaterInteractor::make_access_token_provider() const
 {
-    if (!m_user_account_interactor.has_prusa_account()) {
-        return [](JThread::StopToken) { return std::string(); };
-    }
-    return [this](JThread::StopToken stop_token)
-    { return m_user_account_interactor.wait_for_access_token(k_access_token_wait, stop_token); };
+    return [](JThread::StopToken) { return std::string(); };
 }
 
 JobId PresetUpdaterInteractor::check_forced_reconfigurations()

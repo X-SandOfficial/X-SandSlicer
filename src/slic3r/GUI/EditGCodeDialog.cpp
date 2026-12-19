@@ -43,7 +43,6 @@ EditGCodeDialog::EditGCodeDialog(wxWindow* parent, const std::string& key, const
     int border = 10;
     int em = em_unit();
 
-    // append info line with link on printables.com
     wxHtmlWindow* html_window = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(60 * em, 5 * em), wxHW_SCROLLBAR_NEVER);
 
     html_window->Bind(wxEVT_HTML_LINK_CLICKED, [](wxHtmlLinkEvent& event) {

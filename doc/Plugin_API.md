@@ -62,7 +62,7 @@ This is list of recognized `manifest.json` fields.
 | `license`            | Yes      | [SPDX identifier](https://spdx.org/licenses/) of license                            |
 | `min_slicer_version` | Yes      | Minimal version of Prusa Slicer (e.g. `3.0.0`)                                      |
 | `version`            | Yes      | Version of the plugin bundle                                                        |
-| `author`             | Yes      | Unique author identifier (e.g. Prusa Account handle)                                |
+| `author`             | Yes      | Unique author identifier                                                       |
 | `description`        | No       | Description of the plugin bundle                                                    |
 | `required_apis`      | Yes      | Map of Plugin APIs (key) and its required minimal version (value)                   |
 | `category`           | No       | Category identifier                                                                 |

@@ -122,7 +122,7 @@ void ConnectLocalSetupLogic::add_actions(Actions& actions)
     {
         actions[name] = [this, name, handler](const std::string& message_data)
         {
-            if (!m_service_switch.on_own_page()) {
+            if (!m_own_page) {
                 SPDLOG_WARN("Ignoring {} from a page that is not ours.", name);
                 return std::vector<BrowserLogicCommand>{};
             }
@@ -136,13 +136,12 @@ void ConnectLocalSetupLogic::add_actions(Actions& actions)
     add("TRUST_CONNECT_LOCAL_CERTIFICATE", &ConnectLocalSetupLogic::on_trust_certificate);
     add("LOAD_CONNECT_LOCAL_CERTIFICATE", &ConnectLocalSetupLogic::on_load_certificate);
     add("FORGET_CONNECT_LOCAL_CERTIFICATE", &ConnectLocalSetupLogic::on_forget_certificate);
-    m_service_switch.add_actions(actions);
 }
 
 std::vector<BrowserLogicCommand> ConnectLocalSetupLogic::on_page_loaded(const std::string& url)
 {
-    m_service_switch.on_page_loaded(url);
-    const bool own_page = m_service_switch.on_own_page();
+    m_own_page = url.starts_with("file:");
+    const bool own_page = m_own_page;
     if (own_page && is_resources_page(url, SETUP_PAGE)) {
         std::vector<BrowserLogicCommand> result = {
             {BrowserLogicCommandType::RunScript, setup_page_init_script()}
@@ -168,7 +167,7 @@ std::vector<BrowserLogicCommand> ConnectLocalSetupLogic::on_page_loaded(const st
 
 void ConnectLocalSetupLogic::on_navigation_request(const std::string& new_url)
 {
-    m_service_switch.on_navigation_request(new_url);
+    m_own_page = m_own_page && new_url.starts_with("file:");
 }
 
 void ConnectLocalSetupLogic::set_shown(bool shown)
@@ -238,12 +237,10 @@ std::string ConnectLocalSetupLogic::setup_page_init_script() const
         {"trust", Biz::_u8L("Trust this certificate")},
         {"load", Biz::_u8L("Load certificate…")},
     };
-    ConnectServiceSwitch::add_texts(texts, AccountService::ConnectLocal);
     const nlohmann::json init = {
         {"texts", texts},
         {"url", url},
         {"canCancel", !needs_server_setup()},
-        {"showSwitch", ConnectServiceSwitch::shown()},
     };
     return call_setup_page("init", Biz::json_for_script(init)).data;
 }
@@ -260,7 +257,6 @@ std::string ConnectLocalSetupLogic::logged_out_page_init_script() const
         {"change", Biz::_u8L("Change server")},
         {"forget", Biz::_u8L("Forget certificate")},
     };
-    ConnectServiceSwitch::add_texts(texts, AccountService::ConnectLocal);
     const std::string server = Biz::Network::ServiceConfig::instance().connect_local_server_url();
     const Biz::Network::ServerTrust trust = ConnectLocalTrust::stored_trust_for(server);
     const nlohmann::json init             = {
@@ -268,7 +264,6 @@ std::string ConnectLocalSetupLogic::logged_out_page_init_script() const
         // TRN {} is the address of the Prusa Connect Local server, e.g. http://192.168.1.10:8080
         {"server", fmt::format(fmt::runtime(Biz::_u8L("Server: {}")), server)},
         {"trust", trust.is_custom() ? trust_kind_label(trust.kind) : std::string()},
-        {"showSwitch", ConnectServiceSwitch::shown()},
     };
     return call_page("connectLocalLoggedOut", "init", Biz::json_for_script(init)).data;
 }
@@ -641,7 +636,7 @@ void ConnectLocalSetupLogic::check_certificate_before_sign_in()
         [this](Biz::Network::TlsProbeResult result)
         {
             if (result.status == Biz::Network::TlsProbeStatus::CertificateRejected
-                && m_service_switch.on_own_page()
+                && m_own_page
                 && !m_setup_requested
                 && !m_user_account.is_logged_in())
             {

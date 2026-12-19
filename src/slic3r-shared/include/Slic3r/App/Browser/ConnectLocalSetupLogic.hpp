@@ -2,7 +2,6 @@
 
 #include "Slic3r/Biz/Lifetime.hpp"
 #include "Slic3r/App/Browser/BrowserLogicCommand.hpp"
-#include "Slic3r/App/Browser/ConnectServiceSwitch.hpp"
 
 #include "Slic3r/Biz/Network/ServerTrustProbe.hpp"
 
@@ -210,8 +209,8 @@ private:
     Page m_page;
 
     bool m_shown{true};
-    /** @brief Knows whether one of the app's pages is loaded, the only ones allowed to act. */
-    ConnectServiceSwitch m_service_switch;
+    /** @brief Whether the app's own local Connect page is loaded. */
+    bool m_own_page{false};
     /** @brief The user asked to change a valid server from the logged-out page. */
     bool m_setup_requested{false};
     /** @brief The setup page was shown because the server page failed on its certificate. */

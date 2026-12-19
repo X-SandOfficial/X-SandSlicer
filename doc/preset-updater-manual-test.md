@@ -12,7 +12,7 @@ download/install pipeline, and the files written to disk.
    an empty folder, e.g. `--datadir C:\tmp\pu_manual`. This keeps your real profiles safe.
 3. Endpoint: default is production `https://preset-repo-api.prusa3d.com` (no action needed).
    To point elsewhere, set `PRUSA_PRESET_REPO_URL` (only URLs on Prusa domains are accepted:
-   `prusa.com`, `prusa3d.com`, `prusa.cz`, `prusa3d.cz`, `printables.com`, `testprusaverse.com`).
+   `prusa.com`, `prusa3d.com`, `prusa.cz`, `prusa3d.cz`, `testprusaverse.com`).
 4. Only **one** `--preset-update*` action may be passed per invocation.
 5. Examples below use `prusa-slicer`; substitute your platform's binary name.
 

@@ -8,24 +8,20 @@
 namespace Slic3r::Biz::Network {
 
 /**
- * @brief Which backend serves Prusa Account and Prusa Connect.
+ * @brief Which backend serves Prusa Connect Local.
  *
- * Cloud is account.prusa3d.com and connect.prusa3d.com. ConnectLocal is a self-hosted Prusa
- * Connect on-premise server; every Account and Connect request goes there, with the same
- * request and response contracts, only base URLs and paths differ.
+ * ConnectLocal is a self-hosted Prusa Connect on-premise server.
  */
 enum class ServiceMode
 {
-    Cloud,
     ConnectLocal
 };
 
 /**
  * @brief All service URLs of the application.
  *
- * The Account and Connect URLs depend on the service mode, which can change at runtime (the
- * caller is responsible for logging out first, tokens belong to one server). Their getters are
- * thread safe and return copies; the other services do not depend on the mode.
+ * The Account and Connect URLs depend on the configured local server. Their getters are thread
+ * safe and return copies; the other services do not depend on the mode.
  */
 class ServiceConfig
 {
@@ -34,14 +30,15 @@ class ServiceConfig
 public:
 
     /**
-     * @brief Switches between the cloud and a Connect Local server.
-     * @param connect_local_server_url Base URL of the Connect Local server, used in ConnectLocal mode only.
-     * It is normalized by normalize_connect_local_server_url(); an invalid one leaves ConnectLocal mode
-     * without a server (connect_local_server_url() empty, every Account/Connect URL empty).
+     * @brief Configures the Connect Local server.
+     * @param connect_local_server_url Base URL of the server.
      */
     void set_mode(ServiceMode mode, const std::string& connect_local_server_url = {});
 
-    ServiceMode mode() const;
+    ServiceMode mode() const
+    {
+        return ServiceMode::ConnectLocal;
+    }
 
     bool is_connect_local() const
     {
@@ -49,8 +46,7 @@ public:
     }
 
     /**
-     * @brief Normalized base URL of the Connect Local server, empty in Cloud mode or when the
-     * configured one is invalid.
+     * @brief Normalized base URL of the Connect Local server.
      */
     std::string connect_local_server_url() const;
 
@@ -88,37 +84,10 @@ public:
     }
 
     /**
-     * @brief Base of the Connect slicer REST API (file records, printer queue). Empty Connect Local:
-     * Connect Local serves the legacy API under connect_url() only.
-     */
-    std::string connect_api_url() const;
-
-    /**
      * @brief GET here lists the user's Connect printers. The slicer REST API online, the legacy
      * endpoint of connect_url() Connect Local.
      */
     std::string connect_printer_list_url() const;
-
-    /**
-     * @brief POST here creates a file record in the organization and returns the presigned
-     * upload URL. Empty Connect Local.
-     */
-    std::string connect_organization_files_url(const std::string& organization_id) const;
-
-    /** @brief PATCH here finishes the upload of one file record. Empty Connect Local. */
-    std::string connect_organization_file_url(
-        const std::string& organization_id,
-        const std::string& file_id
-    ) const;
-
-    /** @brief POST here sends an uploaded file to the printer or to its queue. Empty Connect Local. */
-    std::string connect_printer_queue_url(const std::string& printer_uuid) const;
-
-    /**
-     * @brief The MQTT broker pushing printer states. Empty Connect Local: Connect Local has none, the
-     * printer list is polled instead.
-     */
-    std::string connect_mqtt_url() const;
 
     std::string connect_select_printer_url() const;
 
@@ -136,53 +105,15 @@ public:
     }
 
     /**
-     * @brief Printables "print to Connect" page of the cloud. Empty Connect Local, Connect Local has
-     * none.
-     */
-    std::string connect_printables_print_url() const;
-
-    /**
-     * @brief Connect GraphQL endpoint (favorite materials) of the cloud. Empty Connect Local, Connect
-     * Local has none.
-     */
-    std::string connect_graphql_url() const;
-
-
-    /**
      * @brief Base of the Account API (token, me). Also the origin whose cookies are cleared after
      * login.
      */
     std::string account_url() const;
 
-    const std::string& account_client_id() const
-    {
-        return m_account_client_id;
-    }
-
-    /**
-     * @brief OAuth token endpoint. Empty Connect Local: Connect Local signs in by app pairing.
-     */
-    std::string account_token_url() const;
-
-    /**
-     * @brief Whether a Prusa Account can sign in (OAuth) with the current services. False Connect Local:
-     * Connect Local signs in to the server by app pairing, not to Prusa Account or Printables.
-     */
-    bool prusa_account_available() const
-    {
-        return !account_token_url().empty();
-    }
-
     std::string account_me_url() const
     {
         return account_url() + "/api/v1/me/";
     }
-
-    std::string account_logout_url() const
-    {
-        return account_url() + "/logout";
-    }
-
 
     /**
      * @brief Starts a pairing (POST, no auth).
@@ -212,16 +143,6 @@ public:
     std::string connect_local_page_session_url() const;
 
 
-    std::string printables_get_secret_token_url() const
-    {
-        return m_printables_url + "/auth/get-secret-token";
-    }
-
-    std::string media_url() const
-    {
-        return m_media_url + "/media/";
-    }
-
     const std::string& preset_repo_url() const
     {
         return m_preset_repo_url;
@@ -247,11 +168,6 @@ public:
         m_webdev_enabled = enabled;
     }
 
-    const std::string& printables_url() const
-    {
-        return m_printables_url;
-    }
-
     const std::string& plugin_marketplace_url() const
     {
         return m_plugin_marketplace_url;
@@ -261,41 +177,25 @@ public:
 
 private:
     /**
-     * @brief The Account and Connect URLs of the current mode, computed by set_mode().
+     * @brief The Account and Connect URLs of the configured server.
      */
     struct ModeUrls
     {
-        ServiceMode mode{ServiceMode::Cloud};
-        /** @brief Empty online and Connect Local without a valid server. */
+        /** @brief Empty without a valid server. */
         std::string connect_local_server;
         std::string connect;
-        /** @brief Empty Connect Local, Connect Local has no slicer REST API. */
-        std::string connect_api;
         std::string connect_printer_list;
-        /** @brief Empty Connect Local, Connect Local has no MQTT broker and no GraphQL. */
-        std::string connect_mqtt;
-        std::string connect_graphql;
-        std::string connect_printables_print;
         std::string connect_page;
         std::string connect_select_printer;
         std::string account;
-        std::string account_token;
     };
 
-    ModeUrls cloud_urls() const;
     static ModeUrls connect_local_urls(const std::string& server);
 
     /** @brief Reads one URL of the current mode. */
     std::string mode_url(std::string ModeUrls::* url) const;
 
-    std::string m_connect_url;
-    std::string m_connect_api_url;
-    std::string m_connect_mqtt_url;
-    std::string m_account_url;
-    std::string m_account_client_id;
-    std::string m_media_url;
     std::string m_preset_repo_url;
-    std::string m_printables_url;
     std::string m_plugin_marketplace_url;
     bool m_webdev_enabled{false};
 

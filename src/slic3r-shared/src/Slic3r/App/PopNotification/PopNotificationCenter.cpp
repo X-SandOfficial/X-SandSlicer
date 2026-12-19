@@ -303,54 +303,13 @@ const auto download_job_matcher{cmp<DownloadProgressNotificationData>( //
 
 PopNotificationLayout PopNotificationCenter::download_finished_layout(
     const std::string& body,
-    const boost::filesystem::path& dest_path,
-    const std::string& printables_url,
-    bool is_loaded,
-    bool is_from_printables
+    const boost::filesystem::path& dest_path
 )
 {
     // TRN Header of a finished file download notification.
     const std::string header{_u8L("Download finished")};
 
-    auto icon = is_from_printables ? Render::Icon::Printables : Render::Icon::None;
-    // The file has not been loaded into the scene yet: let the user pick where to open it.
-    if (!is_loaded && is_from_printables) {
-        return PopNotificationLayoutHeaderTextButtons{
-            header,
-            body,
-            // TRN Button on a finished download notification: load the file into the current project.
-            {{_u8L("Load"),
-              [this, dest_path]()
-              {
-                  m_project_interactor.file_opening_interactor().open({dest_path}, {.as_geometry = true});
-                  return true;
-              }},
-             // TRN Button on a finished download notification: load the file into a new project.
-             {_u8L("Load as new project"),
-              [this, dest_path]()
-              {
-                  m_project_interactor.file_opening_interactor().open({dest_path}, {.new_project = true});
-                  return true;
-              }}},
-            icon
-        };
-    }
-
-    // The file was already loaded: offer follow-up actions instead.
     std::vector<PopNotificationButtonData> buttons;
-    if (!printables_url.empty()) {
-        buttons.emplace_back(PopNotificationButtonData{
-            // TRN Button on a finished download notification: open the Printables tab.
-            _u8L("Printables"),
-            [this, printables_url]()
-            {
-                if (m_switch_left_tab_fn) {
-                    m_switch_left_tab_fn(LeftBarTabs::Printables, printables_url);
-                }
-                return true;
-            }
-        });
-    }
     if (!dest_path.empty()) {
         buttons.emplace_back(PopNotificationButtonData{
             // TRN Button on a finished download notification: open the download folder.
@@ -367,10 +326,10 @@ PopNotificationLayout PopNotificationCenter::download_finished_layout(
     }
 
     if (buttons.empty()) {
-        return PopNotificationLayoutHeaderText{header, body, icon};
+        return PopNotificationLayoutHeaderText{header, body};
     }
     return PopNotificationLayoutHeaderTextButtons{
-        header, body, std::move(buttons), icon
+        header, body, std::move(buttons)
     };
 }
 
@@ -386,15 +345,8 @@ void PopNotificationCenter::on_download_job_status_changed(
         return;
     }
     auto icon = Render::Icon::None;
-    auto tag = std::dynamic_pointer_cast<FileDownloader::PrintablesFileDownloaderTag>(payload->tag);
-    const bool is_printables = tag != nullptr;
-    if (is_printables) {
-        icon = Render::Icon::Printables;
-    }
     const size_t download_id{payload->download_id};
     const boost::filesystem::path dest_path{payload->final_path};
-    const std::string printables_url{payload->project_url};
-    const bool is_loaded{payload->load_count > 0 || !is_printables};
     const size_t total_files{payload->total_files};
 
     // While downloading, the payload always describes a single file. The aggregated "N files"
@@ -416,10 +368,9 @@ void PopNotificationCenter::on_download_job_status_changed(
 
     switch (progress.status) {
     case JobStatus::Finished:
-        layout  = download_finished_layout(body, dest_path, printables_url, is_loaded, is_printables);
+        layout  = download_finished_layout(body, dest_path);
         level   = PopNotificationLevel::ProgressWithClose;
         timeout = 20s;
-        timeout = is_loaded ? 20s : 0s;
         break;
     case JobStatus::Failed:
         // TRN Header of a failed file download notification.
@@ -1218,7 +1169,7 @@ void PopNotificationCenter::on_user_account_action_retry(
     m_notification_list.close_notifications_of_type(PopNotificationType::UserAccountTransientError);
 
     std::string text = fmt::format(
-        // TRN Prusa Account notification shown while a request is being retried. {} is the number of the current attempt.
+        // TRN Connect Local notification shown while a request is being retried. {} is the number of the current attempt.
         fmt::runtime(_u8L("Communication is taking longer than expected. Retrying. Attempt {}.")),
         std::to_string(retry.attempt)
     );
@@ -1228,9 +1179,9 @@ void PopNotificationCenter::on_user_account_action_retry(
             PopNotificationLevel::Warning,
             0s,
             PopNotificationLayoutHeaderTextButtons(
-                account_service_name(),
+                connect_service_name(),
                 text,
-                // TRN Button on the Prusa Account retry notification. Cancels the retried request.
+                // TRN Button on the Connect Local retry notification. Cancels the retried request.
                 {{_u8L("Cancel"),
                   [cancel_callback]()
                   {

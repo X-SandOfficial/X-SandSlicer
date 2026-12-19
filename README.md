@@ -22,7 +22,6 @@ If you prefer, you can always build X-SandSlicer yourself from source. See the [
 * Use your **preferred method to send your prints to the printer**, X-SandSlicer supports a wide range of possibilities.
 * **View the generated print instructions** in an advanced **3D preview**.
 * You can make use of the **command-line interface** to use **X-SandSlicer without GUI** in your automation setups.
-* If you want, you **can make use of the integration** with [PrusaConnect](https://connect.prusa3d.com/) and [Printables](https://www.printables.com) to greatly simplify your workflow.
 
 ### Reporting a bug
 

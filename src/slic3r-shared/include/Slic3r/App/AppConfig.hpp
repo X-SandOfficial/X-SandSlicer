@@ -20,7 +20,6 @@ namespace Slic3r::App {
 enum class AccountService
 {
     None,
-    PrusaAccount,
     ConnectLocal
 };
 
@@ -82,7 +81,6 @@ public:
     AppSettingsAdvanced& app_settings_advanced();
 
     bool is_webkit_available() const;
-    bool is_printables_enabled() const;
     /**
      * @brief Updates app_config item values to current version
      *
@@ -93,9 +91,7 @@ public:
     static void handle_legacy_config(AppConfig& app_config);
 
     /**
-     * @brief The active account service: none when neither "enable_prusa_account" nor
-     * "enable_connect_local" is on, the enabled one when only one is, and the
-     * "account_service" setting when both are.
+     * @brief The active account service: none when Connect Local is disabled.
      */
     AccountService account_service() const;
 

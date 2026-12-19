@@ -16,8 +16,7 @@ ConnectPrinterService::ConnectPrinterService(
     UserAccount::UserAccountInteractor& user_account_interactor
 ) :
     m_dispatcher(dispatcher),
-    m_user_account_interactor(user_account_interactor),
-    m_favorite_material_service(dispatcher, user_account_interactor)
+    m_user_account_interactor(user_account_interactor)
 {}
 
 ConnectPrinterService::~ConnectPrinterService() = default;
@@ -36,16 +35,6 @@ const ConnectPrinter* ConnectPrinterService::find(const std::string& uuid) const
 {
     std::optional<size_t> index = find_index(uuid);
     return index.has_value() ? &m_printers.at(index.value()) : nullptr;
-}
-
-ConnectFavoriteMaterialService& ConnectPrinterService::favorite_material_service()
-{
-    return m_favorite_material_service;
-}
-
-const ConnectFavoriteMaterialService& ConnectPrinterService::favorite_material_service() const
-{
-    return m_favorite_material_service;
 }
 
 std::optional<size_t> ConnectPrinterService::find_index(const std::string& uuid) const
@@ -161,7 +150,6 @@ void ConnectPrinterService::on_user_account_id_success(bool is_refresh, const st
     if (!is_refresh) {
         m_list_refused = false;
         fetch_printer_list({}, {});
-        m_favorite_material_service.request_refresh();
     } else if (std::exchange(m_list_refused, false)) {
         fetch_printer_list({}, {});
     }
@@ -174,7 +162,6 @@ void ConnectPrinterService::on_user_account_logged_out()
     m_refresh_pending   = false;
     m_list_refused      = false;
     stop_updates();
-    m_favorite_material_service.on_logged_out();
 
     if (!m_printers.empty()) {
         invoke_listeners<IListObserver<ConnectPrinter>>([](IListObserver<ConnectPrinter>* l)
@@ -212,20 +199,7 @@ std::unique_ptr<IConnectPrinterUpdates> ConnectPrinterService::create_updates()
         );
     };
 
-    const std::string mqtt_url = Network::ServiceConfig::instance().connect_mqtt_url();
-    if (mqtt_url.empty()) {
-        return std::make_unique<PollingConnectPrinterUpdates>(POLL_INTERVAL, std::move(sink));
-    }
-#ifndef SLIC3R_OFFLINE_MODE
-    return std::make_unique<MqttConnectPrinterUpdates>(
-        mqtt_url,
-        m_user_account_interactor.user_id(),
-        m_updates_access_token,
-        std::move(sink)
-    );
-#else
     return std::make_unique<PollingConnectPrinterUpdates>(POLL_INTERVAL, std::move(sink));
-#endif
 }
 
 void ConnectPrinterService::start_updates()

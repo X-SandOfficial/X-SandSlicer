@@ -97,7 +97,6 @@ static const std::unordered_map<Icon, const char*> ICON_FILENAMES = {
 
     {Icon::ClippyMarker, "notification_clippy"},
     {Icon::X-SandSlicerIcon, "X-SandSlicer"},
-    {Icon::Printables, "printables"},
     {Icon::Connect, "connect"},
     {Icon::Cloud, "cloud"},
     // toolbar icons

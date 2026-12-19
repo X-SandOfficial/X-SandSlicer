@@ -3,14 +3,12 @@
 #include "Slic3r/App/Yoga/ButtonGroup.hpp"
 #include "Slic3r/App/Yoga/Popup.hpp"
 #include "Slic3r/App/Yoga/RectangleButton.hpp"
-#include "Slic3r/Biz/UserAccount/UserAccountInteractor.hpp"
 
 namespace Slic3r::App {
 
 struct PrinterToAdd;
 
 class PrinterScreen;
-class LogInScreen;
 class Navigator;
 
 class WelcomeDialog : public Yoga::Popup
@@ -32,7 +30,6 @@ private:
     Yoga::Item* m_changelog_screen{nullptr};
     Yoga::Item* m_online_decision_screen{nullptr};
     Yoga::Item* m_sentry_screen{nullptr};
-    LogInScreen* m_login_screen{nullptr};
     PrinterScreen* m_printer_screen{nullptr};
 
     bool m_online{true};

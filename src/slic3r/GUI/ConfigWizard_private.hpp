@@ -98,7 +98,6 @@ struct BundleMap : std::map<std::string /* = vendor ID */, Bundle>
 struct Materials;
 
 class RepositoryUpdateUIManager;
-class ConfigWizardWebViewPage;
 
 struct PrinterPickerEvent;
 
@@ -439,15 +438,6 @@ struct PageUpdate: ConfigWizardPage
 };
 
 
-struct PageDownloader : ConfigWizardPage
-{
-    DownloaderUtils::Worker* m_downloader { nullptr };
-
-    PageDownloader(ConfigWizard* parent);
-
-    bool on_finish_downloader() const ;
-};
-
 struct PageReloadFromDisk : ConfigWizardPage
 {
     bool full_pathnames;
@@ -633,13 +623,11 @@ struct ConfigWizard::priv
     wxButton *btn_cancel = nullptr;
 
     PageWelcome      *page_welcome = nullptr;
-    ConfigWizardWebViewPage *page_login = nullptr;
     PageUpdateManager*page_update_manager = nullptr;
     PageMaterials    *page_filaments = nullptr;
     PageMaterials    *page_sla_materials = nullptr;
     PageCustom       *page_custom = nullptr;
     PageUpdate* page_update = nullptr;
-    PageDownloader* page_downloader = nullptr;
     PageReloadFromDisk *page_reload_from_disk = nullptr;
 #ifdef _WIN32
     PageFilesAssociation* page_files_association = nullptr;

@@ -361,17 +361,6 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     def->init_fn = []() { return Domain::ConfigValue{11}; };
 
 #ifdef SLIC3R_HAS_WEBKIT
-    def           = defs.add("enable_prusa_account", typeid(bool));
-    def->location = Domain::AppConfigLocation{};
-    def->gui_type = GUIType::checkbox;
-    def->label    = L("Prusa Account and Prusa Connect");
-    def->tooltip  = L(
-        "Enables signing in to Prusa Account, the Connect tab with Prusa Connect and uploading files to it."
-    );
-    def->category     = Domain::ConfigItemDef::Category::AppConfig_Services;
-    def->option_group = Domain::ConfigItemDef::OptionGroup::AppConfig_Services_ServicesSetup;
-    def->init_fn      = []() { return Domain::ConfigValue(false); };
-
     def           = defs.add("enable_connect_local", typeid(bool));
     def->location = Domain::AppConfigLocation{};
     def->gui_type = GUIType::checkbox;
@@ -391,39 +380,17 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     def->location = Domain::AppConfigLocation{};
     def->category = Domain::ConfigItemDef::Category::Hidden;
     def->init_fn  = Domain::init_with(
-        AccountService::PrusaAccount,
+        AccountService::ConnectLocal,
         {
             {int(AccountService::None), "none", "none"},
-            {int(AccountService::PrusaAccount), "prusa_account", "prusa_account"},
             {int(AccountService::ConnectLocal), "connect_local", "connect_local"},
         }
     );
-
-    def           = defs.add("account_services_split", typeid(bool));
-    def->location = Domain::AppConfigLocation{};
-    def->category = Domain::ConfigItemDef::Category::Hidden;
-    def->init_fn  = []() { return Domain::ConfigValue(false); };
-
-    def           = defs.add("account_service_migrated", typeid(bool));
-    def->location = Domain::AppConfigLocation{};
-    def->category = Domain::ConfigItemDef::Category::Hidden;
-    def->init_fn  = []() { return Domain::ConfigValue(false); };
 
     def           = defs.add("confirm_account_service_switch", typeid(bool));
     def->location = Domain::AppConfigLocation{};
     def->category = Domain::ConfigItemDef::Category::Hidden;
     def->init_fn  = []() { return Domain::ConfigValue(true); };
-
-    def           = defs.add("connect_mode", typeid(Domain::EnumWrapper));
-    def->location = Domain::AppConfigLocation{};
-    def->category = Domain::ConfigItemDef::Category::Hidden;
-    def->init_fn  = Domain::init_with(
-        Network::ServiceMode::Cloud,
-        {
-            {int(Network::ServiceMode::Cloud), "online", "online"},
-            {int(Network::ServiceMode::ConnectLocal), "offline", "offline"},
-        }
-    );
 
     def           = defs.add("connect_local_url", typeid(std::string));
     def->location = Domain::AppConfigLocation{};
@@ -461,14 +428,6 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     def->category = Category::Hidden;
     def->init_fn  = []() { return Domain::ConfigValue(std::string()); };
 
-    def = defs.add("enable_printables", typeid(bool));
-    def->location = Domain::AppConfigLocation{};
-    def->gui_type = GUIType::checkbox;
-    def->label = L("Printables");
-    def->tooltip = L("Enable Printables tab.");
-    def->category = Domain::ConfigItemDef::Category::AppConfig_Services;
-    def->option_group = Domain::ConfigItemDef::OptionGroup::AppConfig_Services_ServicesSetup;
-    def->init_fn = []() { return Domain::ConfigValue(false); };
 #endif
 
     def = defs.add("enable_preset_update", typeid(bool));
@@ -515,7 +474,7 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     def->location = Domain::AppConfigLocation{};
     def->gui_type = GUIType::textfield;
     def->label = L("Downloads directory");
-    def->tooltip = L("Sets directory for downloads such as objects from Printables service or app updates. Must be valid path.");
+    def->tooltip = L("Sets the directory for downloaded app updates. Must be a valid path.");
     def->category = Domain::ConfigItemDef::Category::AppConfig_Services;
     def->full_width = true;
     def->option_group = Domain::ConfigItemDef::OptionGroup::AppConfig_Services_ServicesSetup;
@@ -681,11 +640,6 @@ void appconfig_config_init_fn(Domain::ConfigDefinitions& defs)
     def->category = Domain::ConfigItemDef::Category::Hidden;
     def->init_fn  = []() { return Domain::ConfigValue(false); };
 
-    def           = defs.add("matdb_materials_only_favorites", typeid(bool));
-    def->location = Domain::AppConfigLocation{};
-    def->category = Domain::ConfigItemDef::Category::Hidden;
-    def->init_fn  = []() { return Domain::ConfigValue(false); };
-
     def           = defs.add("auto_reslice", typeid(bool));
     def->location = Domain::AppConfigLocation{};
     def->category = Domain::ConfigItemDef::Category::Hidden;
@@ -773,30 +727,6 @@ void AppConfig::handle_legacy_config(AppConfig& app_config)
         app_config.set("favorite_params_sla_added", true);
     }
 
-#ifdef SLIC3R_HAS_WEBKIT
-    if (!app_config.get<bool>("account_services_split")) {
-        if (app_config.get<bool>("account_service_migrated")) {
-            const AccountService chosen = app_config.get<AccountService>("account_service");
-            app_config.set("enable_prusa_account", chosen == AccountService::PrusaAccount);
-        } else if (app_config.get<bool>("enable_prusa_account")
-            && app_config.get<Network::ServiceMode>("connect_mode") == Network::ServiceMode::ConnectLocal)
-        {
-            app_config.set("account_service", AccountService::ConnectLocal);
-        }
-        app_config.set("enable_connect_local",
-#ifdef SLIC3R_OFFLINE_MODE
-            false
-#else
-            true
-#endif
-        );
-        if (app_config.get<AccountService>("account_service") == AccountService::None) {
-            app_config.set("account_service", AccountService::PrusaAccount);
-        }
-        app_config.set("account_services_split", true);
-    }
-#endif
-
     const boost::optional<Semver> semver{Semver::parse(app_config.get<std::string>("version"))};
     if (semver.has_value() && *semver < Semver("3.0.0-alpha13")) {
         app_config.set("initialized", false);
@@ -858,14 +788,6 @@ bool AppConfig::is_webkit_available() const {
 #endif
 }
 
-bool AppConfig::is_printables_enabled() const
-{
-    if (!is_webkit_available()) {
-        return false;
-    }
-    return get<bool>("enable_printables");
-}
-
 bool AppConfig::is_account_service_enabled() const
 {
     return is_webkit_available() && account_service() != AccountService::None;
@@ -874,20 +796,10 @@ bool AppConfig::is_account_service_enabled() const
 AccountService AppConfig::account_service() const
 {
 #ifdef SLIC3R_HAS_WEBKIT
-    const bool prusa_account = get<bool>("enable_prusa_account");
-    const bool connect_local    = get<bool>("enable_connect_local");
-    if (!prusa_account && !connect_local) {
+    if (!get<bool>("enable_connect_local")) {
         return AccountService::None;
     }
-    if (!prusa_account) {
-        return AccountService::ConnectLocal;
-    }
-    if (!connect_local) {
-        return AccountService::PrusaAccount;
-    }
-    return get<AccountService>("account_service") == AccountService::ConnectLocal ?
-        AccountService::ConnectLocal :
-        AccountService::PrusaAccount;
+    return AccountService::ConnectLocal;
 #else
     return AccountService::None;
 #endif
@@ -895,11 +807,7 @@ AccountService AppConfig::account_service() const
 
 bool AppConfig::are_both_account_services_enabled() const
 {
-#ifdef SLIC3R_HAS_WEBKIT
-    return get<bool>("enable_prusa_account") && get<bool>("enable_connect_local");
-#else
     return false;
-#endif
 }
 
 bool AppConfig::is_account_usable() const
@@ -907,7 +815,7 @@ bool AppConfig::is_account_usable() const
     if (!is_account_service_enabled()) {
         return false;
     }
-    return service_mode() == Network::ServiceMode::Cloud || connect_local_server().has_value();
+    return connect_local_server().has_value();
 }
 
 std::optional<std::string> AppConfig::connect_local_server() const
@@ -917,8 +825,7 @@ std::optional<std::string> AppConfig::connect_local_server() const
 
 Network::ServiceMode AppConfig::service_mode() const
 {
-    return account_service() == AccountService::ConnectLocal ? Network::ServiceMode::ConnectLocal :
-                                                            Network::ServiceMode::Cloud;
+    return Network::ServiceMode::ConnectLocal;
 }
 
 std::string AppConfig::connect_local_url() const

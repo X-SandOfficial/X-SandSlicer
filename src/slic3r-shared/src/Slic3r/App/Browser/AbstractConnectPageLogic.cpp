@@ -1,8 +1,7 @@
 #include "Slic3r/App/Browser/AbstractConnectPageLogic.hpp"
 
 #include "Slic3r/App/Browser/BrowserLogicConnectLocalPage.hpp"
-#include "Slic3r/App/Browser/BrowserLogicConnectPage.hpp"
-#include "Slic3r/App/Browser/BrowserLogicLogInRedirect.hpp"
+#include "Slic3r/App/Browser/BrowserLogicConnectLocalLogIn.hpp"
 #include "Slic3r/Biz/Connect/ConnectMessageHandler.hpp"
 #include "Slic3r/Biz/Network/ServiceConfig.hpp"
 #include "Slic3r/Biz/ProjectInteractor.hpp"
@@ -315,10 +314,7 @@ void AbstractConnectPageLogic::emplace_define_css_commands(std::vector<BrowserLo
 std::unique_ptr<AbstractBrowserLogic>
 make_connect_page_logic(Biz::ProjectInteractor& project_interactor)
 {
-    if (Biz::Network::ServiceConfig::instance().is_connect_local()) {
-        return std::make_unique<BrowserLogicConnectLocalPage>(project_interactor);
-    }
-    return std::make_unique<BrowserLogicConnectPage>(project_interactor);
+    return std::make_unique<BrowserLogicConnectLocalPage>(project_interactor);
 }
 
 } // namespace Slic3r::App::Browser

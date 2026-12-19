@@ -72,7 +72,7 @@ FileDownloaderJobData perform_job(
 {
     boost::system::error_code ec;
     ASSERT(fs::is_directory(job_data.dest_folder, ec) && !ec);
-    // The name comes from the URL or from Printables, it must not point outside of dest_folder.
+    // The name comes from the URL and must not point outside of dest_folder.
     job_data.input_data.file_name = sanitize_filename(job_data.input_data.file_name);
     if (job_data.input_data.file_name.empty()) {
         job_data.input_data.file_name = "download";
@@ -126,8 +126,6 @@ FileDownloaderJobData perform_job(
     FileDownloaderJobProgressPayload payload(
         job_data.id,
         job_data.input_data.file_name,
-        job_data.input_data.project_url,
-        job_data.input_data.load_count,
         dest_path,
         job_data.total_files,
         job_data.tag

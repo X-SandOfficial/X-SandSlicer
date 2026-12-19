@@ -12,8 +12,7 @@
 namespace Slic3r::Biz::UserAccount {
 
 /**
- * @brief The session with its thread and the account data, shared by the Prusa Account (OAuth)
- * and the Connect Local (app pairing) communications.
+ * @brief The session with its thread and the account data for Connect Local app pairing.
  */
 class UserAccountCommunicationBase : public IUserAccountCommunication
 {

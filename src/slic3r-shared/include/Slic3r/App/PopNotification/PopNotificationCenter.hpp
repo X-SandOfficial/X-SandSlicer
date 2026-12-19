@@ -143,10 +143,7 @@ private:
 
     PopNotificationLayout download_finished_layout(
         const std::string& body,
-        const boost::filesystem::path& dest_path,
-        const std::string& printables_url,
-        bool is_loaded,
-        bool is_from_printables
+        const boost::filesystem::path& dest_path
     );
 
     PopNotificationObservableList m_notification_list;

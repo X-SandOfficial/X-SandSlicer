@@ -117,7 +117,6 @@ struct Fixture
         PhysicalPrinter::PhysicalPrinterConfig config;
         config.host = HOST;
         PhysicalPrinter::ConnectUpload upload;
-        upload.api             = PhysicalPrinter::ConnectUploadApi::Legacy;
         upload.team_id         = team_id;
         upload.printer_uuid    = PRINTER_UUID;
         upload.access_token    = TOKEN;
@@ -219,15 +218,9 @@ TEST_CASE_METHOD(Fixture, "PrusaConnectLocal upload: cancel during the file uplo
     CHECK(errors.empty());
 }
 
-TEST_CASE_METHOD(Fixture, "Connect upload API selects the print host", "[PrintHost][PrusaConnectLocal]")
+TEST_CASE_METHOD(Fixture, "Connect upload API creates the local print host", "[PrintHost][PrusaConnectLocal]")
 {
     std::unique_ptr<PrintHost::IPrintHost> local = PrintHost::create_print_host(config(), job_data());
     REQUIRE(local);
     CHECK(std::string(local->get_name()) == "PrusaConnectLocal");
-
-    PhysicalPrinter::PhysicalPrinterConfig cloud_config = config();
-    std::get<PhysicalPrinter::ConnectUpload>(cloud_config.payload).api = PhysicalPrinter::ConnectUploadApi::SlicerRest;
-    std::unique_ptr<PrintHost::IPrintHost> cloud = PrintHost::create_print_host(std::move(cloud_config), job_data());
-    REQUIRE(cloud);
-    CHECK(std::string(cloud->get_name()) == "PrusaConnect");
 }

@@ -30,7 +30,6 @@ public:
      * lost token refresh race or log out. No retry of that action is in flight anymore.
      */
     virtual void on_user_account_action_retry_finished() {};
-    virtual void on_printables_secret_token(const std::string& body) {};
 
     virtual void on_user_account_enabled_state_changed(bool is_enabled) {};
 

@@ -50,7 +50,7 @@ PrintSettingsDialog::PrintSettingsDialog(
     // Only preserve 1px bottom padding
     content()->set_padding(Paddings(0, 0, 0, 1));
 
-    append_tab(Biz::_u8L("Print"));
+    append_tab(Biz::_u8L("Print settings"));
 
     Item* center_row = content()->emplace_back<Item>();
     center_row->set_orientation(Orientation::Horizontal);
@@ -154,7 +154,7 @@ PrintSettingsDialog::PrintSettingsDialog(
     );
 
     m_extruders_label =
-        left_column->emplace_back<Text>(Biz::_u8L("Extruders"), Render::ImguiFontType::Bold);
+        left_column->emplace_back<Text>(Biz::_u8L("Extruder settings"), Render::ImguiFontType::Bold);
     m_extruders_label->set_margin({5, 0});
     m_extruders_label->set_flex_shrink(0);
 

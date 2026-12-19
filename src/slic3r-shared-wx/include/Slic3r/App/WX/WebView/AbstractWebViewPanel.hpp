@@ -31,8 +31,6 @@ public:
     ) override
     {}
 
-    void on_printables_secret_token(const std::string& body) override {}
-
     virtual void set_next_show_url(const std::string url) {}
 
     /**

@@ -24,7 +24,6 @@ struct QueryState
 {
     MatDbClient::Query query;
     size_t slot_index;
-    bool only_favorites;
 };
 
 struct MatDbInteractorProjectContext
@@ -74,15 +73,14 @@ const std::set<std::string>& MatDbInteractor::types() const
 void MatDbInteractor::query(
     size_t material_index,
     const std::string& q,
-    const std::optional<std::string>& type,
-    bool only_favorites
+    const std::optional<std::string>& type
 )
 {
     MatDbClient::Query query = {q};
     if (type.has_value()) {
         query.types.push_back(type.value());
     }
-    m_projects->selected().query_state = {query, material_index, only_favorites};
+    m_projects->selected().query_state = {query, material_index};
     run_query(m_projects->selected_project_id());
 }
 
@@ -178,26 +176,10 @@ void MatDbInteractor::on_preset_bundles_reloaded()
     run_query(m_projects->selected_project_id());
 }
 
-void MatDbInteractor::on_connect_favorite_materials_changed()
-{
-    const auto& query = m_projects->selected().query_state;
-    if (query.has_value() && query->only_favorites) {
-        run_query(m_projects->selected_project_id());
-        return;
-    }
-    for (size_t i = 0; i < m_result.size(); ++i) {
-        const bool favorite = is_favorite(m_result.at(i).material);
-        if (m_result.at(i).is_favorite != favorite) {
-            MatDbItem item   = m_result.at(i);
-            item.is_favorite = favorite;
-            m_result.set(std::move(item), i);
-        }
-    }
-}
-
 bool MatDbInteractor::is_favorite(const Domain::MatDb::Material& mat) const
 {
-    return m_project_interactor.connect_favorite_material_service().is_favorite(mat.uuid);
+    (void) mat;
+    return false;
 }
 
 void MatDbInteractor::run_query(Domain::SelectionId project_id)
@@ -217,12 +199,7 @@ void MatDbInteractor::run_query(Domain::SelectionId project_id)
 
     auto& query = project_query->query;
     const auto material_index = project_query->slot_index;
-    if (project_query->only_favorites) {
-        query.uuids = m_project_interactor.connect_favorite_material_service()
-                          .favorite_material_uuids();
-    } else {
-        query.uuids.reset();
-    }
+    query.uuids.reset();
     auto result = m_client.query(query, 64, 0);
     bool has_selected = false;
     if (const std::string selected_uuid{selected_preset().material_matdb_uuid(material_index)};

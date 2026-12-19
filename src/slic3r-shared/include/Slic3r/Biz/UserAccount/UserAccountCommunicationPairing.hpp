@@ -39,11 +39,6 @@ public:
     explicit UserAccountCommunicationPairing(Platform::IMainThreadDispatcher& dispatcher);
     ~UserAccountCommunicationPairing() override;
 
-    bool is_prusa_account() const override
-    {
-        return false;
-    }
-
     IPairingCommunication* pairing() override
     {
         return this;
@@ -55,17 +50,6 @@ public:
     }
 
     void init() override;
-
-    void set_refresh_time(int) override {}
-
-    void on_race_lost(const std::string&) override {}
-
-    std::string on_log_in_request(const std::string&, bool, const std::string&) override
-    {
-        return {};
-    }
-
-    void on_log_in_code_response(const std::string&) override {}
 
     void
     on_username_changed(const std::string& username, const std::string& id, bool store) override;
@@ -87,10 +71,6 @@ public:
      * it holds.
      */
     void do_log_out(bool notify_owner) override;
-    /**
-     * @brief Printables would not accept a Connect Local token: answers with none.
-     */
-    void request_printables_secret_token() override;
     void
     enqueue_connect_printers_data_action(std::function<void(const std::string&)> succ_fn) override;
     void enqueue_page_session_action(

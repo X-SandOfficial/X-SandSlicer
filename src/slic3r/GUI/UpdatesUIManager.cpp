@@ -51,7 +51,6 @@ RepositoryUpdateUIManager::RepositoryUpdateUIManager(wxWindow* parent, Slic3r::P
 
     m_main_sizer->Add(offline_label, 0, wxTOP | wxLEFT | wxBOTTOM, 2 * em);
 
-    // append info line with link on printables.com
     {
         wxHtmlWindow* offline_info = new wxHtmlWindow(m_parent, wxID_ANY, wxDefaultPosition, wxSize(60 * em, 5 * em), wxHW_SCROLLBAR_NEVER);
         offline_info->SetBorders(0);

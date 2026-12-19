@@ -432,7 +432,7 @@ msgstr ""
 msgid "Discard"
 msgstr ""
 
-#. TRN Button on the Prusa Account retry notification. Cancels the retried request.
+#. TRN Button on the Connect Local retry notification. Cancels the retried request.
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:440
 #: src/slic3r-platform/src/Slic3r/App/Platform/KeyCode.cpp:169
 #: src/slic3r-shared/src/Slic3r/App/ColorMix/ColorMixDialog.cpp:734
@@ -461,12 +461,6 @@ msgstr ""
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:647
 #: src/slic3r-shared/src/Slic3r/App/PopNotification/PopNotificationCenter.cpp:468
 msgid "Slicing"
-msgstr ""
-
-#. TRN Button on a finished download notification: open the Printables tab.
-#: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:659
-#: src/slic3r-shared/src/Slic3r/App/PopNotification/PopNotificationCenter.cpp:338
-msgid "Printables"
 msgstr ""
 
 #: src/slic3r-app-desktop/src/Slic3r/App/Desktop/MainFrame.cpp:685
@@ -6797,23 +6791,6 @@ msgstr ""
 msgid "Base font size of text in points."
 msgstr ""
 
-#: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:352
-msgid "Enable Prusa Account"
-msgstr ""
-
-#: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:353
-msgid ""
-"Enable logging to Prusa Account, Connect tab and uploading files to Connect."
-msgstr ""
-
-#: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:361
-msgid "Enable Printables"
-msgstr ""
-
-#: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:362
-msgid "Enable Printables tab."
-msgstr ""
-
 #: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:371
 msgid "Update presets over the internet"
 msgstr ""
@@ -6830,9 +6807,7 @@ msgid "Downloads directory"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:412
-msgid ""
-"Sets directory for downloads such as objects from Printables service or app "
-"updates. Must be valid path."
+msgid "Sets the directory for downloaded app updates. Must be a valid path."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/AppConfig.cpp:505
@@ -7884,7 +7859,12 @@ msgstr ""
 #: src/slic3r-shared/src/Slic3r/App/EffectiveValuesDialog.cpp:141
 #: src/slic3r-shared/src/Slic3r/App/EffectiveValuesDialog.cpp:142
 #: src/slic3r-shared/src/Slic3r/App/EffectiveValuesDialog.cpp:158
+#: src/slic3r-shared/src/Slic3r/App/PrintSettingsDialog.cpp:53
 msgid "Print settings"
+msgstr ""
+
+#: src/slic3r-shared/src/Slic3r/App/PrintSettingsDialog.cpp:153
+msgid "Extruder settings"
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/EffectiveValuesDialog.cpp:143
@@ -10667,17 +10647,14 @@ msgstr ""
 msgid "Successfully signed out"
 msgstr ""
 
-#. TRN Prusa Account notification shown while a request is being retried. {} is the number of the current attempt.
+#. TRN Connect Local notification shown while a request is being retried. {} is the number of the current attempt.
 #: src/slic3r-shared/src/Slic3r/App/PopNotification/PopNotificationCenter.cpp:1193
 #, possible-c++-format
 msgid "Communication is taking longer than expected. Retrying. Attempt {}."
 msgstr ""
 
-#. TRN Header of the Prusa Account retry notification.
+#. TRN Header of the Connect Local retry notification.
 #: src/slic3r-shared/src/Slic3r/App/PopNotification/PopNotificationCenter.cpp:1203
-msgid "Prusa Account"
-msgstr ""
-
 #. TRN Notification header: only geometry was taken from a 3MF added to a project.
 #: src/slic3r-shared/src/Slic3r/App/PopNotification/PopNotificationCenter.cpp:1258
 msgid "Imported geometry only."
@@ -12875,14 +12852,6 @@ msgstr ""
 msgid "Automatic profile updates"
 msgstr ""
 
-#: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:467
-msgid "Printables database integration"
-msgstr ""
-
-#: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:476
-msgid "Prusa Connect cloud printing"
-msgstr ""
-
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:646
 msgid "Finish"
 msgstr ""
@@ -13031,16 +13000,6 @@ msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1272
 msgid "Skip"
-msgstr ""
-
-#: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1283
-msgid "Sign in to your Prusa Account"
-msgstr ""
-
-#: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1285
-msgid ""
-"Click the Sign in button to open an external browser, where you can safely "
-"sign in to your Prusa Account."
 msgstr ""
 
 #: src/slic3r-shared/src/Slic3r/App/WelcomeDialog.cpp:1300

@@ -368,7 +368,7 @@ bool DesktopApp::OnInit()
     platform_services.set_secret_store(SecretStoreFactory::create_secret_store());
     // Reset Token store if Account not allowed in app_config
     if (!app_services.app_config().is_account_service_enabled()) {
-        Biz::UserAccount::TokenStore::reset_all_modes();
+        Biz::UserAccount::TokenStore::clear_connect_local_credential();
     }
     platform_services.set_job_manager(
         std::make_unique<JobManager>(platform_services.main_thread_dispatcher())
@@ -752,13 +752,6 @@ void DesktopApp::finish_init()
 
     m_project_interactor->backup_store().start_crash_detection();
 
-    for (int i = 0; i < m_init_params.argc; ++i) {
-        std::string arg(m_init_params.argv[i]);
-        if (boost::starts_with(arg, "X-SandSlicer://open")) {
-            m_project_interactor->on_download_models({std::move(arg)});
-        }
-    }
-
     // Last: the application is up, so the check can report what it finds without being in the way.
     app_services.preset_updater_controller().start_background_check();
 }
@@ -927,13 +920,7 @@ void DesktopApp::handle_volumes_changed_event()
 void DesktopApp::MacOpenURL(const wxString& url)
 {
     std::string narrow_url = WX::into_u8(url);
-    if (boost::starts_with(narrow_url, "X-SandSlicer://login")) {
-        m_project_interactor->user_account_interactor().on_log_in_code_response(narrow_url);
-    } else if (boost::starts_with(narrow_url, "X-SandSlicer://open")) {
-        m_project_interactor->on_download_models({std::move(narrow_url)});
-    } else {
-        SPDLOG_ERROR("MacOpenURL recieved improper URL: {}", Biz::AppInstance::redact_app_urls(narrow_url));
-    }
+    SPDLOG_ERROR("MacOpenURL recieved improper URL: {}", Biz::AppInstance::redact_app_urls(narrow_url));
 }
 #endif /* __APPLE__ */
 

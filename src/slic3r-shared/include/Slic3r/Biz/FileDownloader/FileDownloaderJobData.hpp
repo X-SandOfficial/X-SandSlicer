@@ -14,12 +14,6 @@ struct FileDownloaderTag
 
 using FileDownloaderTagPtr = std::shared_ptr<FileDownloaderTag>;
 
-// TODO: move outside file dowloader
-struct PrintablesFileDownloaderTag : FileDownloaderTag
-{
-    bool new_project{false};
-};
-
 struct PluginFileDownloaderTag : FileDownloaderTag
 {
     std::string plugin_id;
@@ -30,8 +24,6 @@ struct FileDownloaderJobProgressPayload
 {
     size_t download_id;
     std::string filename;
-    std::string project_url;
-    size_t load_count;
     boost::filesystem::path final_path;
     size_t total_files;
     FileDownloaderTagPtr tag;
@@ -42,9 +34,7 @@ struct FileDownloaderJobInput
     std::string file_name;
     std::string file_url;
     std::string project_name;
-    std::string project_url;
     std::string image_url;
-    size_t load_count {0};
     
     FileDownloaderJobInput() = default; 
     ~FileDownloaderJobInput() = default;

@@ -38,12 +38,6 @@ bool config_from_json(const std::string& json, PhysicalPrinter::PhysicalPrinterC
             return false;
         }
 
-        if (j.contains("organization_id") && j["organization_id"].is_string()) {
-            auth->organization_id = j["organization_id"].get<std::string>();
-        } else {
-            SPDLOG_WARN("Could not find organization_id in Connect message.");
-        }
-
         if (j.contains("team_id") && j["team_id"].is_string()) {
             auth->team_id = j["team_id"].get<std::string>();
         } else if (j.contains("team_id") && j["team_id"].is_number_integer()) {

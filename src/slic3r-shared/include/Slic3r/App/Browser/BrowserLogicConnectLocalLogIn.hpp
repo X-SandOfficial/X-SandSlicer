@@ -13,7 +13,16 @@ namespace Slic3r::Biz::UserAccount {
 class UserAccountInteractor;
 } // namespace Slic3r::Biz::UserAccount
 
+namespace Slic3r::Biz {
+class ProjectInteractor;
+} // namespace Slic3r::Biz
+
 namespace Slic3r::App::Browser {
+
+std::unique_ptr<AbstractBrowserLogic>
+make_log_in_logic(Biz::UserAccount::UserAccountInteractor& user_account);
+
+void show_log_in_dialog(Biz::ProjectInteractor& project_interactor);
 
 /**
  * @brief Sign-in dialog of Connect Local: Connect Local app pairing.

@@ -25,9 +25,8 @@
 #include "Slic3r/App/AbstractRenderLayout.hpp"
 #include "Slic3r/App/Navigator.hpp"
 #include "Slic3r/App/MenuManager.hpp"
-#include "Slic3r/App/Browser/BrowserLogicPrintables.hpp"
 #include "Slic3r/App/Browser/AbstractConnectPageLogic.hpp"
-#include "Slic3r/App/Browser/BrowserLogicLogInRedirect.hpp"
+#include "Slic3r/App/Browser/BrowserLogicConnectLocalLogIn.hpp"
 #include "Slic3r/App/Browser/BrowserLogicPhysicalPrinter.hpp"
 
 #include "Slic3r/App/Platform/AbstractRenderModule.hpp"
@@ -151,17 +150,13 @@ MainFrame::MainFrame(
         [&project_interactor]()
         {
             const AppConfig& app_config = AppServices::instance().app_config();
-            const bool connect_local       = app_config.account_service() == AccountService::ConnectLocal;
             return TabsBarMenus::UserAccountInfo{
                 project_interactor.user_account_interactor().is_logged_in(),
                 project_interactor.user_account_interactor().username(),
                 project_interactor.user_account_interactor().avatar(),
-                connect_local,
-                !connect_local || app_config.is_account_usable(),
-                app_config.are_both_account_services_enabled()
+                app_config.is_account_usable()
             };
-        },
-        [this](TabsBarMenus::AccountState state) { choose_account_state(state); }
+        }
     );
 
     project_interactor.user_account_interactor().set_update_menu_callback(
@@ -349,14 +344,6 @@ void MainFrame::on_app_config_changed(const std::string& key)
         m_native_menu_bar->update_menu_states();
     }
 #endif
-
-    if (key == "enable_printables") {
-        if (bool printables_enabled = AppServices::instance().app_config().is_printables_enabled();
-            m_printables_page_added != printables_enabled)
-        {
-            update_printables_left_bar(printables_enabled);
-        }
-    }
 
     if (key == "enable_preset_update") {
         if (AppServices::instance().has_preset_updater_controller()) {
@@ -583,7 +570,6 @@ void MainFrame::init_left_bar(Biz::ProjectInteractor& project_interactor)
 
     init_slicing_page();
     init_printers_page(project_interactor);
-    init_printables_page(project_interactor);
     if (project_interactor.physical_printer_interactor().is_printer_upload_selected()) {
         init_physical_printer_page(project_interactor);
     }
@@ -654,20 +640,6 @@ void MainFrame::init_slicing_page()
     m_left_bar->AddNewPage(m_canvas.get(), WX::_L("Slicing"), "lb_slicing");
 }
 
-void MainFrame::init_printables_page(Biz::ProjectInteractor& project_interactor)
-{
-    if (!AppServices::instance().app_config().is_printables_enabled()) {
-        return;
-    }
-    assert(!m_printables_page_added);
-    std::unique_ptr<App::Browser::BrowserLogicPrintables> logic = std::make_unique<App::Browser::BrowserLogicPrintables>(project_interactor);
-    WX::WebView::AbstractWebViewPanel* webview_panel = WebView::new_web_view_panel(m_left_bar, static_cast<int>(LeftBarTabs::Printables), std::move(logic), false);
-    project_interactor.user_account_interactor().add_listener<Biz::UserAccount::IUserAccountListener>(webview_panel);
-    m_left_bar->InsertNewPage(get_tab_insert_index(m_left_bar, LeftBarTabs::Printables), webview_panel, WX::_L("Printables"), "lb_printables");
-    webview_panel->set_switch_left_tab_fn(std::bind(&MainFrame::switch_left_tab, this, std::placeholders::_1, std::placeholders::_2));
-    m_printables_page_added = true;
-}
-
 static std::string build_physical_printer_url(const std::string& host)
 {
     std::string url = host;
@@ -728,20 +700,6 @@ void MainFrame::ensure_slicing_page_selected()
     }
 }
 
-void MainFrame::update_printables_left_bar(bool printables_enabled)
-{
-    ASSERT(m_left_bar);
-
-    if (!printables_enabled) {
-        remove_left_bar_page(LeftBarTabs::Printables);
-        m_printables_page_added = false;
-    } else if (printables_enabled) {
-        init_printables_page(m_project_interactor);
-    }
-
-    ensure_slicing_page_selected();
-}
-
 void MainFrame::on_account_service_applied(const AccountServiceChange& change)
 {
     const bool had_printers_page = m_printers_page_added;
@@ -756,40 +714,6 @@ void MainFrame::on_account_service_applied(const AccountServiceChange& change)
         }
     }
     m_left_bar->ShowUserAccount(AppServices::instance().app_config().is_account_service_enabled());
-    m_tabs_bar_menus.UpdateAccountMenu();
-}
-
-void MainFrame::choose_account_state(TabsBarMenus::AccountState state)
-{
-    AccountServiceSwitcher& switcher = AppServices::instance().account_service_switcher();
-
-    switch (state) {
-    case TabsBarMenus::AccountState::SignedOut:
-        if (m_project_interactor.user_account_interactor().is_logged_in()) {
-            m_project_interactor.user_account_interactor().do_log_out();
-        }
-        break;
-    case TabsBarMenus::AccountState::PrusaAccount:
-        if (switcher.choose(AccountService::PrusaAccount)) {
-            CallAfter(
-                [this]()
-                {
-                    const AppConfig& app_config = AppServices::instance().app_config();
-                    if (app_config.account_service() == AccountService::PrusaAccount
-                        && !m_project_interactor.user_account_interactor().is_logged_in())
-                    {
-                        Browser::show_log_in_dialog(m_project_interactor);
-                    }
-                }
-            );
-        }
-        break;
-    case TabsBarMenus::AccountState::ConnectLocal:
-        if (switcher.choose(AccountService::ConnectLocal)) {
-            CallAfter([this]() { switch_left_tab(LeftBarTabs::Printers, std::string()); });
-        }
-        break;
-    }
     m_tabs_bar_menus.UpdateAccountMenu();
 }
 
@@ -909,11 +833,11 @@ void MainFrame::switch_left_tab(LeftBarTabs id, const std::string& data)
 
     size_t page_index = get_tab_index_by_id(m_left_bar, id);
     if (page_index == size_t(-1) || page_index >= m_left_bar->GetPageCount()) {
-        // This could happen. F.e. notification trying to switch to disabled Printables.
+        // This could happen if a notification requests a page that is not available.
         return;
     }
 
-    if (id == LeftBarTabs::Printables || id == LeftBarTabs::Printers) {
+    if (id == LeftBarTabs::Printers) {
         WebView::AbstractWebViewPanel* webview_panel =
             dynamic_cast<WebView::AbstractWebViewPanel*>(m_left_bar->GetPage(page_index));
         webview_panel->set_next_show_url(data);

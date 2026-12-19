@@ -69,7 +69,6 @@ public:
     }
     void start_download(const std::string& full_url);
 
-    void start_download_printables(const std::string& url, bool load_after, const std::string& printables_url, GUI_App* app);
     // cancel = false -> just pause
     bool user_action_callback(DownloaderUserAction action, int id);
 private:

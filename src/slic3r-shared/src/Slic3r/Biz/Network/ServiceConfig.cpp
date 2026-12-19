@@ -77,14 +77,7 @@ bool is_ascii_alnum_or(std::string_view text, const char* others)
 }
 
 ServiceConfig::ServiceConfig() :
-    m_connect_url("https://connect.prusa3d.com"),
-    m_connect_api_url("https://connect-api.prusa3d.com"),
-    m_connect_mqtt_url("wss://mqtt.prusa3d.com:8084/mqtt"),
-    m_account_url("https://account.prusa3d.com"),
-    m_account_client_id("oamhmhZez7opFosnwzElIgE2oGgI2iJORSkw587O"),
-    m_media_url("https://media.printables.com"),
     m_preset_repo_url("https://preset-repo-api.prusa3d.com"),
-    m_printables_url("https://www.printables.com"),
     m_plugin_marketplace_url("https://plugin-marketplace.prusa3d.com/?webview=1")
 {
 #ifdef SLIC3R_REPO_URL
@@ -97,7 +90,6 @@ ServiceConfig::ServiceConfig() :
         "prusa.cz",
         "prusa3d.cz",
         "prusa3d.dev",
-        "printables.com",
         "testprusaverse.com",
 #if !defined(NDEBUG) || defined(SLIC3R_ALLOW_LOCALHOST_SERVICES)
         // Local development. get_apex_domain() keeps only the last two labels,
@@ -105,18 +97,10 @@ ServiceConfig::ServiceConfig() :
         "localhost",
 #endif
     };
-    update_url_from_env(m_connect_url, "PRUSA_CONNECT_URL", all_domains);
-    update_url_from_env(m_connect_api_url, "PRUSA_CONNECT_API_URL", all_domains);
-    update_url_from_env(m_connect_mqtt_url, "PRUSA_CONNECT_MQTT_URL", all_domains);
-    update_url_from_env(m_account_url, "PRUSA_ACCOUNT_URL", all_domains);
-    update_url_from_env(m_media_url, "PRUSA_MEDIA_URL", all_domains);
     update_url_from_env(m_preset_repo_url, "PRUSA_PRESET_REPO_URL", all_domains);
-    update_url_from_env(m_printables_url, "PRUSA_PRINTABLES_URL", all_domains);
     update_url_from_env(m_plugin_marketplace_url, "PRUSA_PLUGIN_MARKETPLACE_URL", all_domains);
 
-    update_from_env(m_account_client_id, "PRUSA_ACCOUNT_CLIENT_ID", false);
-
-    m_mode_urls = cloud_urls();
+    m_mode_urls = connect_local_urls({});
 }
 
 ServiceConfig& ServiceConfig::instance()
@@ -155,62 +139,36 @@ std::optional<std::string> ServiceConfig::normalize_connect_local_server_url(std
 
 void ServiceConfig::set_mode(ServiceMode mode, const std::string& connect_local_server_url)
 {
-    ModeUrls urls = cloud_urls();
-    if (mode == ServiceMode::ConnectLocal) {
-        const std::optional<std::string> server = normalize_connect_local_server_url(connect_local_server_url);
-        if (!server) {
-            SPDLOG_WARN("Invalid Prusa Connect on-premise server URL '{}'.", connect_local_server_url);
-        }
-        urls = connect_local_urls(server.value_or(std::string()));
+    (void) mode;
+    const std::optional<std::string> server =
+        normalize_connect_local_server_url(connect_local_server_url);
+    if (!server) {
+        SPDLOG_WARN("Invalid Prusa Connect on-premise server URL '{}'.", connect_local_server_url);
     }
+    ModeUrls urls = connect_local_urls(server.value_or(std::string()));
     SPDLOG_INFO(
-        "Service mode: {}{}",
-        mode == ServiceMode::Cloud ? "cloud" : "on-premise",
-        mode == ServiceMode::Cloud ? std::string() : ", server: " + urls.connect_local_server
+        "Service mode: on-premise, server: {}",
+        urls.connect_local_server
     );
 
     std::unique_lock lock(m_mutex);
     m_mode_urls = std::move(urls);
 }
 
-ServiceConfig::ModeUrls ServiceConfig::cloud_urls() const
-{
-    return {
-        .mode                   = ServiceMode::Cloud,
-        .connect_local_server         = {},
-        .connect                = m_connect_url,
-        .connect_api            = m_connect_api_url,
-        .connect_printer_list   = m_connect_api_url + "/printer/slicer/v1/printers",
-        .connect_mqtt           = m_connect_mqtt_url,
-        .connect_graphql        = m_connect_api_url + "/graphql",
-        .connect_printables_print = m_connect_url + "/slicer-print",
-        .connect_page           = m_connect_url,
-        .connect_select_printer = m_connect_url + "/slicer-select-printer",
-        .account                = m_account_url,
-        .account_token          = m_account_url + "/o/token/",
-    };
-}
-
 ServiceConfig::ModeUrls ServiceConfig::connect_local_urls(const std::string& server)
 {
     if (server.empty()) {
-        return {.mode = ServiceMode::ConnectLocal};
+        return {};
     }
     const std::string module  = server + std::string(CONNECT_LOCAL_MODULE_PATH);
     const std::string connect = module + std::string(CONNECT_LOCAL_CONNECT_API_PATH);
     return {
-        .mode                   = ServiceMode::ConnectLocal,
         .connect_local_server         = server,
         .connect                = connect,
-        .connect_api            = {},
         .connect_printer_list   = connect + std::string(CONNECT_LOCAL_PRINTER_LIST_PATH),
-        .connect_mqtt           = {},
-        .connect_graphql        = {},
-        .connect_printables_print = {},
         .connect_page           = server + std::string(CONNECT_LOCAL_CONNECT_PAGE_PATH),
         .connect_select_printer = server + std::string(CONNECT_LOCAL_SELECT_PRINTER_PATH),
         .account                = module + std::string(CONNECT_LOCAL_ACCOUNT_API_PATH),
-        .account_token = {},
     };
 }
 
@@ -218,12 +176,6 @@ std::string ServiceConfig::mode_url(std::string ModeUrls::* url) const
 {
     std::shared_lock lock(m_mutex);
     return m_mode_urls.*url;
-}
-
-ServiceMode ServiceConfig::mode() const
-{
-    std::shared_lock lock(m_mutex);
-    return m_mode_urls.mode;
 }
 
 std::string ServiceConfig::connect_local_server_url() const
@@ -237,59 +189,9 @@ std::string ServiceConfig::connect_url() const
     return mode_url(&ModeUrls::connect);
 }
 
-std::string ServiceConfig::connect_api_url() const
-{
-    return mode_url(&ModeUrls::connect_api);
-}
-
 std::string ServiceConfig::connect_printer_list_url() const
 {
     return mode_url(&ModeUrls::connect_printer_list);
-}
-
-std::string ServiceConfig::connect_mqtt_url() const
-{
-    return mode_url(&ModeUrls::connect_mqtt);
-}
-
-std::string ServiceConfig::connect_graphql_url() const
-{
-    return mode_url(&ModeUrls::connect_graphql);
-}
-
-std::string ServiceConfig::connect_printables_print_url() const
-{
-    return mode_url(&ModeUrls::connect_printables_print);
-}
-
-std::string ServiceConfig::connect_organization_files_url(const std::string& organization_id) const
-{
-    const std::string api = connect_api_url();
-    if (api.empty()) {
-        return {};
-    }
-    return api + "/file/slicer/v1/organizations/" + organization_id + "/files";
-}
-
-std::string ServiceConfig::connect_organization_file_url(
-    const std::string& organization_id,
-    const std::string& file_id
-) const
-{
-    const std::string files = connect_organization_files_url(organization_id);
-    if (files.empty()) {
-        return {};
-    }
-    return files + "/" + file_id;
-}
-
-std::string ServiceConfig::connect_printer_queue_url(const std::string& printer_uuid) const
-{
-    const std::string api = connect_api_url();
-    if (api.empty()) {
-        return {};
-    }
-    return api + "/printer/slicer/v1/printers/" + printer_uuid + "/queue";
 }
 
 std::string ServiceConfig::connect_page_url() const
@@ -308,9 +210,6 @@ std::string ServiceConfig::connect_printer_page_url(const std::string& printer_u
         return {};
     }
     std::shared_lock lock(m_mutex);
-    if (m_mode_urls.mode == ServiceMode::Cloud) {
-        return m_mode_urls.connect + "/printer/" + printer_uuid + "/dashboard";
-    }
     if (m_mode_urls.connect_local_server.empty()) {
         return {};
     }
@@ -321,11 +220,6 @@ std::string ServiceConfig::connect_printer_page_url(const std::string& printer_u
 std::string ServiceConfig::account_url() const
 {
     return mode_url(&ModeUrls::account);
-}
-
-std::string ServiceConfig::account_token_url() const
-{
-    return mode_url(&ModeUrls::account_token);
 }
 
 

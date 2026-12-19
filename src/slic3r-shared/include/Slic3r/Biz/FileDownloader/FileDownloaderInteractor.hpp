@@ -21,7 +21,6 @@ public:
         );
     }
 
-    void download_files_X-SandSlicer_url(const std::vector<std::string>& files_url, const FileDownloaderTagPtr& tag);
 
     void init_multi_job(FileDownloaderMultiTicket ticket);
 

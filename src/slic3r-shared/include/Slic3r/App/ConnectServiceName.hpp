@@ -5,15 +5,8 @@
 namespace Slic3r::App {
 
 /**
- * @brief The translated name of the Connect service the app uses: "Prusa Connect" or, with a
- * Connect Local server, "Prusa Connect (local)". For texts naming the service.
+ * @brief The translated name of the local Connect service: "Prusa Connect (local)".
  */
 std::string connect_service_name();
-
-/**
- * @brief The translated name of the account the app signs in to: "Prusa Account" or, with a
- * Connect Local server, "Prusa Connect (local)".
- */
-std::string account_service_name();
 
 } // namespace Slic3r::App

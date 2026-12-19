@@ -52,8 +52,6 @@ void UserAccountInteractor::start_communication()
 {
     if (Network::ServiceConfig::instance().is_connect_local()) {
         replace_communication(std::make_unique<UserAccountCommunicationPairing>(m_dispatcher));
-    } else {
-        replace_communication(std::make_unique<UserAccountCommunication>(m_dispatcher));
     }
     m_communication->add_session_listener(this);
     if (IPairingCommunication* pairing = m_communication->pairing()) {
@@ -114,17 +112,6 @@ void UserAccountInteractor::do_log_out()
     m_communication->do_log_out(is_logged_in());
 }
 
-std::string
-UserAccountInteractor::on_log_in_request(const std::string& lang_code, bool generate_code_verifier, const std::string& service /* = std::string()*/)
-{
-    return m_communication->on_log_in_request(lang_code, generate_code_verifier, service);
-}
-
-void UserAccountInteractor::on_log_in_code_response(const std::string& url_message)
-{
-    m_communication->on_log_in_code_response(url_message);
-}
-
 bool UserAccountInteractor::is_logged_in() const
 {
     return m_communication->is_logged_in();
@@ -183,17 +170,6 @@ std::string UserAccountInteractor::user_id() const
 {
     std::lock_guard<std::mutex> lock(m_communication_mutex);
     return m_communication->user_id();
-}
-
-void UserAccountInteractor::request_printables_secret_token()
-{
-    m_communication->request_printables_secret_token();
-}
-
-bool UserAccountInteractor::has_prusa_account() const
-{
-    std::lock_guard<std::mutex> lock(m_communication_mutex);
-    return m_communication->is_prusa_account();
 }
 
 bool UserAccountInteractor::is_connect_local_account() const
@@ -335,20 +311,6 @@ void UserAccountInteractor::on_action_fail(ActionFailType fail_type, std::string
 
 void UserAccountInteractor::on_enqueued_refresh()
 {
-    // Here information about refresh being enqueued should be passed to other components, f.e. Printables WebView.
-}
-
-void UserAccountInteractor::on_new_refresh_time(long long exp)
-{
-    m_communication->set_refresh_time(exp);
-}
-
-void UserAccountInteractor::on_race_lost(const std::string& msg)
-{
-    // The session queue is already cancelled here - no retry of the refresh is in flight anymore.
-    // Recovery from the store below is silent, so this is the only chance to report the end of it.
-    notify_action_retry_finished();
-    m_communication->on_race_lost(msg);
 }
 
 void UserAccountInteractor::on_logged_out(bool notify_owner, bool was_logged_in)
@@ -369,13 +331,6 @@ void UserAccountInteractor::on_logged_out(bool notify_owner, bool was_logged_in)
             [](auto* listener) { listener->on_user_account_logged_out_notify_instances(); }
         );
     }
-}
-
-void UserAccountInteractor::on_printables_secret_token(const std::string& body)
-{
-    invoke_listeners<IUserAccountListener>(
-        [body](auto* listener) { listener->on_printables_secret_token(body); }
-    );
 }
 
 void UserAccountInteractor::notify_action_retry_finished()

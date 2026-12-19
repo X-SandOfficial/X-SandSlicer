@@ -15,7 +15,7 @@ add_custom_target(gettext_make_pot
         --debug
         --boost
         -f "${L10N_DIR}/list.txt"
-        -o "${L10N_DIR}/X-SandSlicer.pot"
+        -o "${L10N_DIR}/PrusaSlicer.pot"
     COMMAND hintsToPot "${SLIC3R_RESOURCES_DIR}" "${L10N_DIR}"
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     COMMENT "Generate pot file from strings in the source tree"
@@ -29,10 +29,10 @@ add_custom_target(gettext_merge_community_po_with_pot
     COMMENT "Merge community po with new generated pot file"
 )
 
-file(GLOB L10N_PO_FILES "${L10N_DIR}/*/X-SandSlicer*.po")
+file(GLOB L10N_PO_FILES "${L10N_DIR}/*/PrusaSlicer*.po")
 
 # list of names of directories, which are localized by PS internally
-list(APPEND PS_L10N_DIRS "cs" "de" "es" "fr" "it" "ja" "pl")
+list(APPEND PS_L10N_DIRS "da" "en")
 
 foreach(po_file ${L10N_PO_FILES})
     get_filename_component(po_dir "${po_file}" DIRECTORY)
@@ -44,7 +44,7 @@ foreach(po_file ${L10N_PO_FILES})
     if(found_dir_id LESS 0)
         add_custom_command(
             TARGET gettext_merge_community_po_with_pot PRE_BUILD
-            COMMAND msgmerge -N -o "${po_file}" "${po_file}" "${L10N_DIR}/X-SandSlicer.pot"
+            COMMAND msgmerge -N -o "${po_file}" "${po_file}" "${L10N_DIR}/PrusaSlicer.pot"
             # delete obsolete lines from resulting PO to avoid conflicts after a merging of it with wxWidgets.po
             COMMAND msgattrib --no-obsolete -o "${po_file}" "${po_file}"
             VERBATIM
@@ -57,13 +57,13 @@ add_custom_target(gettext_concat_wx_po_with_po
     COMMENT "Concatenate and merge wxWidgets localization po with X-SandSlicer po file"
 )
 
-file(GLOB L10N_PO_FILES "${L10N_DIR}/*/X-SandSlicer*.po")
+file(GLOB L10N_PO_FILES "${L10N_DIR}/*/PrusaSlicer*.po")
 foreach(po_file ${L10N_PO_FILES})
     get_filename_component(po_dir "${po_file}" DIRECTORY)
     get_filename_component(po_dir_name "${po_dir}" NAME)
 
     set(wx_po_file "${L10N_DIR}/wx_locale/${po_dir_name}.po")
-    # set(po_new_file "${po_dir}/X-SandSlicer_.po")
+    # set(po_new_file "${po_dir}/PrusaSlicer_.po")
 
     add_custom_command(
         TARGET gettext_concat_wx_po_with_po PRE_BUILD
@@ -79,11 +79,11 @@ add_custom_target(gettext_po_to_mo
     COMMENT "Generate localization mo files (binary) from po files (texts)"
 )
 
-file(GLOB L10N_PO_FILES "${L10N_DIR}/*/X-SandSlicer*.po")
+file(GLOB L10N_PO_FILES "${L10N_DIR}/*/PrusaSlicer*.po")
 foreach(po_file ${L10N_PO_FILES})
     get_filename_component(po_dir "${po_file}" DIRECTORY)
 
-    set(mo_file "${po_dir}/X-SandSlicer.mo")
+    set(mo_file "${po_dir}/PrusaSlicer.mo")
 
     add_custom_command(
         TARGET gettext_po_to_mo PRE_BUILD

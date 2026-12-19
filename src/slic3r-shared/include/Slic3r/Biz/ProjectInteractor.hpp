@@ -124,7 +124,7 @@ public:
         m_virtual_extruder_interactor(workbench),
         m_result_export_interactor(dispatcher),
         m_user_account_interactor(dispatcher),
-        m_preset_updater_interactor(dispatcher, m_user_account_interactor),
+        m_preset_updater_interactor(dispatcher),
         m_removable_drive_service(dispatcher),
         m_file_downloader_interactor(dispatcher),
         m_file_opening_interactor(*this),
@@ -162,7 +162,6 @@ public:
         m_slicing_interactor.add_listener<Slicing::IWipeTowerGeometryListener>(&m_scene_interactor);
         m_user_account_interactor.add_listener<UserAccount::IUserAccountListener>(this);
         m_user_account_interactor.add_listener<UserAccount::IUserAccountListener>(&m_physical_printer_interactor.connect_printer_service());
-        connect_favorite_material_service().add_listener<ConnectPrinter::IConnectFavoriteMaterialsListener>(&m_matdb_interactor);
         Platform::PlatformServices::instance()
             .app_instance_message_handler()
             .add_listener<Platform::IAppInstanceMessageContentListener>(this);
@@ -612,9 +611,7 @@ public:
     /**
      * @brief Callback from AppInstanceMessageHandler.
      */
-    void on_download_models(const std::vector<std::string>& message) override;
 
-    void download_model_from_printables_tab(FileDownloader::FileDownloaderMultiTicket data);
 
     /**
      * @brief Callback from FileDownloader.
@@ -635,14 +632,6 @@ public:
     void on_read_token_store_message() override
     {
         m_user_account_interactor.on_read_token_store_message();
-    }
-
-    /**
-     * @brief Callback from AppInstanceMessageHandler.
-     */
-    void on_login_data(const std::string& message) override
-    {
-        m_user_account_interactor.on_log_in_code_response(message);
     }
 
     /**
@@ -742,11 +731,6 @@ public:
     ConnectPrinter::ConnectPrinterService& connect_printer_service()
     {
         return m_physical_printer_interactor.connect_printer_service();
-    }
-
-    ConnectPrinter::ConnectFavoriteMaterialService& connect_favorite_material_service()
-    {
-        return connect_printer_service().favorite_material_service();
     }
 
 private:

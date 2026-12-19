@@ -1,7 +1,7 @@
 #include "Slic3r/App/Preview/SidebarPreviewActionButtons.hpp"
 
 #include "Slic3r/App/AppConfig.hpp"
-#include "Slic3r/App/Browser/BrowserLogicLogInRedirect.hpp"
+#include "Slic3r/App/Browser/BrowserLogicConnectLocalLogIn.hpp"
 #include "Slic3r/Biz/ProjectInteractor.hpp"
 #include "Slic3r/App/Yoga/LayoutButton.hpp"
 #include "Slic3r/App/ResultExport/ExportActions.hpp"

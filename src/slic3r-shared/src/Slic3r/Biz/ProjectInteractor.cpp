@@ -1165,10 +1165,6 @@ void ProjectInteractor::do_result_upload(
     do_result_export_inner(id, std::move(config), std::move(data));
 }
 
-namespace {
-constexpr std::chrono::seconds CONNECT_UPLOAD_TOKEN_WAIT{10};
-} // namespace
-
 void ProjectInteractor::do_result_upload_connect(
     const Domain::SlicingId id,
     const std::string& connect_msg,
@@ -1178,11 +1174,7 @@ void ProjectInteractor::do_result_upload_connect(
     const Network::ServiceConfig& service_config = Network::ServiceConfig::instance();
     PhysicalPrinter::PhysicalPrinterConfig config;
     PhysicalPrinter::ConnectUpload auth;
-    config.host = service_config.connect_api_url();
-    if (config.host.empty()) {
-        config.host = service_config.connect_url();
-        auth.api    = PhysicalPrinter::ConnectUploadApi::Legacy;
-    }
+    config.host = service_config.connect_url();
     auth.access_token = m_user_account_interactor.access_token();
     auth.on_unauthorized = [this](const std::string& access_token)
     {
@@ -1201,17 +1193,7 @@ void ProjectInteractor::do_result_upload_connect(
     }
 
     PhysicalPrinter::ConnectUpload& upload = std::get<PhysicalPrinter::ConnectUpload>(config.payload);
-    if (upload.api == PhysicalPrinter::ConnectUploadApi::SlicerRest && upload.organization_id.empty()) {
-        SPDLOG_ERROR(
-            "Upload to Connect has failed - the Connect message has no organization for printer {}.",
-            upload.printer_uuid
-        );
-        report_connect_upload_error(
-            Biz::_u8L("Prusa Connect did not provide the organization of the selected printer.")
-        );
-        return;
-    }
-    if (upload.api == PhysicalPrinter::ConnectUploadApi::Legacy && upload.team_id.empty()) {
+    if (upload.team_id.empty()) {
         SPDLOG_ERROR(
             "Upload to Connect has failed - the Connect message has no team for printer {}.",
             upload.printer_uuid
@@ -1221,15 +1203,10 @@ void ProjectInteractor::do_result_upload_connect(
         );
         return;
     }
-    upload.files_url        = service_config.connect_organization_files_url(upload.organization_id);
-    upload.queue_url        = service_config.connect_printer_queue_url(upload.printer_uuid);
     upload.printer_page_url = service_config.connect_printer_page_url(upload.printer_uuid);
-    upload.current_access_token = [this]()
-    { return m_user_account_interactor.wait_for_access_token(CONNECT_UPLOAD_TOKEN_WAIT); };
     SPDLOG_INFO(
-        "Upload to Connect: printer {}, organization {}, team {}.",
+        "Upload to Connect: printer {}, team {}.",
         upload.printer_uuid,
-        upload.organization_id,
         upload.team_id
     );
 
@@ -1252,32 +1229,11 @@ void ProjectInteractor::report_connect_upload_error(const std::string& msg)
     }
 }
 
-void ProjectInteractor::on_download_models(const std::vector<std::string>& message)
-{
-    if (m_raise_app_fn) {
-        m_raise_app_fn();
-    }
-    m_file_downloader_interactor.download_files_X-SandSlicer_url(
-        message,
-        std::make_shared<FileDownloader::PrintablesFileDownloaderTag>()
-    );
-}
-void ProjectInteractor::download_model_from_printables_tab(FileDownloader::FileDownloaderMultiTicket data)
-{
-    m_file_downloader_interactor.init_multi_job(std::move(data));
-}
-
 void ProjectInteractor::on_files_downloaded(
     const std::vector<boost::filesystem::path>& paths,
     FileDownloader::FileDownloaderTagPtr tag
 )
 {
-    if (auto printables_tag =
-            std::dynamic_pointer_cast<FileDownloader::PrintablesFileDownloaderTag>(tag)) {
-        bool in_new_project = printables_tag->new_project;
-        ASSERT(!paths.empty());
-        m_file_opening_interactor.open(paths, {.new_project = in_new_project, .as_geometry = !in_new_project});
-    }
 }
 
 std::string ProjectInteractor::get_project_name(Domain::SelectionId project_id) const

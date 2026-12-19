@@ -108,14 +108,11 @@ private:
     void init_printers_page(Biz::ProjectInteractor& project_interactor);
     void init_physical_printer_page(Biz::ProjectInteractor& project_interactor);
     void init_slicing_page();
-    void init_printables_page(Biz::ProjectInteractor& project_interactor);
     void init_preferences_button();
     void complete_and_bind_left_bar();
     void remove_left_bar_page(LeftBarTabs page_id);
     void ensure_slicing_page_selected();
-    void update_printables_left_bar(bool printables_enabled);
     void on_account_service_applied(const AccountServiceChange& change) override;
-    void choose_account_state(TabsBarMenus::AccountState state);
     void show_connect_server_setup();
     void update_printers_left_bar();
     void remove_printers_page();
@@ -170,7 +167,6 @@ private:
     uint32_t m_ulSHChangeNotifyRegister{0};
 #endif // WIN32
 
-    bool m_printables_page_added {false};
     bool m_printers_page_added {false};
     WX::WebView::AbstractWebViewPanel* m_printers_panel{nullptr};
     bool m_physical_printer_page_added {false};
