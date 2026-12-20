@@ -3,7 +3,8 @@
 
 
 ### X-Sand contributors
-
+- Linus Fogsgaard (linusbf15)
+### Prusa3D contributors
 - Jan Bařtipán (@barzto)
 - Roman Beránek (@zavorka)
 - Vojtěch Bubník (@bubnikv)
